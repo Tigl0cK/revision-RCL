@@ -270,7 +270,7 @@ const QUESTIONS =
 const STORAGE_KEY = "revisionRCL_v1";
 
 
-// Le stockage historique reste intact. Chaque compte a maintenant sa propre sauvegarde locale.
+// Les résultats sont enregistrés dans Supabase. Les anciennes sauvegardes locales sont conservées pour migration.
 let activeAccount = null;
 let activeStorageKey = null;
 let state = defaultState();
@@ -395,15 +395,185 @@ function loadState(key = activeStorageKey) {
 }
 
 
-function saveState() {
-  if (!activeAccount || !activeStorageKey) return;
+// =====================================================
+// SAUVEGARDE SYNCHRONISÉE
+// =====================================================
+
+let progressVersion = null;
+let progressBusy = false;
+let refreshBusy = false;
+let mutationEpoch = 0;
+
+function normalizeProgress(value) {
+  const validMap = value => value && typeof value === "object" && !Array.isArray(value);
+  return {
+    seen: validMap(value?.seen) ? value.seen : {},
+    errors: validMap(value?.errors) ? value.errors : {},
+    revisions: validMap(value?.revisions) ? value.revisions : {},
+    totalAnswers: Number.isSafeInteger(value?.totalAnswers) && value.totalAnswers >= 0 ? value.totalAnswers : 0,
+    correctAnswers: Number.isSafeInteger(value?.correctAnswers) && value.correctAnswers >= 0 ? value.correctAnswers : 0
+  };
+}
+
+function hasProgress(value) {
+  return value.totalAnswers > 0 ||
+    Object.keys(value.seen).length > 0 ||
+    Object.keys(value.errors).length > 0 ||
+    Object.keys(value.revisions).length > 0;
+}
+
+function setSyncStatus(text, error = false) {
+  $("syncStatus").textContent = text;
+  $("syncStatus").classList.toggle("error", error);
+}
+
+function setProgressBusy(busy) {
+  progressBusy = busy;
+  $("syncOverlay").classList.toggle("hidden", !busy);
+  // L'interface entière est bloquée pendant une écriture pour éviter les doubles actions.
+  document.querySelector(".app-shell").inert = busy;
+}
+
+async function readProgress(uid) {
+  const { data, error } = await authClient.from("user_progress")
+    .select("state,version")
+    .eq("user_id", uid)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+function applyProgress(row) {
+  if (!row || !Number.isSafeInteger(Number(row.version))) {
+    throw new Error("Sauvegarde distante indisponible");
+  }
+  state = normalizeProgress(row.state);
+  progressVersion = Number(row.version);
+}
+
+async function initializeProgress(profile) {
+  let row = await readProgress(profile.id);
+  if (row) return row;
+
+  // Pour la première synchronisation uniquement, récupérer les résultats déjà
+  // associés à ce compte sur cet appareil (version précédente).
+  const key = STORAGE_KEY + ":user:" + profile.id;
+  const previous = normalizeProgress(loadState(key));
+
+  const { data, error } = await authClient.from("user_progress")
+    .insert({ user_id: profile.id, state: previous })
+    .select("state,version")
+    .single();
+
+  if (!error) return data;
+
+  // Si un autre appareil a créé la ligne entre-temps, prendre cette ligne.
+  if (error.code === "23505") {
+    row = await readProgress(profile.id);
+    if (row) return row;
+  }
+
+  throw error;
+}
+
+// Verrouillage optimiste : une modification n'écrase jamais une version qui
+// a été modifiée entre-temps sur un autre appareil.
+async function commitProgress(mutate) {
+  if (!activeAccount || progressBusy) return false;
+
+  const account = activeAccount;
+  const epoch = ++mutationEpoch;
+  setProgressBusy(true);
+  setSyncStatus("Enregistrement…");
 
   try {
-    localStorage.setItem(activeStorageKey, JSON.stringify(state));
-    $("legacyImportCard").classList.add("hidden");
+    let base = progressVersion === null
+      ? await readProgress(account.id)
+      : { state, version: progressVersion };
+
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (activeAccount !== account) return false;
+      if (!base) throw new Error("Aucune sauvegarde distante");
+
+      const draft = normalizeProgress(JSON.parse(JSON.stringify(base.state)));
+      const nextState = mutate(draft, Number(base.version)) || draft;
+      const version = Number(base.version);
+
+      const { data, error } = await authClient.from("user_progress")
+        .update({
+          state: nextState,
+          version: version + 1,
+          updated_at: new Date().toISOString()
+        })
+        .eq("user_id", account.id)
+        .eq("version", version)
+        .select("state,version")
+        .maybeSingle();
+
+      if (activeAccount !== account) return false;
+      if (error) throw error;
+      if (data) {
+        applyProgress(data);
+        setSyncStatus("Synchronisé");
+        updateLegacyImport();
+        return true;
+      }
+
+      // Zéro ligne modifiée : un autre appareil a enregistré un résultat
+      // avant nous. Repartir de sa version et appliquer seulement notre action.
+      base = await readProgress(account.id);
+    }
+
+    throw new Error("Modifications simultanées trop nombreuses");
   } catch (error) {
-    console.error("Sauvegarde locale impossible", error);
-    window.alert("Impossible d’enregistrer tes résultats sur cet appareil. Vérifie le stockage de ton navigateur.");
+    if (activeAccount !== account) return false;
+    console.error("Enregistrement non confirmé", error);
+
+    // Une coupure réseau peut survenir après une écriture réussie.
+    // Ne jamais rejouer automatiquement une action dont le résultat est inconnu.
+    progressVersion = null;
+    setSyncStatus("Enregistrement non confirmé", true);
+    closeResetModal();
+    closeDeleteModal();
+
+    try {
+      const current = await readProgress(account.id);
+      if (activeAccount !== account) return false;
+      if (current) applyProgress(current);
+    } catch { /* La prochaine connexion ou actualisation réessaiera. */ }
+
+    if (activeAccount === account) {
+      renderHome();
+      showView("home");
+      window.alert("L’enregistrement n’a pas pu être confirmé. Tu as été ramené à l’accueil. Vérifie ta connexion Internet et actualise l’application avant de continuer.");
+    }
+    return false;
+  } finally {
+    if (activeAccount === account && mutationEpoch === epoch) setProgressBusy(false);
+  }
+}
+
+async function refreshProgress() {
+  if (!activeAccount || progressBusy || refreshBusy || document.hidden) return;
+  const account = activeAccount;
+  const epoch = mutationEpoch;
+  refreshBusy = true;
+
+  try {
+    const row = await readProgress(account.id);
+    if (activeAccount !== account || mutationEpoch !== epoch || progressBusy) return;
+    applyProgress(row);
+    setSyncStatus("Synchronisé");
+    updateLegacyImport();
+    renderHome();
+    if (views.revisions.classList.contains("active")) renderRevisions();
+  } catch (error) {
+    if (activeAccount === account && mutationEpoch === epoch && !progressBusy) {
+      setSyncStatus("Connexion à vérifier", true);
+      progressVersion = null;
+    }
+  } finally {
+    refreshBusy = false;
   }
 }
 
@@ -916,46 +1086,17 @@ function renderRevisions() {
 }
 
 
-function addCurrentQuestionToRevisions() {
+async function addCurrentQuestionToRevisions() {
+  const q = session.current;
+  if (!q || !session.locked || progressBusy) return;
 
-  const q =
-    session.current;
-
-
-  if (!q) {
-
-    return;
-
-  }
-
-
-  state.revisions[
-    q.id
-  ] = true;
-
-
-  saveState();
-
+  if (!await commitProgress(draft => { draft.revisions[q.id] = true; })) return;
 
   renderHome();
-
-
-  const btn =
-    $("addRevisionBtn");
-
-
-  btn.textContent =
-    "✓ Ajouté à mes révisions";
-
-
-  btn.classList.add(
-    "added"
-  );
-
-
-  btn.disabled =
-    true;
-
+  const btn = $("addRevisionBtn");
+  btn.textContent = "✓ Ajouté à mes révisions";
+  btn.classList.add("added");
+  btn.disabled = true;
 }
 
 
@@ -995,33 +1136,15 @@ function closeDeleteModal() {
 }
 
 
-function confirmDeleteRevision() {
+async function confirmDeleteRevision() {
+  const id = revisionToDelete;
+  if (!id || progressBusy) return;
 
-  if (
-    !revisionToDelete
-  ) {
-
-    return;
-
-  }
-
-
-  delete state.revisions[
-    revisionToDelete
-  ];
-
-
-  saveState();
-
+  if (!await commitProgress(draft => { delete draft.revisions[id]; })) return;
 
   closeDeleteModal();
-
-
   renderRevisions();
-
-
   renderHome();
-
 }
 
 
@@ -1842,314 +1965,74 @@ function renderQuestion() {
 // RÉPONSE
 // =====================================================
 
-function answer(index) {
+async function answer(index) {
+  if (session.locked || progressBusy || !session.current) return;
 
-  if (
-    session.locked
-  ) {
+  session.locked = true;
+  const q = session.current;
+  const mode = session.mode;
+  const options = q.choices || q.options || [];
+  const correct = index === q.correct;
+  const buttons = [...$("answers").children];
 
-    return;
+  buttons.forEach(btn => { btn.disabled = true; });
 
-  }
+  const saved = await commitProgress(draft => {
+    draft.totalAnswers++;
+    if (correct) draft.correctAnswers++;
+    draft.seen[q.id] = true;
 
-
-  session.locked =
-    true;
-
-
-  const q =
-    session.current;
-
-
-  const options =
-    q.choices ||
-    q.options ||
-    [];
-
-
-  const correct =
-    index ===
-    q.correct;
-
-
-  state.totalAnswers++;
-
-
-  if (
-    correct
-  ) {
-
-    state.correctAnswers++;
-
-  }
-
-
-  state.seen[
-    q.id
-  ] = true;
-
-
-  const buttons =
-    [
-      ...$("answers")
-        .children
-    ];
-
-
-  buttons.forEach(
-
-    (btn, i) => {
-
-      btn.disabled =
-        true;
-
-
-      if (
-        i ===
-        q.correct
-      ) {
-
-        btn.classList.add(
-          "correct"
-        );
-
+    if (correct) {
+      // Même règle que dans la version d'origine : deux bonnes réponses
+      // dans Mes erreurs sont nécessaires pour acquérir une question.
+      if (mode === "errors" && draft.errors[q.id]) {
+        draft.errors[q.id].streak = (draft.errors[q.id].streak || 0) + 1;
+        if (draft.errors[q.id].streak >= 2) delete draft.errors[q.id];
       }
-
-
-      if (
-
-        i === index
-
-        &&
-
-        !correct
-
-      ) {
-
-        btn.classList.add(
-          "wrong"
-        );
-
-      }
-
+    } else {
+      const previous = draft.errors[q.id] || { streak: 0, misses: 0 };
+      draft.errors[q.id] = { streak: 0, misses: (previous.misses || 0) + 1 };
     }
+  });
 
-  );
+  if (!saved) return;
 
+  buttons.forEach((btn, i) => {
+    if (i === q.correct) btn.classList.add("correct");
+    if (i === index && !correct) btn.classList.add("wrong");
+  });
 
-  if (
-    correct
-  ) {
+  renderHome();
 
+  const fb = $("feedback");
+  const article = q.source || q.article || "";
 
-    if (
-
-      session.mode ===
-        "errors"
-
-      &&
-
-      state.errors[
-        q.id
-      ]
-
-    ) {
-
-      state.errors[
-        q.id
-      ].streak =
-
-        (
-          state.errors[
-            q.id
-          ].streak ||
-          0
-        ) + 1;
-
-
-      if (
-
-        state.errors[
-          q.id
-        ].streak >= 2
-
-      ) {
-
-        delete state.errors[
-          q.id
-        ];
-
-      }
-
-    }
-
-
-    saveState();
-
-
-    renderHome();
-
-
-    const fb =
-      $("feedback");
-
-
-    const article =
-      q.source ||
-      q.article ||
-      "";
-
-
-    fb.className =
-      "feedback success";
-
-
+  if (correct) {
+    fb.className = "feedback success";
     fb.innerHTML = `
-
-      <strong>
-        Bonne réponse
-      </strong>
-
-      <div class="article">
-        Article ${article}
-      </div>
-
+      <strong>Bonne réponse</strong>
+      <div class="article">Article ${article}</div>
     `;
 
+    const revisionBtn = $("addRevisionBtn");
+    revisionBtn.classList.remove("hidden");
 
-    const revisionBtn =
-      $("addRevisionBtn");
-
-
-    revisionBtn
-      .classList
-      .remove(
-        "hidden"
-      );
-
-
-    if (
-      state.revisions[
-        q.id
-      ]
-    ) {
-
-      revisionBtn.textContent =
-        "✓ Ajouté à mes révisions";
-
-
-      revisionBtn
-        .classList
-        .add(
-          "added"
-        );
-
-
-      revisionBtn.disabled =
-        true;
-
+    if (state.revisions[q.id]) {
+      revisionBtn.textContent = "✓ Ajouté à mes révisions";
+      revisionBtn.classList.add("added");
+      revisionBtn.disabled = true;
     }
-
-
-    $("nextBtn")
-      .classList
-      .remove(
-        "hidden"
-      );
-
-  }
-
-
-  else {
-
-
-    if (
-      !state.errors[
-        q.id
-      ]
-    ) {
-
-      state.errors[
-        q.id
-      ] = {
-
-        streak: 0,
-
-        misses: 0
-
-      };
-
-    }
-
-
-    state.errors[
-      q.id
-    ].streak =
-      0;
-
-
-    state.errors[
-      q.id
-    ].misses =
-
-      (
-        state.errors[
-          q.id
-        ].misses ||
-        0
-      ) + 1;
-
-
-    saveState();
-
-
-    renderHome();
-
-
-    const fb =
-      $("feedback");
-
-
-    fb.className =
-      "feedback error";
-
-
-    const article =
-      q.source ||
-      q.article ||
-      "";
-
-
+  } else {
+    fb.className = "feedback error";
     fb.innerHTML = `
-
-      <strong>
-        Mauvaise réponse
-      </strong>
-
+      <strong>Mauvaise réponse</strong>
       La bonne réponse est :
-
-      <b>
-        ${options[
-          q.correct
-        ]}
-      </b>
-
-      <div class="article">
-        À consulter :
-        article ${article}
-      </div>
-
+      <b>${options[q.correct]}</b>
+      <div class="article">À consulter : article ${article}</div>
     `;
-
-
-    $("nextBtn")
-      .classList
-      .remove(
-        "hidden"
-      );
-
   }
 
+  $("nextBtn").classList.remove("hidden");
 }
 
 
@@ -2436,27 +2319,16 @@ function closeResetModal() {
 }
 
 
-function resetApplication() {
+async function resetApplication() {
+  if (progressBusy || $("confirmResetBtn").disabled) return;
 
-  state =
-    defaultState();
-
-  saveState();
+  if (!await commitProgress(() => defaultState())) return;
 
   closeResetModal();
-
-  currentChapter =
-    "A";
-
-  $("chapterSelect").value =
-    "A";
-
+  currentChapter = "A";
+  $("chapterSelect").value = "A";
   renderHome();
-
-  showView(
-    "home"
-  );
-
+  showView("home");
 }
 
 
@@ -2596,6 +2468,10 @@ function setLoginEnabled(enabled) {
 function lockQuiz() {
   activeAccount = null;
   activeStorageKey = null;
+  progressVersion = null;
+  ++mutationEpoch;
+  setProgressBusy(false);
+  setSyncStatus("");
   state = defaultState();
   session = {
     mode: null, chapter: "A", theme: null, pool: [],
@@ -2614,33 +2490,25 @@ function lockQuiz() {
 function updateLegacyImport() {
   let available = false;
 
-  if (activeAccount?.is_admin && activeStorageKey) {
-    try {
-      const legacy = loadState(STORAGE_KEY);
-      const hasResults = Object.keys(legacy.seen).length > 0 ||
-        Object.keys(legacy.errors).length > 0 ||
-        Object.keys(legacy.revisions).length > 0 ||
-        legacy.totalAnswers > 0;
-
-      available = hasResults && localStorage.getItem(activeStorageKey) === null;
-    } catch {
-      available = false;
-    }
+  if (activeAccount?.is_admin && activeStorageKey && progressVersion === 0 && !hasProgress(state)) {
+    const legacy = normalizeProgress(loadState(STORAGE_KEY));
+    available = hasProgress(legacy) && !hasProgress(normalizeProgress(loadState(activeStorageKey)));
   }
 
   $("legacyImportCard").classList.toggle("hidden", !available);
 }
 
-function openAccount(profile) {
+function openAccount(profile, progress) {
   activeAccount = profile;
   activeStorageKey = STORAGE_KEY + ":user:" + profile.id;
-  state = loadState(activeStorageKey);
+  applyProgress(progress);
   currentChapter = "A";
   $("chapterSelect").value = currentChapter;
   $("accountName").textContent = profile.display_name;
   $("loginPassword").value = "";
   $("logoutBtn").disabled = false;
   $("authView").classList.add("hidden");
+  setSyncStatus("Synchronisé");
 
   updateLegacyImport();
   renderHome();
@@ -2687,7 +2555,10 @@ async function resolveAuthSession(authSession, generation) {
       return;
     }
 
-    openAccount(profile);
+    setAuthStatus("Chargement de tes résultats…");
+    const progress = await initializeProgress(profile);
+    if (generation !== authGeneration) return;
+    openAccount(profile, progress);
   } catch (error) {
     if (generation !== authGeneration) return;
     setAuthStatus("Connexion à Supabase impossible. Réessaie dans quelques instants.", true);
@@ -2731,7 +2602,7 @@ $("loginForm").addEventListener("submit", async event => {
 });
 
 $("logoutBtn").addEventListener("click", async () => {
-  if (!activeAccount || !authClient) return;
+  if (!activeAccount || !authClient || progressBusy) return;
   $("logoutBtn").disabled = true;
   ++authRequest;
 
@@ -2745,26 +2616,36 @@ $("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-$("legacyImportBtn").addEventListener("click", () => {
+$("legacyImportBtn").addEventListener("click", async () => {
   if (!activeAccount?.is_admin || $("legacyImportCard").classList.contains("hidden")) return;
 
-  try {
-    if (localStorage.getItem(activeStorageKey) !== null) {
-      updateLegacyImport();
-      return;
-    }
+  if (!window.confirm("Confirme que les anciens résultats présents sur cet appareil sont bien les tiens. Les copier vers ton compte ?")) return;
 
-    if (!window.confirm("Confirme que les anciens résultats présents sur cet appareil sont bien les tiens. Les copier vers ton compte ?")) return;
+  const legacy = normalizeProgress(loadState(STORAGE_KEY));
+  const saved = await commitProgress((draft, version) => {
+    // Ne jamais remplacer une progression distante déjà commencée.
+    if (version !== 0 || hasProgress(draft)) throw new Error("Progression distante déjà existante");
+    return legacy;
+  });
 
-    const legacy = loadState(STORAGE_KEY);
-    localStorage.setItem(activeStorageKey, JSON.stringify(legacy));
-    state = legacy;
+  if (saved) {
     updateLegacyImport();
     renderHome();
-  } catch {
-    window.alert("Impossible de récupérer les résultats. Les données d’origine n’ont pas été supprimées.");
   }
 });
+
+// Recharger automatiquement le compte après retour au premier plan.
+window.addEventListener("focus", refreshProgress);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshProgress();
+});
+
+// Actualisation discrète pendant que l'accueil ou les révisions restent ouverts.
+setInterval(() => {
+  if (views.home.classList.contains("active") || views.revisions.classList.contains("active")) {
+    refreshProgress();
+  }
+}, 20000);
 
 
 // =====================================================
