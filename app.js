@@ -270,8 +270,10 @@ const QUESTIONS =
 const STORAGE_KEY = "revisionRCL_v1";
 
 
-let state =
-  loadState();
+// Le stockage historique reste intact. Chaque compte a maintenant sa propre sauvegarde locale.
+let activeAccount = null;
+let activeStorageKey = null;
+let state = defaultState();
 
 
 let currentChapter =
@@ -351,14 +353,16 @@ function defaultState() {
 }
 
 
-function loadState() {
+function loadState(key = activeStorageKey) {
+
+  if (!key) return defaultState();
 
   try {
 
     const saved =
       JSON.parse(
         localStorage.getItem(
-          STORAGE_KEY
+          key
         ) || "{}"
       );
 
@@ -392,17 +396,15 @@ function loadState() {
 
 
 function saveState() {
+  if (!activeAccount || !activeStorageKey) return;
 
-  localStorage.setItem(
-
-    STORAGE_KEY,
-
-    JSON.stringify(
-      state
-    )
-
-  );
-
+  try {
+    localStorage.setItem(activeStorageKey, JSON.stringify(state));
+    $("legacyImportCard").classList.add("hidden");
+  } catch (error) {
+    console.error("Sauvegarde locale impossible", error);
+    window.alert("Impossible d’enregistrer tes résultats sur cet appareil. Vérifie le stockage de ton navigateur.");
+  }
 }
 
 
@@ -411,6 +413,8 @@ function saveState() {
 // =====================================================
 
 function showView(name) {
+
+  if (!activeAccount) return;
 
   Object.values(views)
     .forEach(
@@ -2571,10 +2575,210 @@ document
 
 
 // =====================================================
+// AUTHENTIFICATION SUPABASE
+// =====================================================
+
+const authClient = window.rclSupabase;
+let authGeneration = 0;
+let authRequest = 0;
+
+function setAuthStatus(message = "", error = false) {
+  $("authMessage").textContent = message;
+  $("authMessage").classList.toggle("error", error);
+}
+
+function setLoginEnabled(enabled) {
+  $("loginEmail").disabled = !enabled;
+  $("loginPassword").disabled = !enabled;
+  $("loginBtn").disabled = !enabled;
+}
+
+function lockQuiz() {
+  activeAccount = null;
+  activeStorageKey = null;
+  state = defaultState();
+  session = {
+    mode: null, chapter: "A", theme: null, pool: [],
+    current: null, answeredInSession: 0, alreadyComplete: false, locked: true
+  };
+
+  closeDeleteModal();
+  closeResetModal();
+  Object.values(views).forEach(view => view.classList.remove("active"));
+  $("homeBtn").classList.add("hidden");
+  $("legacyImportCard").classList.add("hidden");
+  $("accountName").textContent = "";
+  $("authView").classList.remove("hidden");
+}
+
+function updateLegacyImport() {
+  let available = false;
+
+  if (activeAccount?.is_admin && activeStorageKey) {
+    try {
+      const legacy = loadState(STORAGE_KEY);
+      const hasResults = Object.keys(legacy.seen).length > 0 ||
+        Object.keys(legacy.errors).length > 0 ||
+        Object.keys(legacy.revisions).length > 0 ||
+        legacy.totalAnswers > 0;
+
+      available = hasResults && localStorage.getItem(activeStorageKey) === null;
+    } catch {
+      available = false;
+    }
+  }
+
+  $("legacyImportCard").classList.toggle("hidden", !available);
+}
+
+function openAccount(profile) {
+  activeAccount = profile;
+  activeStorageKey = STORAGE_KEY + ":user:" + profile.id;
+  state = loadState(activeStorageKey);
+  currentChapter = "A";
+  $("chapterSelect").value = currentChapter;
+  $("accountName").textContent = profile.display_name;
+  $("loginPassword").value = "";
+  $("logoutBtn").disabled = false;
+  $("authView").classList.add("hidden");
+
+  updateLegacyImport();
+  renderHome();
+  showView("home");
+}
+
+// Le profil doit être lu depuis Supabase avec les droits de l'utilisateur.
+// Un compte sans profil approuvé ne peut pas accéder au quiz.
+async function resolveAuthSession(authSession, generation) {
+  if (generation !== authGeneration) return;
+
+  const uid = authSession?.user?.id;
+  if (uid && activeAccount?.id === uid) return;
+
+  lockQuiz();
+  if (!uid) {
+    $("loginPassword").value = "";
+    setAuthStatus();
+    setLoginEnabled(true);
+    return;
+  }
+
+  setLoginEnabled(false);
+  setAuthStatus("Vérification de ton compte…");
+
+  try {
+    const { data: profile, error } = await authClient
+      .from("profiles")
+      .select("id,display_name,is_admin")
+      .eq("id", uid)
+      .maybeSingle();
+
+    if (generation !== authGeneration) return;
+
+    if (error) {
+      setAuthStatus("Impossible de vérifier ton compte. Vérifie ta connexion Internet et réessaie.", true);
+      setLoginEnabled(true);
+      return;
+    }
+
+    if (!profile || profile.id !== uid) {
+      setAuthStatus("Ton compte n’a pas encore de profil autorisé. Contacte l’administrateur.", true);
+      setLoginEnabled(true);
+      return;
+    }
+
+    openAccount(profile);
+  } catch (error) {
+    if (generation !== authGeneration) return;
+    setAuthStatus("Connexion à Supabase impossible. Réessaie dans quelques instants.", true);
+    setLoginEnabled(true);
+  }
+}
+
+// Ne pas effectuer d'appel Supabase dans le callback d'authentification.
+function scheduleAuthSession(authSession) {
+  const generation = ++authGeneration;
+  setTimeout(() => resolveAuthSession(authSession, generation), 0);
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!authClient || $("loginBtn").disabled) return;
+
+  const request = ++authRequest;
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+  setLoginEnabled(false);
+  setAuthStatus("Connexion en cours…");
+
+  try {
+    const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+    if (request !== authRequest) return;
+
+    $("loginPassword").value = "";
+    if (error || !data?.session) {
+      setAuthStatus("Connexion impossible. Vérifie ton adresse e-mail et ton mot de passe.", true);
+      setLoginEnabled(true);
+      return;
+    }
+    scheduleAuthSession(data.session);
+  } catch {
+    if (request !== authRequest) return;
+    $("loginPassword").value = "";
+    setAuthStatus("Connexion impossible. Vérifie ta connexion Internet.", true);
+    setLoginEnabled(true);
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  if (!activeAccount || !authClient) return;
+  $("logoutBtn").disabled = true;
+  ++authRequest;
+
+  try {
+    const { error } = await authClient.auth.signOut({ scope: "local" });
+    if (error) throw error;
+    scheduleAuthSession(null);
+  } catch {
+    $("logoutBtn").disabled = false;
+    window.alert("La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie.");
+  }
+});
+
+$("legacyImportBtn").addEventListener("click", () => {
+  if (!activeAccount?.is_admin || $("legacyImportCard").classList.contains("hidden")) return;
+
+  try {
+    if (localStorage.getItem(activeStorageKey) !== null) {
+      updateLegacyImport();
+      return;
+    }
+
+    if (!window.confirm("Confirme que les anciens résultats présents sur cet appareil sont bien les tiens. Les copier vers ton compte ?")) return;
+
+    const legacy = loadState(STORAGE_KEY);
+    localStorage.setItem(activeStorageKey, JSON.stringify(legacy));
+    state = legacy;
+    updateLegacyImport();
+    renderHome();
+  } catch {
+    window.alert("Impossible de récupérer les résultats. Les données d’origine n’ont pas été supprimées.");
+  }
+});
+
+
+// =====================================================
 // INITIALISATION
 // =====================================================
 
 setupChapterSelect();
+lockQuiz();
 
-
-renderHome();
+if (authClient) {
+  authClient.auth.onAuthStateChange((event, authSession) => {
+    scheduleAuthSession(authSession);
+  });
+} else {
+  setLoginEnabled(false);
+  setAuthStatus("Le service de connexion n’a pas pu être chargé. Vérifie ta connexion Internet et recharge la page.", true);
+}

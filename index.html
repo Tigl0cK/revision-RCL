@@ -14,7 +14,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=auth1">
 </head>
 <body>
   <div class="app-shell">
@@ -28,8 +28,40 @@
 
     <main>
 
+      <!-- CONNEXION -->
+      <section id="authView" class="auth-view" aria-labelledby="authTitle">
+        <div class="auth-card">
+          <img class="auth-icon" src="./icon-512.png" alt="" width="68" height="68">
+          <h2 id="authTitle">Connexion</h2>
+          <p id="authMessage" class="auth-message" role="status" aria-live="polite">
+            Vérification de la connexion…
+          </p>
+          <form id="loginForm">
+            <label for="loginEmail">Adresse e-mail</label>
+            <input id="loginEmail" type="email" name="email" autocomplete="username"
+              autocapitalize="none" spellcheck="false" required disabled>
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" type="password" name="password"
+              autocomplete="current-password" required disabled>
+            <button id="loginBtn" class="primary-btn" type="submit" disabled>Se connecter</button>
+          </form>
+          <p class="auth-note">En cas d'oubli du mot de passe, contacte l'administrateur.</p>
+        </div>
+      </section>
+
       <!-- ACCUEIL -->
-      <section id="homeView" class="view active">
+      <section id="homeView" class="view">
+        <div class="account-card">
+          <div class="account-identity">
+            <span class="account-label">Connecté en tant que</span>
+            <strong id="accountName"></strong>
+          </div>
+          <button id="logoutBtn" class="account-logout" type="button">Déconnexion</button>
+        </div>
+        <div id="legacyImportCard" class="legacy-import-card hidden">
+          <p>Des résultats de l'ancienne version sont disponibles sur cet appareil.</p>
+          <button id="legacyImportBtn" class="account-logout" type="button">Récupérer mes anciens résultats</button>
+        </div>
         <div class="chapter-card">
           <label for="chapterSelect">Chapitre du référentiel</label>
           <select id="chapterSelect">
@@ -169,7 +201,7 @@
 
       <p class="reset-warning">
         Êtes-vous sûr de vouloir réinitialiser l'appli ?
-        Toutes les réponses, erreurs et révisions seront supprimées.
+        Toutes les réponses, erreurs et révisions de ton compte enregistrées sur cet appareil seront supprimées.
       </p>
 
       <div class="delete-actions">
@@ -238,6 +270,8 @@
   <script src="questions-F6.js"></script>
   <script src="questions-F7.js"></script>
   
-  <script src="./app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js?v=auth1"></script>
+  <script src="./app.js?v=auth1"></script>
 </body>
 </html>

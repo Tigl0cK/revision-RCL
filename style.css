@@ -708,3 +708,119 @@ main {
     padding: 22px 24px 40px;
   }
 }
+
+
+/* Connexion et compte utilisateur */
+.auth-view {
+  max-width: 440px;
+  margin: 18px auto 0;
+}
+.auth-card, .account-card, .legacy-import-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.auth-card {
+  padding: 26px 22px;
+}
+.auth-icon {
+  display: block;
+  border-radius: 15px;
+  margin: 0 auto 16px;
+}
+.auth-card h2 {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 24px;
+}
+.auth-card label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.auth-card input {
+  display: block;
+  width: 100%;
+  border: 1px solid #cfd7e3;
+  color: var(--text);
+  background: #fff;
+  border-radius: 12px;
+  padding: 13px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.auth-card input:focus-visible, .account-logout:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+.auth-message {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+.auth-message:empty { display: none; }
+.auth-message.error {
+  color: var(--red);
+  background: var(--red-soft);
+  border-radius: 10px;
+  padding: 10px;
+}
+.auth-card .primary-btn {
+  margin-top: 20px;
+}
+.auth-card .primary-btn:disabled, .account-logout:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.auth-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+.account-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+}
+.account-identity {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.account-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+.account-logout {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 10px 12px;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--blue-soft);
+  cursor: pointer;
+}
+.legacy-import-card {
+  padding: 12px 15px;
+  margin-bottom: 12px;
+}
+.legacy-import-card p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.legacy-import-card button {
+  white-space: normal;
+  max-width: 100%;
+}
