@@ -30,11 +30,11 @@ const QUESTIONS_PARTIE_D1 = [
   // =====================================================
 
   {
-    id: "D1Q003", theme: 1, type: "qcm", source: "D 11.01",
-    question: "Un train rencontre un tableau G avant d'être dirigé sur une voie de service. À partir de quel point le conducteur doit-il observer la marche en manœuvre ?",
+    id: "D1Q003", theme: 1, type: "qcm", source: "D 11.01 / A 15.03",
+    question: "Un tableau G mobile, groupé avec le signal carré précédant l'aiguille en pointe, indique au conducteur qu'il est dirigé vers une voie de service. À partir de quel point doit-il observer la marche en manœuvre ?",
     choices: [
-      "Dès le franchissement du tableau G.",
-      "Depuis l'aiguille donnant accès à la voie de service."
+      "Dès le franchissement du signal carré avec lequel le tableau G est groupé.",
+      "Depuis l'aiguille qui donne accès à la voie de service."
     ],
     correct: 1
   },
@@ -55,18 +55,18 @@ const QUESTIONS_PARTIE_D1 = [
   // =====================================================
 
   {
-    id: "D1Q005", theme: 1, type: "qcm", source: "D 11.02",
-    question: "En cas général, un conducteur prévoit une perte de temps en aval entre deux points d'arrêt. Jusqu'à quelle avance peut-il prendre de lui-même pour la compenser ?",
+    id: "D1Q005", theme: 1, type: "qcm", source: "D 11.02 / E 22.03",
+    question: "Dans le cas général, sans repérage horaire particulier, une perte de temps de plus de trois minutes est prévue à la fiche ARTIC entre deux points d’arrêt. Aucun point d’horaire obligé ne s’interpose. Quelle avance le conducteur peut-il prendre de lui-même pour la compenser ?",
     choices: [
-      "3 minutes.",
-      "5 minutes."
+      "Au plus trois minutes entre le dernier point d’arrêt avant la zone et la zone elle-même, sans partir avant l’heure prévue.",
+      "Au plus cinq minutes sur le même parcours, sans partir avant l’heure prévue."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q006", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Une perte de temps est prévue entre deux points d'arrêt et un point d'horaire obligé se trouve avant la zone concernée. À partir d'où l'avance destinée à compenser cette perte peut-elle être prise ?",
+    id: "D1Q006", theme: 1, type: "qcm", source: "D 11.02 / E 22.03",
+    question: "Dans le cas général, une perte de temps est prévue à la fiche ARTIC entre deux points d’arrêt ; un point d’horaire obligé se trouve entre le dernier arrêt et la zone concernée. À partir d’où l’avance compensatrice peut-elle être prise ?",
     choices: [
       "Dès le dernier point d'arrêt précédant la zone.",
       "Seulement à partir du point d'horaire obligé."
@@ -106,17 +106,17 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q010", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Dans les mêmes conditions, la durée d'un arrêt [C] est seulement réduite, sans être supprimée. L'avance acquise peut-elle être conservée sans formalité ?",
+    question: "Un train ne transportant pas de voyageurs circule sur une ligne à double voie régulée et à circulation en avance. La durée d’un arrêt [C] est réduite. L’avance acquise peut-elle être conservée sans formalité ?",
     choices: [
-      "Non, cette possibilité ne concerne que les arrêts totalement supprimés.",
-      "Oui."
+      "Non, cette possibilité suppose la suppression complète de l’arrêt.",
+      "Oui, jusqu’à la prochaine gare d’arrêt régulier."
     ],
     correct: 1
   },
 
   {
-    id: "D1Q011", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Sur une ligne à circulation en avance, une perte de temps prévue en aval a fait l'objet d'un avis-signalisation. Où l'avance compensatrice peut-elle être prise ?",
+    id: "D1Q011", theme: 1, type: "qcm", source: "D 11.02 / E 22.02",
+    question: "Sur une ligne à double voie ou à voie banalisée à circulation en avance, une perte de temps prévue en aval a fait l’objet d’un avis-signalisation. Aucun avis contraire n’a été donné par le SGC. Sur quelle partie du parcours l’avance compensatrice peut-elle être prise ?",
     choices: [
       "Entre la dernière gare d'arrêt précédant la zone de limitation et cette zone.",
       "À n'importe quel point du parcours précédant la limitation."
@@ -126,7 +126,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q012", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Une ligne autorise les trains à prendre d'eux-mêmes une avance atteignant 10 minutes. Le train concerné a une vitesse limite supérieure à 160 km/h sur la section. Peut-il utiliser cette possibilité jusqu'à 10 minutes ?",
+    question: "Une perte de temps est prévue à ARTIC sur une ligne désignée comme autorisant une avance compensatrice pouvant atteindre 10 minutes. La vitesse limite du train sur cette section dépasse 160 km/h. Peut-il bénéficier du plafond de 10 minutes ?",
     choices: [
       "Oui, la mention portée au livret de lignes suffit.",
       "Non."
@@ -134,19 +134,11 @@ const QUESTIONS_PARTIE_D1 = [
     correct: 1
   },
 
-  {
-    id: "D1Q013", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Un train arrive en avance d'une ligne à double voie dans une gare de jonction puis doit poursuivre sur une ligne à voie unique à circulation en avance. Peut-il conserver automatiquement l'avance acquise ?",
-    choices: [
-      "Non, cette conservation sur voie unique doit être autorisée par le service chargé de la gestion des circulations.",
-      "Oui, puisque la voie unique est elle-même à circulation en avance."
-    ],
-    correct: 0
-  },
+  // D1Q013 — question suspendue (circulation en avance sur voie unique : dispositions discordantes à clarifier). Identifiant réservé.
 
   {
     id: "D1Q014", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Lorsqu'une avance acquise doit être autorisée pour être conservée sur voie unique, le service chargé de la gestion des circulations peut-il faire arrêter le train avant de donner l'ordre correspondant ?",
+    question: "Lorsqu’un ordre du SGC est nécessaire pour conserver une avance acquise à la jonction vers une voie unique, le SGC peut-il faire arrêter le train avant de transmettre cet ordre ?",
     choices: [
       "Non, l'ordre doit nécessairement être transmis en marche.",
       "Oui, s'il y a lieu."
@@ -156,7 +148,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q015", theme: 1, type: "qcm", source: "D 11.02",
-    question: "Le régulateur demande au conducteur s'il peut prendre de l'avance afin d'arriver à un point précis à une heure donnée. Quelle est la première responsabilité du conducteur ?",
+    question: "Sur une ligne à double voie ou à voie banalisée, régulée, à circulation en avance et équipée de radio, le régulateur demande au conducteur s’il peut prendre de l’avance pour atteindre un point précis à une heure donnée. Que doit faire le conducteur en premier lieu ?",
     choices: [
       "Déterminer si cela est possible compte tenu notamment de l'engin moteur, de la masse remorquée et de sa position sur la ligne.",
       "Prendre immédiatement l'avance demandée, le régulateur ayant déjà vérifié sa faisabilité."
@@ -196,7 +188,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q018", theme: 1, type: "qcm", source: "D 11.04",
-    question: "De nuit, le conducteur rencontre une pancarte S accompagnée d'une pancarte J. En l'absence d'autre motif imposant l'usage de l'avertisseur, doit-il obligatoirement l'utiliser ?",
+    question: "À 21 heures, le conducteur rencontre une pancarte S accompagnée d’une pancarte J. En l’absence d’autre motif imposant l’usage de l’avertisseur, doit-il obligatoirement l’utiliser ?",
     choices: [
       "Oui, la pancarte J modifie seulement la durée du signal sonore.",
       "Non, l'obligation n'est pas imposée entre 20 h et 7 h."
@@ -315,18 +307,18 @@ const QUESTIONS_PARTIE_D1 = [
   // =====================================================
 
   {
-    id: "D1Q029", theme: 1, type: "qcm", source: "D 12.02",
-    question: "Un arrêt régulier doit être supprimé dans une gare de voie unique. Le conducteur a été avisé verbalement à l'avance. Peut-il considérer cette information comme suffisante pour traverser la gare sans autre condition particulière ?",
+    id: "D1Q029", theme: 1, type: "qcm", source: "D 12.02 / A 16.01",
+    question: "Un train sans service à effectuer est autorisé à supprimer son arrêt régulier dans une gare de voie unique qui n’est pas d’arrêt général. Le conducteur en a été avisé. L’ouverture du signal de sortie dispense-t-elle de percevoir le signal à main d’autorisation de mouvement ?",
     choices: [
-      "Non, il doit notamment percevoir le signal à main d'AuM pour passer sans arrêt.",
-      "Oui, l'avis préalable suffit dès lors que les signaux sont ouverts."
+      "Non, il doit aussi percevoir le signal à main et en accuser réception par un coup bref d’avertisseur.",
+      "Oui, l’avis préalable et l’ouverture du signal de sortie suffisent."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q030", theme: 1, type: "qcm", source: "D 12.02",
-    question: "Dans une gare de voie unique, le conducteur avisé de la suppression de son arrêt régulier ne perçoit pas le signal à main d'AuM. Quelle conduite est prescrite ?",
+    id: "D1Q030", theme: 1, type: "qcm", source: "D 12.02 / A 16.01",
+    question: "Dans une gare de voie unique qui n’est pas d’arrêt général, le conducteur a été avisé que son arrêt régulier est supprimé. Il ne perçoit pas le signal à main d’autorisation de mouvement. Quelle conduite est prescrite ?",
     choices: [
       "Poursuivre si le signal de sortie est ouvert.",
       "S'arrêter."
@@ -335,11 +327,11 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q031", theme: 1, type: "qcm", source: "D 12.02",
-    question: "Le conducteur n'a pas été informé à l'avance de la suppression de son arrêt régulier. À son arrivée en gare, le signal à main d'AuM lui est présenté. Que signifie cette présentation dans ce cas ?",
+    id: "D1Q031", theme: 1, type: "qcm", source: "D 12.02 / A 16.01",
+    question: "Dans une gare autre que d’arrêt général, un arrêt régulier d’un train sans service à effectuer a été autorisé à être supprimé. Le conducteur, non avisé à l’avance, perçoit le signal à main d’autorisation de mouvement à son arrivée. Quelle conduite est prévue ?",
     choices: [
-      "Elle peut permettre la suppression de l'arrêt ; le conducteur accuse réception et passe sans arrêt si rien ne s'y oppose.",
-      "Elle ne peut être prise en compte qu'après que le train a marqué son arrêt régulier."
+      "Accuser réception par un coup bref d’avertisseur et passer sans arrêt si rien ne s’y oppose.",
+      "Marquer l’arrêt régulier avant d’accuser réception du signal à main."
     ],
     correct: 0
   },
@@ -361,7 +353,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q033", theme: 1, type: "qcm", source: "D 12.03",
-    question: "Un train doit exceptionnellement être arrêté à 40 mètres en amont de son point d'arrêt habituel. En l'absence de repérage particulier, le conducteur doit-il obligatoirement avoir été prévenu de cette modification ?",
+    question: "Sur voie principale, un train doit exceptionnellement s’arrêter à 40 mètres en amont de son point d’arrêt habituel. En l’absence de repérage particulier, cette situation impose-t-elle un avis préalable au titre du déplacement du point d’arrêt ?",
     choices: [
       "Non, l'obligation spécifique d'information concerne un arrêt à plus de 50 mètres en amont.",
       "Oui, toute modification du point d'arrêt impose un avis préalable."
@@ -370,8 +362,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q034", theme: 1, type: "qcm", source: "D 12.03",
-    question: "Le train doit exceptionnellement être arrêté à plus de 50 mètres en amont du point habituel, mais son entrée en gare s'effectue en marche à vue. L'avis préalable du conducteur reste-t-il nécessaire ?",
+    id: "D1Q034", theme: 1, type: "qcm", source: "D 12.03 / A 11.10",
+    question: "Sur voie principale, un train doit exceptionnellement être arrêté à plus de 50 mètres en amont du point habituel, mais son entrée en gare s’effectue en marche à vue. L’avis préalable reste-t-il nécessaire ?",
     choices: [
       "Oui, sans exception.",
       "Non."
@@ -380,11 +372,11 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q035", theme: 1, type: "qcm", source: "D 12.03",
-    question: "Le point d'arrêt exceptionnel doit être situé en aval du point d'arrêt habituel. Quelle disposition particulière est prévue ?",
+    id: "D1Q035", theme: 1, type: "qcm", source: "D 12.03 / A 32.01 / A 32.02 / A 32.03 / A 32.04",
+    question: "Sur voie principale, le service du train exige exceptionnellement un arrêt en aval du point habituel. Quelle disposition permet de dépasser ce point ?",
     choices: [
-      "Le conducteur reçoit en temps utile, avant l'arrêt, des ordres de manœuvre.",
-      "Le conducteur dépasse de lui-même son point habituel en marche à vue jusqu'au point indiqué."
+      "Après accord du SGC, recevoir en temps utile avant l’arrêt les ordres de manœuvre nécessaires.",
+      "Après accord du SGC, dépasser de sa propre initiative le point d’arrêt habituel en marche à vue, sans ordre de manœuvre."
     ],
     correct: 0
   },
@@ -426,7 +418,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q039", theme: 1, type: "qcm", source: "D 12.05",
-    question: "Un train est reçu sur une voie de service à entrée directe dont le signal de sortie est propre à cette seule voie. Le signal est ouvert. En l'absence d'ordres de manœuvre, doit-il s'arrêter ?",
+    question: "Un train est reçu sur une voie de service à entrée directe qui n’est pas désignée voie de circulation. Le signal de sortie, propre à cette voie, est ouvert. En l’absence d’ordre de manœuvre, doit-il s’arrêter ?",
     choices: [
       "Oui, au signal.",
       "Non, l'ouverture du signal dispense de l'arrêt."
@@ -436,7 +428,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q040", theme: 1, type: "qcm", source: "D 12.05",
-    question: "Même situation, mais la voie de service est désignée « voie de circulation » et le signal propre à cette voie autorise la poursuite du mouvement. L'arrêt reste-t-il imposé ?",
+    question: "Un train est reçu sur une voie de service désignée « voie de circulation » aux livrets de lignes. Le signal propre à cette voie autorise la poursuite du mouvement et rien d’autre n’impose l’arrêt. L’arrêt au signal reste-t-il imposé ?",
     choices: [
       "Oui, la notion de voie de circulation ne modifie pas le point d'arrêt.",
       "Non."
@@ -445,8 +437,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q041", theme: 1, type: "qcm", source: "D 12.05",
-    question: "À l'extrémité d'un groupe de voies de service convergentes, le signal de sortie s'adresse à plusieurs voies. Où le conducteur doit-il normalement arrêter son train ?",
+    id: "D1Q041", theme: 1, type: "qcm", source: "D 12.05 / A 18.01 / A 18.02 / A 18.03",
+    question: "Un train est reçu sur une voie de service à entrée directe, non désignée voie de circulation. La sortie est commandée par un signal de groupe. En l’absence d’ordres de manœuvre, où le conducteur doit-il l’arrêter ?",
     choices: [
       "De manière à ne pas engager le premier croisement du groupe d'aiguilles de sortie.",
       "Au droit du signal de groupe, même si cela engage le premier croisement."
@@ -465,11 +457,11 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q043", theme: 1, type: "qcm", source: "D 12.05",
-    question: "En double voie, un train doit être reçu par refoulement sur voie de service. Le conducteur a été préalablement avisé conformément au référentiel. Que fait-il au point d'arrêt habituel ?",
+    id: "D1Q043", theme: 1, type: "qcm", source: "D 12.05 / A 32.04",
+    question: "En double voie, un train doit être garé par refoulement sur voie de service ; le conducteur en a été avisé par une gare précédente. Un SLM commande le refoulement. Comment aborde-t-il le point d’arrêt habituel ?",
     choices: [
-      "Il le dépasse sans marquer l'arrêt, en marche en manœuvre, jusqu'au point prévu.",
-      "Il doit obligatoirement y marquer l'arrêt avant de commencer le refoulement."
+      "Il le dépasse sans marquer l’arrêt, en marche en manœuvre jusqu’au point prévu, en obéissant aux signaux implantés à demeure.",
+      "Il doit marquer l’arrêt au point habituel puis attendre un nouvel ordre, même si les signaux implantés à demeure permettent de poursuivre."
     ],
     correct: 0
   },
@@ -520,8 +512,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q048", theme: 1, type: "qcm", source: "D 12.06",
-    question: "Dans ce cas exceptionnel de réception sur voie occupée sans arrêt normal et sans signalisation convenable, à partir d'où le conducteur est-il guidé par ordres de manœuvre ?",
+    id: "D1Q048", theme: 1, type: "qcm", source: "D 12.06 / A 33.05",
+    question: "Un train sans arrêt normal doit exceptionnellement être reçu sur une voie occupée, en l’absence de signalisation convenable ; il a été arrêté au signal commandant l’accès à l’itinéraire et avisé verbalement. À partir d’où est-il guidé par ordres de manœuvre ?",
     choices: [
       "Depuis le signal commandant l'accès à l'itinéraire.",
       "Depuis l'origine du quai ou de la voie jusqu'au point où l'arrêt doit être obtenu."
@@ -585,8 +577,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q054", theme: 1, type: "qcm", source: "D 13.02",
-    question: "Le conducteur a obtenu « PPE sol terminé ». Son paramétrage KVB n'est pas encore réalisé. Peut-il considérer le train prêt pour expédition ?",
+    id: "D1Q054", theme: 1, type: "qcm", source: "D 13.02 / C 31.03 / D 21.02",
+    question: "À l’origine du train, sur un engin moteur équipé du KVB avec panneau de données, le conducteur a obtenu « PPE sol terminé » mais n’a pas réalisé le paramétrage KVB. Peut-il considérer son train prêt pour expédition ?",
     choices: [
       "Oui, le paramétrage KVB appartient au processus de conduite et non au PPE.",
       "Non, le paramétrage bord appartient au PPE bord."
@@ -595,21 +587,21 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q055", theme: 1, type: "qcm", source: "D 13.02",
-    question: "Le PPE sol et le PPE bord sont terminés. Cela suffit-il, à lui seul, à autoriser le départ du train ?",
+    id: "D1Q055", theme: 1, type: "qcm", source: "D 13.01 / D 13.02 / D 13.03 / D 13.04",
+    question: "À l’origine, PPE sol et bord sont terminés, l’heure de départ est atteinte et le signal de sortie ouvert concerne bien la voie du train. Le ST n’a pas été obtenu. Peut-on partir ?",
     choices: [
-      "Non.",
-      "Oui, sous réserve que le signal de sortie ne soit pas fermé."
+      "Non, l’assurance que le service du train est terminé reste nécessaire.",
+      "Oui, l’ouverture du signal de sortie dispense de l’assurance ST lorsque le PPE est terminé."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q056", theme: 1, type: "qcm", source: "D 13.03",
-    question: "Le conducteur vient de recevoir « ST terminé ». Peut-il se mettre en mouvement sur cette seule assurance ?",
+    id: "D1Q056", theme: 1, type: "qcm", source: "D 13.01 / D 13.02 / D 13.03 / D 13.04",
+    question: "À l’origine, PPE et ST sont terminés et l’heure de départ est atteinte. Le signal de sortie n’est pas visible ; aucune disposition ne permet de s’avancer pour l’observer. Le conducteur peut-il partir ?",
     choices: [
-      "Oui, le ST constitue l'étape finale du processus de départ.",
-      "Non."
+      "Oui, le ST terminé vaut AuM en l’absence de signal de sortie visible.",
+      "Non, il doit encore obtenir l’AuM auprès du SGC."
     ],
     correct: 1
   },
@@ -620,18 +612,18 @@ const QUESTIONS_PARTIE_D1 = [
   // =====================================================
 
   {
-    id: "D1Q057", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après un arrêt prescrit en dehors d'un établissement, une nouvelle AuM est-elle requise pour reprendre la marche ?",
+    id: "D1Q057", theme: 1, type: "qcm", source: "D 13.04 / D 13.05 / C 31.08",
+    question: "Après un arrêt prescrit en pleine voie, les autres conditions de reprise sont satisfaites. Une nouvelle AuM est-elle nécessaire et quelle règle de reprise applique-t-on ?",
     choices: [
-      "Non.",
-      "Oui, comme après tout arrêt prévu."
+      "Aucune nouvelle AuM ; appliquer la règle de reprise après un arrêt accidentel.",
+      "Une nouvelle AuM est nécessaire ; après sa réception, reprendre directement en marche normale."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q058", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après réception sur voie de service, le conducteur doit-il obtenir une AuM avant de se remettre en mouvement, même si l'arrêt n'était pas prévu à l'horaire ?",
+    id: "D1Q058", theme: 1, type: "qcm", source: "D 13.04 / D 12.05",
+    question: "Après avoir marqué l’arrêt sur une voie de service, le conducteur doit-il obtenir une AuM avant de se remettre en mouvement, même si cet arrêt n’était pas prévu à l’horaire ?",
     choices: [
       "Non, seulement après un arrêt prévu.",
       "Oui, dans tous les cas."
@@ -650,8 +642,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q060", theme: 1, type: "qcm", source: "D 13.04",
-    question: "À l'origine, le signal de sortie n'est pas visible. En règle générale, que doit faire le conducteur si aucune disposition particulière ne l'autorise à s'avancer ?",
+    id: "D1Q060", theme: 1, type: "qcm", source: "D 13.04 / A 16.03",
+    question: "À l’origine, le signal de sortie n’est pas visible ; aucun panneau de BAL à plaque F n’est visible entre le point de stationnement et ce signal et aucune mention du livret de lignes ne permet de s’avancer. Que doit faire le conducteur ?",
     choices: [
       "S'avancer en marche à vue jusqu'à voir le signal.",
       "Solliciter et recevoir l'AuM auprès du SGC."
@@ -670,18 +662,18 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q062", theme: 1, type: "qcm", source: "D 13.04",
-    question: "À l'origine, le signal de sortie n'est pas visible, mais en BAL un panneau à plaque F est visible entre le point de stationnement et ce signal. Lorsque les autres conditions de départ sont réunies, le conducteur peut-il s'avancer vers le signal ?",
+    id: "D1Q062", theme: 1, type: "qcm", source: "D 13.04 / A 18.01 / A 11.10",
+    question: "À l’origine d’un train en gare de voie unique équipée en BAL, le signal de sortie est invisible mais un panneau à plaque F est visible entre le train et le signal. PPE, ST et heure de départ sont satisfaits. Jusqu’où peut-il s’avancer ?",
     choices: [
-      "Non, seule une mention spécifique du livret de lignes le permet.",
-      "Oui."
+      "En marche à vue jusqu’au signal de sortie, même si cela impose de franchir le chevron sans connaître l’indication de sortie.",
+      "En marche à vue jusqu’à pouvoir observer le signal, sans dépasser le chevron pointe en haut avant d’avoir l’assurance que le signal de sortie est ouvert."
     ],
     correct: 1
   },
 
   {
-    id: "D1Q063", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après un arrêt prévu dans un établissement PL, aucune disposition particulière ni avis contraire du SGC n'existe. Qu'est-ce qui constitue l'AuM ?",
+    id: "D1Q063", theme: 1, type: "qcm", source: "D 13.04 / E 22.03",
+    question: "Après un arrêt prévu sur voie principale dans un établissement PL, sans disposition particulière aux livrets de lignes ni avis contraire du SGC, qu’est-ce qui constitue l’AuM ?",
     choices: [
       "La mention PL portée aux documents horaires.",
       "Uniquement l'ouverture du signal de sortie."
@@ -690,11 +682,11 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q064", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après un arrêt prévu sur voie de service, le signal de groupe est ouvert mais aucun TIP ou TLC ne permet d'identifier la voie concernée. Quelle disposition est requise ?",
+    id: "D1Q064", theme: 1, type: "qcm", source: "D 13.04 / A 18.02 / A 18.03 / E 30.01",
+    question: "Après un arrêt prévu sur voie de service, le signal de groupe est ouvert mais aucun TIP ou TLC ne permet d’identifier la voie concernée. Quelle assurance le conducteur doit-il obtenir ?",
     choices: [
-      "Le conducteur peut partir si le signal de groupe ne présente aucune indication restrictive.",
-      "Un échange doit permettre d'identifier le numéro du train et la voie sur laquelle il se situe."
+      "L’identification du numéro du train suffit dès lors que le signal de groupe est ouvert.",
+      "Un échange avec le SGC, directement ou par l’intermédiaire d’un opérateur au sol de Naviland Cargo, identifie le numéro du train et la voie occupée."
     ],
     correct: 1
   },
@@ -720,18 +712,18 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q067", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après un arrêt prévu de plus de 3 minutes, le conducteur se remet en mouvement. Quelle règle générale s'applique jusqu'au signal commandant l'entrée du canton suivant ?",
+    id: "D1Q067", theme: 1, type: "qcm", source: "D 13.04 / C 31.08",
+    question: "Hors établissement PL, sans indication particulière du KVB ni autre prescription, un arrêt prévu de plus de trois minutes se situe entre le signal d’annonce et le signal d’arrêt correspondant, visible à la reprise. Jusqu’où la marche à vue est-elle prescrite ?",
     choices: [
-      "Observer la marche à vue.",
-      "Se mettre seulement en mesure de respecter le signal annoncé."
+      "Jusqu’au signal commandant l’entrée du canton suivant.",
+      "Jusqu’au signal commandant l’entrée du canton suivant, avec une dispense automatique après 3 km même si ce signal n’est pas atteint."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q068", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Après un arrêt prévu de plus de 3 minutes, le conducteur n'a toujours pas atteint la fin du canton après avoir parcouru 3 km. Dans les cas où cette limite est prévue, peut-il reprendre la marche normale si rien ne s'y oppose ?",
+    id: "D1Q068", theme: 1, type: "qcm", source: "D 13.04 / D 13.05",
+    question: "Hors cas particuliers, un arrêt prévu de plus de trois minutes ne se situe pas entre un signal d’annonce et le signal d’arrêt correspondant. À la reprise, le conducteur a parcouru 3 km en marche à vue sans atteindre la fin du canton. Peut-il reprendre la marche normale si rien ne s’y oppose ?",
     choices: [
       "Non, la marche à vue est impérative jusqu'à la fin effective du canton.",
       "Oui."
@@ -740,8 +732,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q069", theme: 1, type: "qcm", source: "D 13.04",
-    question: "L'arrêt prévu ne dépasse pas 3 minutes et se situe entre le signal d'annonce et le signal d'arrêt correspondant. Le signal d'annonce avait été franchi fermé. Quelle conduite est prescrite à la reprise ?",
+    id: "D1Q069", theme: 1, type: "qcm", source: "D 13.04 / A 12.01",
+    question: "Hors établissement PL, un arrêt prévu de trois minutes au plus se situe entre le signal d’annonce franchi fermé et le signal d’arrêt correspondant, visible du point de départ. Quelle conduite est prescrite à la reprise ?",
     choices: [
       "Se mettre en mesure de respecter les indications du signal annoncé.",
       "Observer systématiquement la marche à vue jusqu'au canton suivant."
@@ -751,7 +743,7 @@ const QUESTIONS_PARTIE_D1 = [
 
   {
     id: "D1Q070", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Même situation, mais le signal d'annonce avait été franchi ouvert et l'arrêt ne dépasse pas 3 minutes. Quelle reprise est prévue ?",
+    question: "Hors établissement PL et cas particuliers, un arrêt prévu de trois minutes au plus se situe entre le signal d’annonce franchi ouvert et le signal d’arrêt correspondant. Les autres conditions de reprise sont réunies. Quelle reprise est prévue ?",
     choices: [
       "Marche à vue jusqu'au signal annoncé.",
       "Marche normale."
@@ -770,8 +762,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q072", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Le conducteur se met en mouvement en BA depuis une voie dont la sortie est commandée par un feu blanc. Jusqu'où doit-il observer la marche à vue ?",
+    id: "D1Q072", theme: 1, type: "qcm", source: "D 13.04 / A 13.02",
+    question: "En BA, un train se met en mouvement depuis une voie dont le signal de sortie présente un feu blanc et donne accès à une voie principale. Jusqu’où observe-t-il la marche à vue ?",
     choices: [
       "Jusqu'au dégagement des appareils de voie.",
       "Jusqu'au signal commandant l'entrée du canton suivant."
@@ -780,8 +772,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q073", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Dans ce même cas en BA, quelle règle supplémentaire concerne les appareils de voie de la zone correspondante ?",
+    id: "D1Q073", theme: 1, type: "qcm", source: "D 13.04 / A 13.02",
+    question: "En BA, un train se met en mouvement depuis une voie dont le signal de sortie présente un feu blanc et donne accès à une voie principale. En plus de la marche à vue, quelle règle concerne les appareils de voie de la zone correspondante ?",
     choices: [
       "Ne pas dépasser 30 km/h.",
       "La marche à vue suffit ; aucun taux particulier n'est prévu."
@@ -790,28 +782,28 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q074", theme: 1, type: "qcm", source: "D 13.04",
-    question: "En BM, le conducteur part d'une voie de service sans signal de sortie. Aucun sémaphore ni carré n'existe avant la sortie de la gare. Jusqu'où observe-t-il la marche à vue ?",
+    id: "D1Q074", theme: 1, type: "qcm", source: "D 13.04 / A 13.02",
+    question: "En BM, un train part d’une voie de service sans signal de sortie vers une voie principale. Aucun sémaphore ni carré n’existe avant la sortie de la gare, qui comporte plusieurs postes successifs. Jusqu’où observe-t-il la marche à vue ?",
     choices: [
-      "Jusqu'au premier signal rencontré après la gare.",
-      "Dans toute la zone du poste."
+      "Dans toute la zone de l’ensemble des postes successifs, même après le plus proche.",
+      "Jusqu’au plus prochain de ces postes, sans dépasser 30 km/h sur les appareils de voie de la zone correspondante."
     ],
     correct: 1
   },
 
   {
-    id: "D1Q075", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Au départ d'une voie principale vers une autre voie principale, aucune information ne renseigne sur la vitesse limite des appareils de voie. Après les avoir franchis à 30 km/h au plus, quand la vitesse normale peut-elle être reprise ?",
+    id: "D1Q075", theme: 1, type: "qcm", source: "D 13.04 / A 14.02 / A 14.03 / A 14.04",
+    question: "Dans une gare de voie unique, un train part d’une voie principale vers une autre. Ni signalisation ni livret de lignes ne renseignent sur la vitesse des appareils de voie. À 30 km/h au plus sur les aiguilles, quand peut-il reprendre sa vitesse normale si rien ne s’y oppose ?",
     choices: [
-      "Lorsque le dernier véhicule a franchi l'aiguille ou la dernière aiguille concernée.",
-      "Dès que l'engin moteur a franchi la dernière aiguille."
+      "Lorsque le dernier véhicule a franchi l’aiguille de sortie de la gare.",
+      "Lorsque le dernier véhicule a franchi la dernière aiguille utilisée pour changer de voie, même si l’aiguille de sortie n’est pas dégagée."
     ],
     correct: 0
   },
 
   {
-    id: "D1Q076", theme: 1, type: "qcm", source: "D 13.04",
-    question: "Au départ d'une voie de service, jusqu'à quand la vitesse est-elle limitée à 30 km/h en l'absence d'indication autorisant un taux supérieur ?",
+    id: "D1Q076", theme: 1, type: "qcm", source: "D 13.04 / A 13.02",
+    question: "Au départ d’une voie de service vers une voie principale, aucune indication n’autorise un taux supérieur à 30 km/h. Sous réserve des restrictions plus basses éventuelles, jusqu’à quand s’applique ce plafond ?",
     choices: [
       "Jusqu'au franchissement de la dernière aiguille par l'engin moteur.",
       "Jusqu'à ce que le train soit parvenu en entier sur la voie principale."
@@ -825,11 +817,11 @@ const QUESTIONS_PARTIE_D1 = [
   // =====================================================
 
   {
-    id: "D1Q077", theme: 1, type: "qcm", source: "D 13.05",
-    question: "Après un arrêt accidentel sur une ligne à signalisation au sol, le conducteur n'a pas atteint la fin du canton après 3 km de marche à vue. Peut-il reprendre la marche normale si rien ne s'y oppose ?",
+    id: "D1Q077", theme: 1, type: "qcm", source: "D 13.05 / C 31.08",
+    question: "Après un arrêt accidentel sur une ligne à signalisation au sol, le visualisateur KVB présente TC. Le train a parcouru moins de 3 km depuis la reprise et n’a pas atteint la fin du canton. Cette indication suffit-elle à reprendre la marche normale ?",
     choices: [
-      "Oui.",
-      "Non, il doit obligatoirement atteindre le signal commandant l'entrée du canton suivant."
+      "Non, la présentation de TC ne dispense pas de la règle de reprise après un arrêt accidentel.",
+      "Oui, TC autorise cette reprise avant la fin du canton en l’absence d’autre restriction."
     ],
     correct: 0
   },
@@ -900,8 +892,8 @@ const QUESTIONS_PARTIE_D1 = [
   },
 
   {
-    id: "D1Q084", theme: 1, type: "qcm", source: "D 13.07",
-    question: "Dans la situation précédente, la machine de pousse est arrêtée sur une ligne à voie unique. Dans quel sens la protection doit-elle être réalisée ?",
+    id: "D1Q084", theme: 1, type: "qcm", source: "D 13.07 / F 43.01",
+    question: "Une machine de pousse non attelée s’arrête alors que le train poussé a poursuivi sa marche. Le parcours de pousse comporte au moins un canton entier de BM et la ligne est à voie unique. Dans quel sens doit-elle être protégée comme un obstacle ?",
     choices: [
       "Uniquement du côté d'où peut provenir le train suivant.",
       "Dans les deux sens."

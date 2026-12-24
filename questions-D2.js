@@ -15,8 +15,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q002", theme: 2, type: "qcm", source: "D 20.01",
-    question: "Un engin dispose des régimes « projecteur », « fanal » et « projecteur réduit ». De nuit, la voie longe une chaussée routière. Quel régime doit être utilisé ?",
+    id: "D2Q002", theme: 2, type: "qcm", source: "D 20.01 / F 43.11",
+    question: "De nuit, la voie longe une chaussée routière et il existe un risque d’éblouissement. L’engin dispose des régimes projecteur, fanal et projecteur réduit. Quel régime faut-il utiliser ?",
     choices: [
       "Le régime « projecteur réduit ».",
       "Le régime « fanal » dans tous les cas."
@@ -60,11 +60,11 @@ const QUESTIONS_PARTIE_D2 = [
   // =====================================================
 
   {
-    id: "D2Q006", theme: 2, type: "qcm", source: "D 21.01",
-    question: "Lors de l'accostage avec une locomotive seule, quel frein doit obligatoirement être utilisé ?",
+    id: "D2Q006", theme: 2, type: "qcm", source: "D 21.01 / C 12.01 / F 41.01",
+    question: "Une locomotive seule a circulé HLP à la vitesse des ME 120 au frein automatique. Elle doit maintenant accoster une rame, hors conditions de neige. Le frein automatique utilisé en circulation reste-t-il celui à utiliser pour l’accostage ?",
     choices: [
-      "Le frein direct.",
-      "Le frein automatique."
+      "Non, l’accostage avec une locomotive seule s’effectue obligatoirement au frein direct.",
+      "Oui, l’obligation d’utiliser le frein automatique pour ce parcours HLP s’étend à l’accostage."
     ],
     correct: 0
   },
@@ -80,8 +80,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q008", theme: 2, type: "qcm", source: "D 21.01",
-    question: "Après compression des tampons, le conducteur n'est plus en locomotive seule. Quel frein utilise-t-il pour immobiliser l'ensemble avant de ramener la traction à zéro et de commander « NEUTRE » ?",
+    id: "D2Q008", theme: 2, type: "qcm", source: "D 21.01 / C 25.02 / E 11.08",
+    question: "Un groupe de deux locomotives en UM accoste une rame. Après compression des tampons, quel frein doit être serré avant de ramener le manipulateur de traction à zéro et de commander « NEUTRE » ?",
     choices: [
       "Le frein automatique.",
       "Le frein direct."
@@ -145,11 +145,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q014", theme: 2, type: "qcm", source: "D 21.02",
-    question: "Le conducteur constate une incohérence entre le bulletin de freinage, l'étiquette de chargement du premier véhicule et l'état de sa suspension. Peut-il se limiter au bulletin de freinage ?",
+    id: "D2Q014", theme: 2, type: "qcm", source: "D 21.02 / B 10.06",
+    question: "Sur le premier véhicule freiné d’un train entier MA, la position du dispositif vide-chargé ne concorde pas avec les indications du bulletin de freinage et les indices tirés de l’étiquette de chargement et des suspensions. Que doit faire le conducteur ?",
     choices: [
-      "Non, la cohérence entre ces éléments doit être vérifiée.",
-      "Oui, le bulletin de freinage fait foi pour cette vérification."
+      "Vérifier la cohérence entre ces éléments et aviser l’agent-formation en cas d’anomalie.",
+      "Retenir la masse figurant au bulletin de freinage et modifier lui-même le dispositif sans avis à l’agent-formation."
     ],
     correct: 0
   },
@@ -160,8 +160,8 @@ const QUESTIONS_PARTIE_D2 = [
   // =====================================================
 
   {
-    id: "D2Q015", theme: 2, type: "qcm", source: "D 21.03",
-    question: "Un train est remorqué par deux engins moteurs en tête. Sauf particularité, comment est déterminée leur masse admissible globale ?",
+    id: "D2Q015", theme: 2, type: "qcm", source: "D 21.03 / B 60.04 / B 60.05",
+    question: "Un train est remorqué par deux engins moteurs en tête, sans pousse. Hors particularité des livrets de lignes, comment déterminer leur masse admissible globale ?",
     choices: [
       "Elle est limitée à celle du plus puissant des deux engins.",
       "Elle peut atteindre la somme des masses admissibles des deux engins, sans dépasser la limite de résistance des attelages."
@@ -190,21 +190,21 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q018", theme: 2, type: "qcm", source: "D 21.03",
-    question: "Après application du guide de dépannage, un ou plusieurs moteurs de traction sont isolés. Aucune limite maximale « Messageries et marchandises » n'est indiquée. Quelle valeur utiliser pour déterminer la masse remorquable ?",
+    id: "D2Q018", theme: 2, type: "qcm", source: "D 21.03 / E 22.07 / F 50.04",
+    question: "Après application du guide de dépannage, des moteurs de traction de la locomotive de remorque sont isolés. Le livret de lignes ne fournit pas de limite maximale « Messagerie et marchandises ». Sur quelle base déterminer la masse remorquable ?",
     choices: [
-      "La limite maximale « Voyageurs ».",
-      "La masse admissible normale avant isolement."
+      "La limite maximale « Voyageurs » et le nombre de moteurs de traction restant en service.",
+      "La masse admissible normale avant isolement et le nombre de moteurs de traction restant en service."
     ],
     correct: 0
   },
 
   {
-    id: "D2Q019", theme: 2, type: "qcm", source: "D 21.03",
-    question: "Lors d'une demande de secours, la masse de la circulation dépasse la limite maximale remorquable ou la limite de résistance des attelages ainsi déterminée. Quelle conclusion doit transmettre le conducteur ?",
+    id: "D2Q019", theme: 2, type: "qcm", source: "D 21.03 / F 44.01 / F 44.02 / F 44.03 / F 44.04",
+    question: "Pour un secours envisagé, la masse à remorquer dépasse la limite maximale remorquable ou la limite de résistance des attelages déterminée pour cette opération. Quelle information le conducteur transmet-il ?",
     choices: [
-      "Le secours reste possible avec une limitation de vitesse.",
-      "Le secours est impossible."
+      "Le secours est possible dans ces conditions sous réserve d’une vitesse réduite fixée par le régulateur.",
+      "Le secours est impossible dans ces conditions ; en aviser l’agent-circulation ou le régulateur."
     ],
     correct: 1
   },
@@ -225,8 +225,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q021", theme: 2, type: "qcm", source: "D 21.04",
-    question: "Les livrets de lignes ne donnent aucune vitesse correspondant exactement à l'indice de composition du train. Quelle vitesse retenir ?",
+    id: "D2Q021", theme: 2, type: "qcm", source: "D 21.04 / B 30.01 / B 30.11",
+    question: "Dans le cas général, hors particularité propre à la catégorie du train, le livret de lignes ne donne pas de vitesse correspondant exactement à son indice de composition sur la section. Quelle vitesse de catégorie retenir ?",
     choices: [
       "La vitesse de l'indice supérieur le plus proche en appliquant une marge.",
       "La vitesse correspondant à l'indice inférieur le plus proche."
@@ -280,8 +280,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q026", theme: 2, type: "qcm", source: "D 21.05",
-    question: "Un tête-à-queue agent seul doit exceptionnellement être réalisé sur un faisceau dont la déclivité est supérieure à 5 mm/m. Est-il admis avec les seuls moyens d'immobilisation de l'engin moteur ?",
+    id: "D2Q026", theme: 2, type: "qcm", source: "D 21.05 / F 10.03",
+    question: "En l’absence d’agent habilité à la TCS PDT_K, un tête-à-queue doit exceptionnellement être effectué sur un faisceau dont la déclivité dépasse 5 mm/m. Peut-il être réalisé agent seul ?",
     choices: [
       "Non.",
       "Oui, en ajoutant deux cales antidérive."
@@ -300,8 +300,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q028", theme: 2, type: "qcm", source: "D 21.05",
-    question: "Après un tête-à-queue, l'engin moteur qui était acheminé en véhicule est utilisable et compatible avec la masse remorquée. Peut-il assurer la remorque du train ?",
+    id: "D2Q028", theme: 2, type: "qcm", source: "D 21.05 / B 10.06 / E 24.08",
+    question: "Lors d’un tête-à-queue agent seul, l’engin moteur acheminé en véhicule est utilisable et compatible avec la masse remorquée. Peut-il assurer la remorque à l’issue du mouvement ?",
     choices: [
       "Oui.",
       "Non, un engin initialement acheminé en véhicule ne peut pas devenir engin de remorque sans nouveau bulletin de freinage."
@@ -310,11 +310,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q029", theme: 2, type: "qcm", source: "D 21.05",
-    question: "Après un tête-à-queue, l'engin assurant désormais la remorque est d'une série différente de celle indiquée sur le bulletin de freinage d'origine. Que prévoit le référentiel ?",
+    id: "D2Q029", theme: 2, type: "qcm", source: "D 21.05 / B 10.06 / E 24.08",
+    question: "Après un tête-à-queue agent seul, l’engin moteur assurant désormais la remorque est d’une série différente de celle indiquée sur le bulletin de freinage d’origine. Que prévoit le RCL ?",
     choices: [
-      "Le bulletin d'origine doit obligatoirement être remplacé.",
-      "Le conducteur le modifie manuellement dans la colonne prévue en précisant le lieu du changement de composition."
+      "Faire remplacer systématiquement le bulletin, une modification manuelle de la série étant interdite.",
+      "Modifier manuellement le bulletin dans la colonne suivante, en précisant le lieu du changement de composition."
     ],
     correct: 1
   },
@@ -335,8 +335,8 @@ const QUESTIONS_PARTIE_D2 = [
   // =====================================================
 
   {
-    id: "D2Q031", theme: 2, type: "qcm", source: "D 22.01",
-    question: "Un engin monoc cabine possède deux postes, mais un seul est équipé du robinet de frein automatique. Quel poste doit occuper le conducteur ?",
+    id: "D2Q031", theme: 2, type: "qcm", source: "D 22.01 / F 50.05",
+    question: "Un engin moteur mono-cabine possède deux postes, mais un seul est équipé du robinet de frein automatique. Quel poste doit occuper le conducteur ?",
     choices: [
       "Le poste du côté normal d'implantation de la signalisation.",
       "Le poste équipé du robinet de frein automatique, qu'il soit à droite ou à gauche."
@@ -346,7 +346,7 @@ const QUESTIONS_PARTIE_D2 = [
 
   {
     id: "D2Q032", theme: 2, type: "qcm", source: "D 22.01",
-    question: "Un engin monoc cabine possède deux postes tous deux équipés du robinet de frein automatique. Sur une ligne où la circulation se fait à gauche, quel poste est normalement utilisé ?",
+    question: "Un engin moteur mono-cabine possède deux postes, tous deux équipés du robinet de frein automatique. Sur une ligne où la circulation se fait à gauche, quel poste est normalement utilisé ?",
     choices: [
       "Le poste côté gauche dans le sens de la marche.",
       "Indifféremment l'un ou l'autre."
@@ -356,7 +356,7 @@ const QUESTIONS_PARTIE_D2 = [
 
   {
     id: "D2Q033", theme: 2, type: "qcm", source: "D 22.01",
-    question: "Le côté d'implantation de la signalisation change en cours de parcours. Quand le conducteur d'un engin monoc cabine à deux postes doit-il changer de poste ?",
+    question: "Le côté d’implantation de la signalisation change en cours de parcours. Un engin moteur mono-cabine dispose de deux postes, tous deux équipés du robinet de frein automatique. Quand changer de poste ?",
     choices: [
       "Immédiatement au point exact où change le côté d'implantation.",
       "Au plus proche arrêt précédant ou suivant ce point."
@@ -400,11 +400,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q037", theme: 2, type: "qcm", source: "D 22.02",
-    question: "Avec une pousse, le conducteur de tête constate que le train vient d'être décollé par la pousse. Quand participe-t-il à la traction ?",
+    id: "D2Q037", theme: 2, type: "qcm", source: "D 22.02 / B 60.05",
+    question: "Un train est décollé par la machine de pousse. Le livret de lignes ne fixe aucun point particulier de participation à la traction pour le conducteur de tête. Quand celui-ci participe-t-il ?",
     choices: [
-      "Uniquement après réception d'un avis radio du conducteur de pousse.",
-      "Dès constatation du décollage ; à défaut, dès réception de l'avis prévu."
+      "Uniquement après réception de l’avis du conducteur de pousse, même s’il constate déjà le décollage.",
+      "Dès constatation du décollage ou, à défaut, dès réception de l’avis radio ou sonore prévu."
     ],
     correct: 1
   },
@@ -431,7 +431,7 @@ const QUESTIONS_PARTIE_D2 = [
 
   {
     id: "D2Q040", theme: 2, type: "qcm", source: "D 22.03",
-    question: "Lors d'un démarrage en rampe, une première tentative échoue. Quelle disposition précède une nouvelle tentative ?",
+    question: "Le conducteur assurant seul la remorque effectue un démarrage en rampe. La première tentative échoue. Quelles mesures précèdent la nouvelle tentative ?",
     choices: [
       "Immobiliser le train au frein automatique et ramener le manipulateur de traction à zéro.",
       "Maintenir l'effort de traction et augmenter progressivement le frein direct."
@@ -450,8 +450,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q042", theme: 2, type: "qcm", source: "D 22.03",
-    question: "Lors d'un démarrage en rampe avec pousse d'un train qui n'est pas freiné au frein continu marchandises, quel délai est prévu avant que le conducteur de tête donne l'ordre de démarrer ?",
+    id: "D2Q042", theme: 2, type: "qcm", source: "D 22.03 / B 10.04",
+    question: "Lors du démarrage en rampe avec pousse d’un train freiné au frein continu voyageurs, ne relevant pas du principe de la Locomotive Longue, quel délai est prévu avant l’ordre de démarrer donné à la pousse ?",
     choices: [
       "5 secondes après la commande du desserrage.",
       "30 secondes après la commande du desserrage."
@@ -475,8 +475,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q044", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Un sablage automatique se déclenche lors d'un patinage alors que l'engin se trouve dans une zone d'aiguilles. Quelle action est prévue ?",
+    id: "D2Q044", theme: 2, type: "qcm", source: "D 22.04 / D 22.02 / A 60.01",
+    question: "En cours de route, hors nécessité absolue, le sablage automatique se déclenche lors d’un patinage sur une zone d’aiguilles. Quelle action est prévue ?",
     choices: [
       "Agir sur le dispositif d'annulation du sablage automatique.",
       "Laisser le sablage automatique agir, l'interdiction ne concernant que le sablage manuel."
@@ -525,8 +525,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q049", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Toutes les mesures préventives et curatives contre l'enrayage ont été appliquées, mais le train parvient malgré tout à respecter le point d'arrêt prévu. Comment l'enrayage doit-il être qualifié ?",
+    id: "D2Q049", theme: 2, type: "qcm", source: "D 22.04 / F 23.02",
+    question: "Toutes les mesures préventives et curatives applicables sont prises lors d’un enrayage. Le train respecte son point d’arrêt et ne dépasse aucun objectif de vitesse imposé. Comment qualifier l’enrayage ?",
     choices: [
       "Important, puisque toutes les mesures ont dû être employées.",
       "Simple."
@@ -535,28 +535,28 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q050", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Le train dépasse son point d'arrêt à la suite d'un enrayage, mais toutes les mesures préventives et curatives prévues n'avaient pas été prises. Peut-il être qualifié d'enrayage important selon la définition du référentiel ?",
+    id: "D2Q050", theme: 2, type: "qcm", source: "D 22.04 / F 30.04 / F 30.05 / F 30.06 / F 30.07 / F 30.08 / F 30.09 / F 23.02",
+    question: "Un enrayage empêche le respect du point d’arrêt ; toutes les mesures préventives et curatives applicables n’avaient pas été prises. Quelle qualification retenir et que devient le traitement des autres anomalies éventuellement constatées ?",
     choices: [
-      "Non, les deux conditions doivent être simultanément remplies.",
-      "Oui, tout dépassement d'objectif suffit."
+      "Enrayage simple au sens de la définition ; appliquer aussi les mesures propres aux autres anomalies constatées.",
+      "Enrayage important du seul fait du dépassement de l’objectif, même si les mesures applicables n’ont pas toutes été prises."
     ],
     correct: 0
   },
 
   {
-    id: "D2Q051", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Quelle différence de transmission existe entre le signalement d'un enrayage simple et celui d'un enrayage important ?",
+    id: "D2Q051", theme: 2, type: "qcm", source: "D 22.04 / E 30.01 / F 23.02",
+    question: "Sans liaison radio, quelle différence existe entre l’avis d’enrayage simple et l’avis d’enrayage important, indépendamment des autres mesures de sécurité éventuellement nécessaires ?",
     choices: [
-      "Aucune : tous deux doivent être signalés immédiatement.",
-      "L'enrayage important doit être signalé immédiatement par radio ; à défaut, après arrêt au premier téléphone, à la première gare ou au premier poste."
+      "Simple et important : après arrêt au premier téléphone, à la première gare ou au premier poste.",
+      "Simple : à la première occasion favorable ; important : après arrêt au premier téléphone, à la première gare ou au premier poste."
     ],
     correct: 1
   },
 
   {
-    id: "D2Q052", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Le conducteur reçoit un avis AVEN. La vitesse des MA80 sur la section est supérieure à 50 km/h et aucune vitesse inférieure n'est prescrite par le SGC. Quel plafond applique-t-il sur la zone concernée ?",
+    id: "D2Q052", theme: 2, type: "qcm", source: "D 22.04 / D 21.04",
+    question: "Le conducteur reçoit un avis AVEN. La vitesse des MA 80 est supérieure à 50 km/h sur la partie de voie indiquée ; aucune vitesse inférieure n’est prescrite par l’avis ni par une autre règle. Quel plafond applique-t-il ?",
     choices: [
       "50 km/h.",
       "La vitesse des MA80 sans autre plafond."
@@ -565,8 +565,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q053", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Le conducteur reçoit un avis AVEN prescrivant explicitement 40 km/h alors que la vitesse des MA80 est supérieure. Quelle vitesse maximale applique-t-il ?",
+    id: "D2Q053", theme: 2, type: "qcm", source: "D 22.04 / D 21.04",
+    question: "Un avis AVEN prescrit explicitement 40 km/h sur une partie de voie où la vitesse des MA 80 est supérieure. Rien ne prescrit de vitesse inférieure à 40 km/h. Quelle vitesse maximale appliquer ?",
     choices: [
       "50 km/h, qui constitue le taux réglementaire de l'avis d'enrayage.",
       "40 km/h."
@@ -575,11 +575,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q054", theme: 2, type: "qcm", source: "D 22.04",
-    question: "Sur une zone sensible à l'adhérence dégradée, certains matériels conduisent à privilégier quel type de freinage ?",
+    id: "D2Q054", theme: 2, type: "qcm", source: "D 22.04 / C 12.01 / D 22.09",
+    question: "Sur une zone sensible à l’adhérence dégradée, le RCL recommande de privilégier le freinage pneumatique avec certains matériels. Quel avantage motive cette recommandation ?",
     choices: [
-      "Le freinage pneumatique, afin de répartir l'effort de retenue sur l'ensemble des essieux.",
-      "Le frein électrique seul, afin d'éviter l'enrayage des véhicules remorqués."
+      "Répartir l’effort de retenue sur l’ensemble des essieux pour favoriser le maintien du contact roue-rail.",
+      "Concentrer l’effort de retenue sur les seuls essieux moteurs pour éviter d’agir sur les essieux remorqués."
     ],
     correct: 0
   },
@@ -595,11 +595,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q056", theme: 2, type: "qcm", source: "D 22.04",
-    question: "À titre préventif contre l'enrayage, le sablage reste-t-il interdit sur une zone d'aiguilles ?",
+    id: "D2Q056", theme: 2, type: "qcm", source: "D 22.04 / D 11.05 / A 60.01",
+    question: "Un train remorqué circule en zone d’aiguilles favorable à l’enrayage. En dehors d’une nécessité absolue, le sablage à titre préventif reste-t-il interdit tant que l’enrayage n’est pas avéré ?",
     choices: [
-      "Oui, sauf en cas d'enrayage avéré.",
-      "Non, l'interdiction ne concerne que le patinage."
+      "Oui, la règle interdit le sablage préventif sur les aiguilles, mais prévoit le cas de l’enrayage avéré.",
+      "Non, le sablage par anticipation dans cette zone est autorisé dès qu’une décélération est commandée."
     ],
     correct: 0
   },
@@ -620,8 +620,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q058", theme: 2, type: "qcm", source: "D 22.05",
-    question: "L'essai de roulage est-il également prévu après un échange de machine ou un remaniement du train ?",
+    id: "D2Q058", theme: 2, type: "qcm", source: "D 22.05 / C 12.01",
+    question: "Pour un train de matériel tracté, l’essai de roulage à la mise en marche est-il également prévu après un échange de machine ou un remaniement du train ?",
     choices: [
       "Oui.",
       "Non, uniquement au départ de l'établissement origine."
@@ -630,8 +630,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q059", theme: 2, type: "qcm", source: "D 22.05",
-    question: "En dehors d'une dépression provoquée par le conducteur, quelle association d'indications est normalement attendue pour la CG et les cylindres de frein ?",
+    id: "D2Q059", theme: 2, type: "qcm", source: "D 22.05 / C 10.01 / C 11.03",
+    question: "En marche stabilisée, hors dépression commandée et hors surcharge ou phase d’élimination de celle-ci, quelle association d’indications est normalement attendue à la CG et aux cylindres de frein ?",
     choices: [
       "CG à la pression de régime et cylindres légèrement alimentés.",
       "CG à 5 bars et manomètre des cylindres de frein à zéro."
@@ -655,11 +655,11 @@ const QUESTIONS_PARTIE_D2 = [
   // =====================================================
 
   {
-    id: "D2Q061", theme: 2, type: "qcm", source: "D 22.06",
-    question: "La fiche-train prévoit des vitesses de référence et des marches sur l'erre, mais le train circule en retard. Doivent-elles être appliquées avec la même exigence ?",
+    id: "D2Q061", theme: 2, type: "qcm", source: "D 22.06 / E 22.03 / D 22.07",
+    question: "En dehors d’une période de mesures particulières d’économie d’énergie, un train circule en retard. La fiche-train indique des vitesses de référence et des marches sur l’erre. Quelle valeur ont ces indications ?",
     choices: [
-      "Oui, elles constituent des vitesses réglementaires indépendantes de l'horaire.",
-      "Non, elles sont à respecter dans la mesure où la circulation n'est pas en retard et où les conditions correspondantes sont réunies."
+      "Elles constituent des vitesses limites à respecter même en retard et quelles que soient les conditions de tracé.",
+      "Elles sont à respecter dans la mesure où la circulation n’est pas en retard et où les conditions de tracé sont réunies ; les vitesses limites restent applicables."
     ],
     correct: 1
   },
@@ -685,18 +685,18 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q064", theme: 2, type: "qcm", source: "D 22.06",
-    question: "En traction thermique, un ou plusieurs moteurs diesel peuvent-ils être arrêtés en cours de service lorsque leur puissance n'est pas nécessaire ?",
+    id: "D2Q064", theme: 2, type: "qcm", source: "D 22.06 / C 23.01",
+    question: "Un engin thermique possède plusieurs moteurs diesel dont l’arrêt et le lancement peuvent être commandés séparément. Quelle condition permet d’en arrêter un en cours de service lorsque sa puissance n’est pas nécessaire ?",
     choices: [
-      "Oui, si les conditions prévues permettent notamment de respecter l'horaire, les fonctions nécessaires et les contrôles de fonctionnement.",
-      "Non, tous les moteurs disponibles doivent rester en service pendant la marche."
+      "Les moteurs restant en service permettent de respecter l’horaire, les fonctions et règles de conduite ainsi que les contrôles ; la température du moteur arrêté doit rester convenable pour sa réutilisation.",
+      "Le respect de l’horaire suffit si le moteur peut être relancé ; les contrôles devenus indisponibles peuvent attendre la fin du parcours."
     ],
     correct: 0
   },
 
   {
-    id: "D2Q065", theme: 2, type: "qcm", source: "D 22.07",
-    question: "Pendant une période particulière d'économie d'énergie, un train de marchandises a pris du retard. Le conducteur doit-il chercher à le rattraper si les vitesses limites le permettent ?",
+    id: "D2Q065", theme: 2, type: "qcm", source: "D 22.07 / D 11.02 / E 22.03",
+    question: "Le conducteur d’un train de marchandises a été avisé par FLASH de l’application des mesures particulières d’économie d’énergie. Il circule en retard. Doit-il chercher à rattraper ce retard si les vitesses limites le permettent ?",
     choices: [
       "Oui, le respect de l'horaire reste prioritaire.",
       "Non, il ne doit pas chercher à gagner du temps ni à rattraper le temps perdu."
@@ -705,8 +705,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q066", theme: 2, type: "qcm", source: "D 22.07",
-    question: "Pendant une période particulière d'économie d'énergie, le train peut techniquement circuler en avance. Quelle disposition s'applique ?",
+    id: "D2Q066", theme: 2, type: "qcm", source: "D 22.07 / D 11.02",
+    question: "Le conducteur a été avisé par affichage de l’application des mesures particulières d’économie d’énergie. Une avance serait techniquement possible. Quelle disposition s’applique ?",
     choices: [
       "Ne pas circuler en avance.",
       "L'avance reste admise si elle permet de réduire ensuite la traction."
@@ -720,11 +720,11 @@ const QUESTIONS_PARTIE_D2 = [
   // =====================================================
 
   {
-    id: "D2Q067", theme: 2, type: "qcm", source: "D 22.08",
-    question: "Lors d'un arrêt, le conducteur doit quitter momentanément son poste pour effectuer une opération sur le terrain. Sur quoi doivent être fondées les mesures d'immobilisation ?",
+    id: "D2Q067", theme: 2, type: "qcm", source: "D 22.08 / F 10.03 / C 14.01 / E 11.07",
+    question: "Lors d’un arrêt accidentel en pleine voie, le conducteur doit quitter momentanément son poste pour une visite sommaire de son train. La durée prévisible est très courte. Quel principe gouverne son immobilisation ?",
     choices: [
-      "Uniquement sur la durée prévue de l'absence.",
-      "Sur les circonstances de l'arrêt, notamment sa nature, la déclivité et la composition du train."
+      "Appliquer seulement les dispositions d’abandon momentané liées à la durée prévue, sans tenir compte de la composition si le frein direct est serré.",
+      "Tenir compte des circonstances de l’arrêt, notamment la nature de l’arrêt, la déclivité et la composition, et appliquer les mesures d’immobilisation correspondant au cas."
     ],
     correct: 1
   },
@@ -760,21 +760,21 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q071", theme: 2, type: "qcm", source: "D 22.09",
-    question: "Le frein électrique seul peut-il être utilisé pour freiner un train de marchandises sur une zone d'aiguilles limitée à 30 km/h ?",
+    id: "D2Q071", theme: 2, type: "qcm", source: "D 22.09 / C 12.01 / C 34.01",
+    question: "Un train de messageries aborde une zone d’aiguilles limitée à 30 km/h. Le conducteur souhaite utiliser la VI pour freiner à la place du frein électrique seul. Cela lève-t-il l’interdiction liée à cette zone ?",
     choices: [
-      "Oui, à condition de ne pas utiliser simultanément le frein pneumatique.",
-      "Non."
+      "Oui, la VI peut freiner le train dans cette zone dès lors que la vitesse affichée ne dépasse pas 30 km/h.",
+      "Non, l’usage de la VI pour freiner et du frein électrique seul pour freiner ce train y sont interdits."
     ],
     correct: 1
   },
 
   {
-    id: "D2Q072", theme: 2, type: "qcm", source: "D 22.09",
-    question: "La même interdiction d'utilisation du frein électrique seul s'applique-t-elle sur une zone d'aiguilles dont la vitesse limite est inférieure à 30 km/h ?",
+    id: "D2Q072", theme: 2, type: "qcm", source: "D 22.09 / C 12.01",
+    question: "Un train de marchandises aborde une zone d’aiguilles dont la vitesse limite est inférieure à 30 km/h. L’interdiction du frein électrique seul pour freiner le train s’y applique-t-elle ?",
     choices: [
-      "Oui.",
-      "Non, elle ne concerne que les zones limitées exactement à 30 km/h."
+      "Oui, elle concerne les zones d’aiguilles à vitesse limite inférieure ou égale à 30 km/h.",
+      "Non, cette interdiction ne concerne que les zones limitées exactement à 30 km/h."
     ],
     correct: 0
   },
@@ -790,11 +790,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q074", theme: 2, type: "qcm", source: "D 22.09",
-    question: "Un train de 2100 tonnes est remorqué en UM. Quel principe particulier s'applique lors d'une reprise de traction allant d'un effort nul à l'effort maximal ?",
+    id: "D2Q074", theme: 2, type: "qcm", source: "D 22.09 / B 10.06",
+    question: "Un train de marchandises de masse remorquée 2100 tonnes est remorqué en UM. En reprise de traction, le conducteur prévoit de passer de l’effort nul à l’effort maximal en 10 secondes. Cette durée est-elle suffisante au titre des dispositions pour trains lourds ?",
     choices: [
-      "La variation doit être lente et progressive en respectant le temps minimal prévu pour l'UM ou la DT.",
-      "La règle particulière ne concerne que le décollage initial du train."
+      "Non, le minimum est de 20 secondes en UM ou DT ; 10 secondes correspond au cas US.",
+      "Oui, 10 secondes constitue le minimum, quel que soit le nombre d’engins moteurs de remorque."
     ],
     correct: 0
   },
@@ -835,8 +835,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q078", theme: 2, type: "qcm", source: "D 23.01",
-    question: "Le conducteur prenant est absent, l'engin moteur reste attelé au train et le conducteur cédant doit partir. Que fait-il des documents, ordres et avis ?",
+    id: "D2Q078", theme: 2, type: "qcm", source: "D 23.01 / D 24.04 / C 14.01",
+    question: "Le conducteur prenant est absent. Le conducteur cédant s’est conformé aux instructions reçues et doit quitter son engin moteur, qui reste attelé au train. Que fait-il des documents, ordres et avis ?",
     choices: [
       "Il les laisse en évidence sur le pupitre avant d'appliquer les mesures d'abandon de cabine.",
       "Il les remet systématiquement à l'agent du SGC."
@@ -845,8 +845,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q079", theme: 2, type: "qcm", source: "D 23.02",
-    question: "Lors d'un relais sur une locomotive, quelle disposition s'applique au desserrage des freins concernant la fonction « SURCHARGE » ?",
+    id: "D2Q079", theme: 2, type: "qcm", source: "D 23.02 / C 13.04",
+    question: "Lors d’un relais sur une locomotive équipée de la fonction SURCHARGE, quelle disposition s’applique au desserrage des freins ?",
     choices: [
       "Elle n'est utilisée que si sa lampe clignote.",
       "Elle est commandée."
@@ -855,8 +855,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q080", theme: 2, type: "qcm", source: "D 23.02",
-    question: "Lors d'un relais sur un matériel autre qu'une locomotive, quand le conducteur prenant commande-t-il la fonction « SURCHARGE » ?",
+    id: "D2Q080", theme: 2, type: "qcm", source: "D 23.02 / C 13.04",
+    question: "Lors d’un relais sur un matériel autre qu’une locomotive, équipé de la fonction SURCHARGE, quand le conducteur prenant la commande-t-il ?",
     choices: [
       "Lorsque la lampe « SURCHARGE » clignote.",
       "Systématiquement, comme sur une locomotive."
@@ -865,18 +865,18 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q081", theme: 2, type: "qcm", source: "D 23.02",
-    question: "La relève intervient à la suite d'un accident de personne. Quelle condition supplémentaire précède la remise en marche ?",
+    id: "D2Q081", theme: 2, type: "qcm", source: "D 23.02 / F 71.05",
+    question: "Un conducteur relève un collègue impliqué dans un accident de personnes. En plus des conditions réglementaires de reprise, quelle autorisation particulière doit-il obtenir avant de se remettre en marche ?",
     choices: [
-      "Une nouvelle autorisation de mouvement écrite du SGC.",
-      "L'autorisation du dirigeant astreinte NAVILAND CARGO."
+      "L’autorisation du seul conducteur cédant, dès lors que les autres conditions de reprise sont satisfaites.",
+      "L’autorisation du dirigeant NAVILAND CARGO sur place, au titre de la procédure de relais après accident de personnes."
     ],
     correct: 1
   },
 
   {
-    id: "D2Q082", theme: 2, type: "qcm", source: "D 23.02",
-    question: "Lors d'un relais, le conducteur prenant doit-il consulter le carnet de bord avant toute remise en marche ?",
+    id: "D2Q082", theme: 2, type: "qcm", source: "D 23.02 / E 22.05 / C 22.01",
+    question: "Lors d’un relais, le conducteur prenant a consulté les bulletins et ordres écrits concernant la circulation. Le carnet de bord doit-il obligatoirement être consulté avant toute remise en marche ?",
     choices: [
       "Pas nécessairement : sa consultation s'effectue à la première occasion favorable.",
       "Oui, obligatoirement avant le desserrage des freins."
@@ -885,11 +885,11 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q083", theme: 2, type: "qcm", source: "D 23.02",
-    question: "Après une relève, quelle vérification particulière est effectuée lors du démarrage ?",
+    id: "D2Q083", theme: 2, type: "qcm", source: "D 23.02 / C 33.02",
+    question: "Lors du démarrage suivant un relais, quelle vérification de la veille automatique est prévue ?",
     choices: [
-      "Un essai en marche du frein automatique.",
-      "Un essai en marche de la VA."
+      "Effectuer uniquement un essai de VA à l’arrêt avant le desserrage, sans essai en marche.",
+      "Effectuer un essai en marche à faible vitesse."
     ],
     correct: 1
   },
@@ -920,18 +920,18 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q086", theme: 2, type: "qcm", source: "D 24.02",
-    question: "Avant dételage, l'agent demande une vidange complète de la CG. L'engin de remorque réalise cette vidange dans la cabine sans atténuateur de bruit. Que fait le conducteur ?",
+    id: "D2Q086", theme: 2, type: "qcm", source: "D 24.02 / E 11.08",
+    question: "Dans un établissement non désigné aux livrets de lignes pour la vidange complète avant dételage, l’agent chargé du dételage demande cette vidange. Sur l’engin, la vidange de la CG se fait dans la cabine sans atténuation de bruit. Que faire ?",
     choices: [
-      "Il ne procède pas à la vidange demandée et en informe l'agent chargé du dételage.",
-      "Il effectue néanmoins la vidange complète, la demande de l'agent étant prioritaire."
+      "Ne pas procéder à la vidange demandée et informer l’agent chargé du dételage.",
+      "Procéder à la vidange complète, car toute demande de l’agent chargé du dételage est prioritaire sur la particularité de bruit."
     ],
     correct: 0
   },
 
   {
-    id: "D2Q087", theme: 2, type: "qcm", source: "D 24.02",
-    question: "Lors d'un dételage en US, ou en UM lorsque la commande de défreinage est active sur les deux locomotives, comment le conducteur procède-t-il avant de comprimer les tampons ?",
+    id: "D2Q087", theme: 2, type: "qcm", source: "D 24.02 / C 25.02 / E 11.08",
+    question: "Avant dételage, une dépression d’au moins 1 bar est réalisée dans la CG. Le train est remorqué en US, ou en UM avec commande de défreinage active sur les deux locomotives. Quelle action précède la compression des tampons ?",
     choices: [
       "Il réalimente d'abord systématiquement la CG à 5 bars.",
       "Il actionne le dispositif de défreinage de la locomotive."
@@ -950,8 +950,8 @@ const QUESTIONS_PARTIE_D2 = [
   },
 
   {
-    id: "D2Q089", theme: 2, type: "qcm", source: "D 24.04",
-    question: "Une locomotive disposée en CV doit être abandonnée sans surveillance. Il est impossible de serrer un frein à vis sur l'engin moteur de tête. Quelle mesure complémentaire est prévue ?",
+    id: "D2Q089", theme: 2, type: "qcm", source: "D 24.04 / C 14.01 / B 60.01",
+    question: "Une locomotive seule ou attelée est disposée en CV ou avec la vis VE-Neutre serrée. Elle doit stationner sans surveillance et il est impossible de serrer le frein à vis de l’engin moteur de tête. Quelle mesure complète son immobilisation ?",
     choices: [
       "Fermer le robinet d'arrêt CG de la locomotive de tête après vidange.",
       "Maintenir ouvert le robinet d'arrêt CG de la locomotive de tête pendant toute la durée du stationnement."
