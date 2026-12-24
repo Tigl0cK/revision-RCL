@@ -35,13 +35,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q004",
     theme: 2,
-    question: "À la suite d'un dépassement de vitesse susceptible d'avoir entraîné des dégradations à l'infrastructure, aucune manifestation particulière n'est encore constatée. Quelle disposition organisationnelle est néanmoins prévue ?",
+    question: "Un dépassement de vitesse est susceptible d’avoir entraîné des dégradations de l’infrastructure, sans que le conducteur ait constaté de choc ni de mouvement anormal. Quelles suites organisationnelles sont prévues ?",
     choices: [
-      "Attendre l'apparition éventuelle d'un indice visible avant d'aviser le SGC.",
-      "Aviser dès que possible un agent du SGC en demandant l'intervention d'un agent de maintenance de l'infrastructure et rendre compte au PÔLE TRAIN."
+      "Aviser le SGC et le PÔLE TRAIN mais ne demander l’intervention de la maintenance qu’en présence d’un indice matériel de dégradation.",
+      "Aviser dès que possible un agent du SGC en demandant l’intervention d’un agent de maintenance de l’infrastructure et rendre compte au PÔLE TRAIN."
     ],
     correct: 1,
-    source: "E 20.01"
+    source: "E 20.01 / C 31.06 / D 21.04"
   },
 
   {
@@ -137,13 +137,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q013",
     theme: 2,
-    question: "La connaissance de ligne est-elle requise lorsque le conducteur assure un service de route sur un engin moteur qui n'est pas en tête, par exemple en double traction ou en pousse ?",
+    question: "En service de route normal (hors détournement faisant l’objet de dispositions particulières), la connaissance de ligne est-elle requise lorsque le conducteur assure la conduite d’un engin moteur qui n’est pas en tête, par exemple en double traction ou en pousse ?",
     choices: [
-      "Oui, le référentiel impose également la connaissance de ligne dans ce cas.",
-      "Non, elle n'est exigée que du conducteur placé en tête."
+      "Oui, la connaissance de la ligne est également exigée dans ce cas.",
+      "Non, elle n’est exigée que du conducteur placé en tête."
     ],
     correct: 0,
-    source: "E 21.02"
+    source: "E 21.02 / E 24.03 / B 60.03 / B 60.04 / B 60.05"
   },
   {
     id: "E2Q014",
@@ -194,13 +194,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q018",
     theme: 2,
-    question: "Une modification prévue de l'infrastructure peut être abordée par le conducteur à une vitesse de 40 km/h exactement. Relève-t-elle, du seul fait de cette vitesse, du dispositif d'information prévu à l'article E22.04 ?",
+    question: "Une modification prévue de l’infrastructure est susceptible d’être abordée à 40 km/h exactement. Est-elle visée de ce seul fait par la règle imposant au conducteur de disposer des informations relatives aux modifications prévues avant de les aborder ?",
     choices: [
-      "Oui, le dispositif s'applique à partir de 40 km/h inclus.",
-      "Non, le texte vise les modifications susceptibles d'être abordées à une vitesse supérieure à 40 km/h."
+      "Oui, le seuil est de 40 km/h inclus.",
+      "Non, cette règle vise la vitesse strictement supérieure à 40 km/h."
     ],
     correct: 1,
-    source: "E 22.04"
+    source: "E 22.04 / A 10.12"
   },
   {
     id: "E2Q019",
@@ -216,13 +216,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q020",
     theme: 2,
-    question: "À la suite d'une avarie à l'infrastructure, une signalisation de chantier est mise en service à l'improviste. Comment est-elle annoncée jusqu'à ce que les conducteurs soient considérés comme informés ?",
+    question: "À la suite d’une avarie, des signaux de chantier sont mis en service à l’improviste et les conditions normales d’annonce peuvent être respectées. Comment sont-ils annoncés jusqu’à ce que les conducteurs soient considérés comme informés ?",
     choices: [
       "Uniquement par un Avis Urgent diffusé aux conducteurs.",
       "Elle est précédée d'un repère d'approche dans les conditions prévues par le référentiel."
     ],
     correct: 1,
-    source: "E 22.04"
+    source: "E 22.04 / A 10.12"
   },
   {
     id: "E2Q021",
@@ -273,24 +273,24 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q025",
     theme: 2,
-    question: "À la prise de service dans son lieu de résidence, comment le conducteur doit-il traiter les modifications de signalisation et les informations relatives à la sécurité des circulations ?",
+    question: "À la prise de service dans sa résidence, le conducteur prépare un parcours concerné par des modifications de signalisation et des informations relatives à la sécurité des circulations. Que doit-il faire avant de commencer la conduite ?",
     choices: [
-      "Préparer sa tournée en appliquant notamment les dispositions de l'article E22.04.",
-      "Attendre la remise des documents au moment de la prise en charge de l'engin moteur."
+      "S’assurer du téléchargement des informations nécessaires et prendre connaissance de celles intéressant les sections de lignes à parcourir.",
+      "Attendre la remise éventuelle d’un avis en gare en se limitant à vérifier la disponibilité des informations sur le système informatique."
     ],
     correct: 0,
-    source: "E 23.01"
+    source: "E 23.01 / E 22.04"
   },
   {
     id: "E2Q026",
     theme: 2,
-    question: "Un Avis Urgent paraît en dehors des heures ouvrées et n'est pas encore disponible sur l'intranet. Quel dispositif complémentaire est prévu ?",
+    question: "Un Avis Urgent n’a pas encore été mis en ligne sur l’intranet, situation se produisant généralement en dehors des heures ouvrées. Quel autre mode d’information est prévu ?",
     choices: [
-      "Il n'est applicable qu'à partir de sa mise en ligne sur l'intranet.",
-      "Il peut être envoyé au conducteur par courriel ou fax et celui-ci est alors avisé de cet envoi par SMS."
+      "Avis par SMS seul, les documents n’étant transmis qu’après la mise en ligne.",
+      "Envoi par courriel ou fax et avis de cet envoi au conducteur par SMS."
     ],
     correct: 1,
-    source: "E 23.01"
+    source: "E 23.01 / E 24.01 / E 20.01"
   },
 
   {
@@ -319,7 +319,7 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q029",
     theme: 2,
-    question: "La commande de la journée prévoit la mise en service d'un engin moteur mais aucune mention « PC » n'y figure. Quelle opération doit être effectuée ?",
+    question: "Un engin moteur doit être mis en service. Aucune mention « PC » ne figure au roulement et aucune préparation courante n’a été commandée. Quelle opération doit être effectuée ?",
     choices: [
       "Une remise en service.",
       "Une préparation courante par défaut."
@@ -387,32 +387,32 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q035",
     theme: 2,
-    question: "Un conducteur non certifié ME120, mais certifié ME100, est exceptionnellement sollicité après incident pour assurer un ME120. Quelle vitesse doit-il respecter ?",
+    question: "À la suite d’un incident, un conducteur non certifié ME120, mais dont la catégorie autorisée de même classe la plus proche est ME100, est exceptionnellement sollicité pour remorquer le ME120. Il possède les compétences infrastructure et matériel roulant nécessaires. Quelle vitesse doit-il respecter ?",
     choices: [
-      "La vitesse limite des ME100.",
+      "Ne pas dépasser la vitesse limite des ME100, sans préjudice des autres limites applicables.",
       "La vitesse des ME120, puisque la composition réelle du train reste ME120."
     ],
     correct: 0,
-    source: "E 24.02"
+    source: "E 24.02 / B 30.01 / B 30.02 / B 30.11 / B 30.12 / D 21.04"
   },
   {
     id: "E2Q036",
     theme: 2,
-    question: "Dans la situation précédente, un incident survient en cours de route. Quelles prescriptions réglementaires le conducteur applique-t-il ?",
+    question: "À la suite d’un incident, un conducteur disposant des compétences infrastructure et matériel roulant nécessaires est exceptionnellement sollicité pour remorquer un ME120. Sa catégorie de même classe la plus proche pour laquelle il est certifié est ME100. Un nouvel incident survient en cours de route. Quelles prescriptions réglementaires applique-t-il ?",
     choices: [
       "Celles correspondant au ME120 puisque c'est la catégorie réelle du train.",
       "Celles correspondant à la catégorie pour laquelle il est certifié, ici ME100."
     ],
     correct: 1,
-    source: "E 24.02"
+    source: "E 24.02 / B 30.02 / B 30.12"
   },
   {
     id: "E2Q037",
     theme: 2,
-    question: "Lorsqu'un conducteur n'est pas certifié à la catégorie de la circulation qu'il doit exceptionnellement assurer, la catégorie de référence doit appartenir à quelle classe ?",
+    question: "Lorsqu’un conducteur est exceptionnellement sollicité après incident pour assurer une catégorie de train pour laquelle il n’est pas certifié, en possédant les compétences infrastructure et matériel roulant nécessaires, quelle catégorie de référence retenir ?",
     choices: [
-      "À la même classe de circulation.",
-      "À n'importe quelle classe dès lors que sa vitesse limite est inférieure."
+      "La catégorie de même classe la plus proche pour laquelle il est certifié.",
+      "La catégorie autorisée la plus proche en vitesse, même si elle appartient à une autre classe de circulation."
     ],
     correct: 0,
     source: "E 24.02"
@@ -465,13 +465,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q042",
     theme: 2,
-    question: "Le terminus réel d'un détournement est situé au-delà des itinéraires repris sur la FCD. Quelle restriction particulière s'applique à ce parcours hors FCD ?",
+    question: "Le conducteur détourné avec une FCD reconnaît un itinéraire non repris sur celle-ci. L’agent-circulation lui demande de l’emprunter pour rejoindre le terminus, situé à 4 km. Quelle limite spécifique doit-il respecter ?",
     choices: [
-      "Ne pas dépasser 40 km/h sur un parcours limité à 5 km.",
-      "Ne pas dépasser 30 km/h et le parcours ne doit pas dépasser 4 km."
+      "Ne pas dépasser 30 km/h uniquement jusqu’au premier signal rencontré puis reprendre la vitesse de la FCD.",
+      "Ne pas dépasser 30 km/h sur la totalité de ce parcours de liaison, sous réserve de toute limite plus restrictive."
     ],
     correct: 1,
-    source: "E 24.03"
+    source: "E 24.03 / D 11.03 / F 46.01 / D 21.04"
   },
   {
     id: "E2Q043",
@@ -509,13 +509,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q046",
     theme: 2,
-    question: "À l'inverse, le conducteur piloté ne possède pas l'aptitude correspondant au mode d'exploitation de la ligne. Quelle est alors la position du pilote ?",
+    question: "Le conducteur est piloté sur une ligne dont il ne possède ni la connaissance ni l’aptitude correspondant au mode d’exploitation. Quelle est la position du pilote ?",
     choices: [
       "Il ne donne que des indications, le conducteur restant seul responsable de l'application des règlements.",
       "Il a autorité sur le conducteur et est responsable de son comportement vis-à-vis de la réglementation de sécurité."
     ],
     correct: 1,
-    source: "E 24.03"
+    source: "E 24.03 / E 24.05"
   },
   {
     id: "E2Q047",
@@ -532,13 +532,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q048",
     theme: 2,
-    question: "Le conducteur connaît la ligne de détournement mais ne dispose pas des informations sur les modifications liées à l'infrastructure. Le pilotage est-il la mesure prévue par E24.04 ?",
+    question: "Le conducteur en tête d’un train détourné connaît la ligne mais ne dispose pas des informations sur les modifications liées à l’infrastructure. Quelle mesure est prévue : pilotage ou remise des informations manquantes ?",
     choices: [
       "Oui, l'absence des informations impose un pilotage même si la ligne est connue.",
       "Non. Il doit recevoir une fiche ARTIC de détournement ou un avis écrit reprenant notamment les LTV et les zones à franchir pantographes baissés ou courant coupé."
     ],
     correct: 1,
-    source: "E 24.04"
+    source: "E 24.04 / E 22.04 / A 10.12"
   },
 
   {
@@ -555,7 +555,7 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q050",
     theme: 2,
-    question: "Le pilote connaît la ligne mais pas le type d'engin moteur conduit par le conducteur piloté. Cette situation interdit-elle le pilotage ?",
+    question: "Le pilote est certifié sur la ligne mais ne connaît pas le type d’engin moteur conduit par le conducteur piloté. Cette situation interdit-elle le pilotage ?",
     choices: [
       "Oui, le pilote doit nécessairement être certifié au type d'engin moteur.",
       "Non, mais il doit pouvoir arrêter et immobiliser l'engin et prendre connaissance des manœuvres nécessaires."
@@ -712,13 +712,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q064",
     theme: 2,
-    question: "Un conducteur connaît parfaitement une ligne mais ne possède pas les informations actualisées sur les modifications d'infrastructure. Peut-il assimiler cette situation à une absence de connaissance de ligne et demander une FCD ?",
+    question: "Un conducteur en tête d’un train détourné connaît la ligne mais ne possède pas les informations actualisées sur les modifications d’infrastructure. La remise d’une FCD destinée à un conducteur ne connaissant pas la ligne répond-elle à elle seule au besoin ?",
     choices: [
-      "Oui, la FCD constitue le document prévu dans tous les cas de documentation incomplète.",
-      "Non. E24.04 prévoit l'obtention des informations manquantes, notamment par fiche ARTIC de détournement ou avis écrit."
+      "Oui, la FCD remplace les informations temporaires relatives à l’infrastructure.",
+      "Non, solliciter auprès du SGC les informations manquantes, par fiche ARTIC de détournement ou avis écrit reprenant les LTV et zones à franchir pantographes baissés ou courant coupé."
     ],
     correct: 1,
-    source: "E 24.04"
+    source: "E 24.04 / E 22.04 / E 24.03"
   },
   {
     id: "E2Q065",
@@ -734,13 +734,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q066",
     theme: 2,
-    question: "Un conducteur est certifié pour la ligne et le matériel, mais pas pour la catégorie exacte du train qu'il doit exceptionnellement remorquer après incident. Quelle combinaison traduit correctement les dispositions du référentiel ?",
+    question: "Un conducteur est certifié pour la ligne et le matériel, mais pas pour la catégorie exacte du train qu’il doit exceptionnellement remorquer après incident. Quelle combinaison est prescrite ?",
     choices: [
-      "Il applique la vitesse de la catégorie réelle mais les règles incident de la catégorie pour laquelle il est certifié.",
-      "Il ne dépasse pas la vitesse de la catégorie de même classe pour laquelle il est autorisé et applique, en cas d'incident, les mesures correspondant à cette catégorie."
+      "Appliquer la vitesse de la catégorie réelle mais les règles d’incident de la catégorie autorisée la plus proche.",
+      "Ne pas dépasser la vitesse de la catégorie de même classe la plus proche pour laquelle il est certifié et appliquer en cas d’incident les mesures réglementaires correspondantes."
     ],
     correct: 1,
-    source: "E 24.02"
+    source: "E 24.02 / D 21.04"
   },
   {
     id: "E2Q067",
@@ -756,13 +756,13 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q068",
     theme: 2,
-    question: "Un conducteur doit être piloté sur un engin inconnu du pilote. Quelle exigence reste impérative pour ce dernier malgré son absence de connaissance de l'engin ?",
+    question: "Le pilote a pris connaissance des manœuvres d’arrêt de l’engin moteur qu’il ne connaît pas, mais n’a pas acquis celles permettant de l’immobiliser. Cela suffit-il avant le départ ?",
     choices: [
-      "Pouvoir uniquement provoquer un freinage d'urgence.",
-      "Toujours être en mesure d'arrêter l'engin moteur et connaître les manœuvres nécessaires à cet effet."
+      "Oui, l’obligation du pilote ne concerne que l’arrêt de la circulation.",
+      "Non, il doit également connaître les manœuvres permettant d’immobiliser la circulation."
     ],
     correct: 1,
-    source: "E 24.05"
+    source: "E 24.05 / E 24.03"
   },
   {
     id: "E2Q069",
@@ -778,10 +778,10 @@ const QUESTIONS_PARTIE_E2 = [
   {
     id: "E2Q070",
     theme: 2,
-    question: "À la mise en service d'un engin moteur, quelle logique est exactement inverse de celle appliquée en fin de service entre PC/RS et VAr/MS ?",
+    question: "Quelle est la logique commune aux opérations de mise en service et de fin de service sur un engin moteur, lorsqu’aucune mention particulière ne figure au roulement et qu’aucune opération particulière n’a été commandée ?",
     choices: [
-      "À la prise de service, l'absence de mention impose une PC ; à la fin, l'absence de mention impose une VAr.",
-      "À la prise de service, la PC doit être expressément mentionnée ou commandée, sinon une RS est effectuée ; à la fin, la VAr doit être expressément mentionnée ou commandée, sinon une MS est effectuée."
+      "Préparation courante à la mise en service et visite à l’arrivée à la fin de service.",
+      "Remise en service à la mise en service et mise en stationnement à la fin de service."
     ],
     correct: 1,
     source: "E 23.03 / E 25.01"

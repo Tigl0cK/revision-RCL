@@ -2,24 +2,24 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q001",
     theme: 1,
-    question: "En dehors des itinéraires et chemins publics, un conducteur doit engager momentanément la zone dangereuse. Il ne dispose pas de la DMVC à l'endroit où il se trouve, mais peut effectuer l'engagement un peu plus loin avec une visibilité compatible. Que doit-il faire ?",
+    question: "En dehors des itinéraires et chemins publics, en l’absence de dispositif d’autorisation ou d’interdiction d’accès à la zone dangereuse, le conducteur doit l’engager momentanément. Il ne dispose pas de la DMVC sur place, mais la trouve un peu plus loin. Que doit-il faire ?",
     choices: [
       "Effectuer l'engagement à l'endroit plus éloigné où il dispose de la DMVC.",
       "Demander obligatoirement une protection personnel PERS avant tout engagement de la zone dangereuse."
     ],
     correct: 0,
-    source: "E 11.01"
+    source: "E 11.01 / E 11.02"
   },
   {
     id: "E1Q002",
     theme: 1,
-    question: "Un conducteur doit impérativement engager la zone dangereuse à l'endroit où il se trouve, alors qu'il ne dispose pas de la DMVC. Quelle disposition s'applique ?",
+    question: "En dehors des itinéraires et chemins publics et sans dispositif garantissant sa sécurité, un conducteur doit impérativement engager la zone dangereuse à l’endroit où il se trouve, alors qu’il ne dispose pas de la DMVC. Quelle disposition s’applique ?",
     choices: [
       "Il peut engager la zone en redoublant d'attention si aucun bruit de circulation n'est perçu.",
       "Il doit obtenir l'interdiction de circulation au moyen d'une demande de protection personnel PERS."
     ],
     correct: 1,
-    source: "E 11.01"
+    source: "E 11.01 / E 11.03"
   },
   {
     id: "E1Q003",
@@ -79,10 +79,10 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q008",
     theme: 1,
-    question: "Un conducteur utilise un DATZD pour traverser deux voies. Quel délai d'autorisation d'engagement est prévu par le dispositif ?",
+    question: "Pour traverser deux voies principales, le délai de visibilité requis en l’absence de dispositif est de 10 secondes. Le DATZD installé pour cette traversée accorde-t-il la même durée ?",
     choices: [
-      "10 secondes.",
-      "15 secondes."
+      "Oui, le délai d’autorisation du DATZD est nécessairement identique au délai minimal de visibilité.",
+      "Non, le délai d’autorisation d’engagement du DATZD est de 15 secondes pour deux voies."
     ],
     correct: 1,
     source: "E 11.01"
@@ -90,7 +90,7 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q009",
     theme: 1,
-    question: "Sur une ligne parcourue à 180 km/h, quelle distance de limite de zone dangereuse doit être retenue en l'absence de disposition particulière au livret de lignes ?",
+    question: "Sur une voie dont la vitesse maximale autorisée est de 180 km/h, quelle distance de limite de zone dangereuse doit être retenue en l’absence de disposition particulière au livret de lignes ?",
     choices: [
       "2,00 m.",
       "1,50 m."
@@ -135,24 +135,24 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q013",
     theme: 1,
-    question: "Une piste est interrompue sur une ligne à double voie et le conducteur doit cheminer sur la voie. Dans quel sens doit-il marcher ?",
+    question: "Une piste est interrompue sur une ligne à double voie ne comportant pas d’installations permanentes de contresens. Le conducteur doit cheminer sur la voie. Dans quel sens doit-il marcher ?",
     choices: [
       "Dans le sens opposé au sens normal des circulations.",
       "Dans le sens normal des circulations afin de voir la signalisation."
     ],
     correct: 0,
-    source: "E 11.02"
+    source: "E 11.02 / A 20.01 / A 21.01"
   },
   {
     id: "E1Q014",
     theme: 1,
-    question: "La même situation se présente sur une voie banalisée. La règle consistant à marcher systématiquement à l'opposé du sens normal des circulations reste-t-elle applicable ?",
+    question: "Lorsqu’un conducteur doit cheminer sur la voie à cause d’une piste interrompue, sur une ligne à voies banalisées ou comportant des installations permanentes de contresens, peut-il fonder sa vigilance sur le seul sens normal de circulation ?",
     choices: [
-      "Oui, car elle s'applique à toutes les lignes comportant au moins deux voies.",
-      "Non. Il doit redoubler d'attention pour ne pas être surpris par une circulation de l'un ou l'autre sens."
+      "Oui, en l’absence d’avis de circulation en sens inverse, la surveillance du seul sens normal suffit.",
+      "Non, il doit redoubler d’attention pour ne pas être surpris par une circulation de l’un ou l’autre sens."
     ],
     correct: 1,
-    source: "E 11.02"
+    source: "E 11.02 / A 20.01 / A 21.01"
   },
   {
     id: "E1Q015",
@@ -168,13 +168,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q016",
     theme: 1,
-    question: "Un conducteur doit traverser à pied une voie conventionnelle parcourue à une vitesse supérieure à 160 km/h. Quelle mesure particulière est prescrite ?",
+    question: "Un conducteur doit traverser une voie sur une ligne conventionnelle parcourue à plus de 160 km/h. Existe-t-il une dispense de demande PERS si sa visibilité lui paraît suffisante ?",
     choices: [
-      "Vérifier uniquement qu'il dispose de la DMVC correspondant à la vitesse réelle du train attendu.",
-      "Demander, au moyen d'une demande PERS, l'abaissement de la vitesse à 160 km/h."
+      "Oui, si la DMVC correspondant à la vitesse maximale est disponible.",
+      "Non, demander l’abaissement de la vitesse à 160 km/h et en obtenir l’assurance avant de pénétrer dans la zone dangereuse ; appliquer les prescriptions de traversée."
     ],
     correct: 1,
-    source: "E 11.03"
+    source: "E 11.02 / E 11.03"
   },
   {
     id: "E1Q017",
@@ -190,10 +190,10 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q018",
     theme: 1,
-    question: "Deux rames sont immobilisées sur une même voie. Quelle distance minimale doit exister entre elles pour permettre la traversée entre les deux rames dans le cas général ?",
+    question: "Dans le cas général, hors réduction locale autorisée, deux rames immobilisées sur une même voie sont séparées de 6 m. Peut-on traverser entre elles au seul motif qu’il est possible de rester à 3 m de chaque extrémité ?",
     choices: [
-      "6 m.",
-      "6,70 m."
+      "Oui, les deux distances de 3 m suffisent.",
+      "Non, l’intervalle minimal entre les deux rames est de 6,70 m."
     ],
     correct: 1,
     source: "E 11.03"
@@ -201,10 +201,10 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q019",
     theme: 1,
-    question: "Dans le cas général, un conducteur doit passer devant l'extrémité d'un véhicule à l'arrêt. Quelle distance minimale doit-il respecter ?",
+    question: "Dans un lieu ne faisant pas l’objet d’une disposition particulière de réduction de distance, le conducteur a l’assurance qu’un véhicule en stationnement restera immobile. À quelle distance minimale de son extrémité doit-il passer pour traverser la voie ?",
     choices: [
-      "3 m.",
-      "1,50 m."
+      "3 m, même avec cette assurance.",
+      "1,50 m, dès lors que le véhicule restera immobile."
     ],
     correct: 0,
     source: "E 11.03"
@@ -304,13 +304,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q028",
     theme: 1,
-    question: "Avant de s'introduire entre deux véhicules pour effectuer l'attelage ou le dételage, quelle assurance doit être acquise ?",
+    question: "Avant de s’introduire entre deux véhicules pour effectuer l’attelage ou le dételage, quelles conditions doit-il réunir ?",
     choices: [
-      "Qu'ils sont immobilisés, même s'ils ne sont pas encore en contact.",
-      "Qu'ils sont en contact et complètement arrêtés."
+      "Avoir l’assurance qu’ils sont en contact et complètement arrêtés, même si une opération d’appui est encore prévue.",
+      "Avoir l’assurance qu’ils sont en contact, complètement arrêtés et qu’ils le resteront."
     ],
     correct: 1,
-    source: "E 11.08"
+    source: "E 11.08 / A 33.02 / A 33.03 / C 25.02 / D 21.01"
   },
   {
     id: "E1Q029",
@@ -384,10 +384,10 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q035",
     theme: 1,
-    question: "Dans la zone 2 définie pour le risque électrique, un conducteur peut-il intervenir sans habilitation C0 ?",
+    question: "Un conducteur formé aux risques électriques pour son activité habituelle, mais non habilité C0, doit intervenir en zone 2 sans que lui-même ou son outillage pénètre en zone 3. Les autres conditions d’intervention sont satisfaites. Peut-il intervenir ?",
     choices: [
-      "Oui, s'il est placé sous la surveillance d'un agent habilité « caténaire » ou « C0 » et si les autres conditions prescrites sont respectées.",
-      "Non, l'habilitation C0 personnelle est systématiquement obligatoire en zone 2."
+      "Oui, sous la surveillance d’un agent habilité « caténaire » ou « C0 ».",
+      "Non, même sous cette surveillance, l’habilitation C0 personnelle est indispensable."
     ],
     correct: 0,
     source: "E 12.04"
@@ -395,13 +395,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q036",
     theme: 1,
-    question: "En zone 3, quelle condition permet au conducteur d'effectuer des travaux au voisinage des conducteurs nus ou pièces nues sous tension ?",
+    question: "Un conducteur formé aux risques électriques pour son activité habituelle doit effectuer un travail prévu au voisinage d’installations sous tension en zone 3. Quelle condition de protection spécifique est exigée ?",
     choices: [
-      "Être simplement titulaire de l'habilitation C0.",
-      "Disposer d'une protection mécanique éliminant tout risque d'amorçage ou de contact."
+      "La seule habilitation C0 permet d’y intervenir sans protection mécanique.",
+      "Disposer d’une protection mécanique éliminant tout risque d’amorçage ou de contact."
     ],
     correct: 1,
-    source: "E 12.04"
+    source: "E 12.04 / E 12.05"
   },
   {
     id: "E1Q037",
@@ -451,10 +451,10 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q041",
     theme: 1,
-    question: "Après une intervention sur toiture nécessitant une attestation de mise hors tension, le conducteur peut-il quitter les lieux avant d'avoir restitué cette attestation si l'intervention est terminée ?",
+    question: "En ligne, sur voie électrifiée non spécialisée, après une intervention nécessitant la délivrance directe d’une attestation de mise hors tension, le conducteur a terminé les opérations et les pantographes sont abaissés. Peut-il quitter les lieux ?",
     choices: [
-      "Non. Il ne doit pas quitter les lieux avant d'avoir restitué l'attestation à l'agent qui l'a délivrée.",
-      "Oui, si tous les pantographes restent abaissés."
+      "Non, il doit restituer l’attestation de mise hors tension à l’agent qui l’a délivrée avant de quitter les lieux.",
+      "Oui, une fois les opérations terminées, si tous les pantographes sont abaissés."
     ],
     correct: 0,
     source: "E 12.05"
@@ -474,7 +474,7 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q043",
     theme: 1,
-    question: "Un engin moteur a déraillé, il est impossible de s'assurer de l'abaissement des pantographes et aucun moyen radio sol-trains n'est en service. Quelle disposition le référentiel prévoit-il pour descendre ?",
+    question: "Un engin moteur a déraillé ; malgré l’ordre d’abaissement des pantographes, il est impossible de s’assurer de leur abaissement. Aucun moyen de liaison radio sol-trains n’est en service. Quelle disposition le référentiel prévoit-il pour descendre ?",
     choices: [
       "Descendre en évitant tout contact simultané avec le sol et l'engin moteur, notamment en sautant de la dernière marche sans tenir les rambardes, sauf aggravation du risque.",
       "Rester obligatoirement dans l'engin jusqu'à obtention d'une attestation de mise hors tension."
@@ -508,13 +508,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q046",
     theme: 1,
-    question: "Dans un établissement, le conducteur se trouve à proximité d'un dispositif d'urgence (DU) et doit provoquer une coupure d'urgence. Après l'avoir actionné, que doit-il faire ?",
+    question: "Dans un établissement équipé d’un dispositif d’urgence (DU), le conducteur l’actionne pour provoquer la coupure d’urgence des caténaires secondaires. L’action sur le DU dispense-t-elle d’aviser l’agent E ?",
     choices: [
-      "Attendre la remise sous tension avant tout autre avis.",
-      "Aviser l'agent E au moyen du téléphone situé à proximité."
+      "Oui, l’action sur le DU tient lieu d’avis à l’agent E.",
+      "Non, il avise l’agent E au moyen du téléphone situé à proximité."
     ],
     correct: 1,
-    source: "E 12.07"
+    source: "E 12.07 / F 71.03"
   },
   {
     id: "E1Q047",
@@ -530,13 +530,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q048",
     theme: 1,
-    question: "Sur une ligne équipée de téléphonie de pleine voie dématérialisée, quel moyen est prévu pour ordonner la coupure d'urgence lorsque les téléphones du circuit d'alarme ne sont plus présents ?",
+    question: "Sur une ligne équipée de téléphonie de pleine voie dématérialisée, quel moyen remplace le téléphone fixe du circuit d’alarme pour ordonner directement la coupure d’urgence au régulateur sous-station ?",
     choices: [
       "Exclusivement la radio sol-trains.",
       "Le téléphone mobile portant l'application dédiée."
     ],
     correct: 1,
-    source: "E 12.07"
+    source: "E 12.07 / E 31.03"
   },
 
   {
@@ -554,13 +554,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q050",
     theme: 1,
-    question: "Avant le départ, le bulletin de freinage porte la mention « MARCHANDISES DANGEREUSES ». Quelle démarche est prescrite au conducteur ?",
+    question: "Avant le départ, le bulletin de freinage porte la mention « MARCHANDISES DANGEREUSES », hors matières radioactives. Quelle démarche est prescrite au conducteur ?",
     choices: [
       "Attendre une éventuelle visite du train pour consulter les informations MD.",
       "Prendre connaissance de la liste MD ou du bulletin de freinage et consulter les consignes écrites de l'aide-mémoire en fonction des informations reçues."
     ],
     correct: 1,
-    source: "E 13.01"
+    source: "E 13.01 / B 10.07 / E 24.08 / E 15.01"
   },
   {
     id: "E1Q051",
@@ -576,32 +576,32 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q052",
     theme: 1,
-    question: "Une fuite est constatée sur un wagon transportant des marchandises dangereuses. De quel côté le conducteur doit-il se tenir après s'être éloigné ?",
+    question: "Une fuite est constatée sur un wagon transportant des marchandises dangereuses autres que des matières radioactives. De quel côté le conducteur doit-il se tenir après s’être éloigné ?",
     choices: [
       "Sous le vent afin de mieux repérer l'origine de la fuite.",
       "Du côté d'où vient le vent par rapport au véhicule."
     ],
     correct: 1,
-    source: "E 13.01"
+    source: "E 13.01 / E 15.01"
   },
   {
     id: "E1Q053",
     theme: 1,
-    question: "Lors d'une fuite de marchandises dangereuses, le conducteur avise le régulateur ou l'agent-circulation. Quelles informations d'identification doit-il transmettre ?",
+    question: "Lors d’une fuite concernant des marchandises dangereuses autres que des matières radioactives, le conducteur avise le régulateur ou l’agent-circulation. Au regard de l’identification de la matière et du danger, quelles informations doit-il transmettre ?",
     choices: [
-      "Les numéros d'identification du danger et ONU.",
-      "Uniquement le rang du wagon dans le train."
+      "Les numéros d’identification du danger et ONU.",
+      "Le seul numéro ONU, comme prévu pour l’incident affectant un chargement de matières radioactives."
     ],
     correct: 0,
-    source: "E 13.01"
+    source: "E 13.01 / E 15.01"
   },
   {
     id: "E1Q054",
     theme: 1,
-    question: "Lors d'une fuite sur un wagon MD, le numéro d'identification du danger n'est pas immédiatement lisible sur le véhicule. Où le conducteur doit-il d'abord rechercher cette information ?",
+    question: "Après s’être éloigné d’un wagon présentant une fuite de marchandises dangereuses autres que des matières radioactives, le conducteur doit transmettre les numéros d’identification du danger et ONU. Sur quel support sont-ils indiqués en priorité ?",
     choices: [
-      "Uniquement dans le livret de lignes.",
-      "Sur la liste MD et, à défaut, sur le véhicule."
+      "Sur les panneaux du véhicule en priorité, la liste MD n’étant utilisée qu’en cas d’absence de panneau.",
+      "Sur la liste MD, ou à défaut sur le véhicule, sans déroger aux mesures de sécurité."
     ],
     correct: 1,
     source: "E 13.01"
@@ -621,13 +621,13 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q056",
     theme: 1,
-    question: "Après une explosion de transformateur ou de graduateur, les opérations de mise en véhicule nécessitant l'accès aux compartiments moteurs sont-elles possibles sans protection respiratoire ?",
+    question: "Après une explosion de transformateur ou de graduateur, quelle protection est prescrite pour les opérations de mise en véhicule dans les compartiments moteurs, par opposition à un défrettage interdisant l’entrée au conducteur sur certaines séries ?",
     choices: [
-      "Oui, si le brouillard d'huile s'est dissipé.",
-      "Non. Elles doivent s'effectuer avec le masque de protection individuel de type FFP3."
+      "Les gants de protection suffisent dès lors que le brouillard d’huile n’est plus visible.",
+      "Le masque individuel de type FFP3 doit être mis avant ces opérations."
     ],
     correct: 1,
-    source: "E 13.02"
+    source: "E 13.02 / E 10.03"
   },
 
   {
@@ -678,24 +678,24 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q061",
     theme: 1,
-    question: "Pour un envoi de matières radioactives, où peut être indiquée une valeur particulière du périmètre d'isolement à respecter ?",
+    question: "Le conducteur transporte des matières radioactives. Lors d’un événement, dans quel document peut-il trouver une indication particulière de la valeur du périmètre d’isolement ?",
     choices: [
       "Suivant le cas, sur la liste MD ou sur le bulletin de freinage.",
-      "Uniquement dans le livret de lignes."
+      "Uniquement dans les consignes écrites générales de l’aide-mémoire, indépendamment des documents du train."
     ],
     correct: 0,
-    source: "E 15.01"
+    source: "E 15.01 / E 24.08"
   },
   {
     id: "E1Q062",
     theme: 1,
-    question: "Lors d'un incident affectant le chargement d'un véhicule transportant des matières radioactives, quelle information le conducteur doit-il notamment communiquer au régulateur ou à l'agent-circulation ?",
+    question: "Lors d’un incident affectant le chargement d’un véhicule transportant des matières radioactives, quel numéro est expressément demandé dans l’avis au régulateur ou à l’agent-circulation ?",
     choices: [
-      "Le numéro d'identification du danger complet uniquement.",
+      "Le numéro d’identification du danger et le numéro ONU sont tous deux expressément exigés dans cette situation.",
       "Le numéro ONU."
     ],
     correct: 1,
-    source: "E 15.01"
+    source: "E 15.01 / E 13.01"
   },
   {
     id: "E1Q063",
@@ -770,23 +770,23 @@ const QUESTIONS_PARTIE_E1 = [
   {
     id: "E1Q069",
     theme: 1,
-    question: "Un conducteur doit effectuer une intervention sur une installation électrique. L'installation paraît hors tension mais il ne dispose d'aucune assurance correspondante. Quelle règle s'applique ?",
+    question: "Hors situation spécifique de secours à une victime, une coupure d’urgence a été confirmée sur une ligne de traction électrique. La confirmation seule autorise-t-elle le conducteur à entrer en contact avec la caténaire ou un feeder ?",
     choices: [
-      "Toute installation électrique doit être considérée sous tension sauf assurance du contraire.",
-      "L'absence de bruit, d'arc ou de signalisation de tension permet de la considérer hors tension."
+      "Non, la coupure d’urgence n’autorise pas à elle seule un contact direct ou indirect avec ces installations.",
+      "Oui, la confirmation de la coupure d’urgence tient lieu d’attestation de mise hors tension pour ce contact."
     ],
     correct: 0,
-    source: "E 12.01"
+    source: "E 12.01 / E 12.07 / F 71.03"
   },
   {
     id: "E1Q070",
     theme: 1,
-    question: "Quelle information matérialise pour le conducteur qu'une ligne de traction électrique n'est pas sous tension ?",
+    question: "Hors procédure spécifique de secours à une victime d’un accident électrique, quelle information formalisée avise le conducteur qu’une ligne de traction électrique n’est pas sous tension ?",
     choices: [
-      "La confirmation verbale d'un autre conducteur ayant déjà abaissé ses pantographes.",
-      "La délivrance d'une attestation de mise hors tension."
+      "Une confirmation verbale de coupure d’urgence sans délivrance de l’attestation.",
+      "La délivrance d’une attestation de mise hors tension."
     ],
     correct: 1,
-    source: "E 12.01"
+    source: "E 12.01 / E 12.05 / F 71.03"
   }
 ];

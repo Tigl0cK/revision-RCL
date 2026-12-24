@@ -2,45 +2,45 @@ const QUESTIONS_PARTIE_E5 = [
   {
     id: "E5Q001",
     theme: 5,
-    question: "La contribution à la sûreté au cours de la journée de service repose-t-elle uniquement sur les agents spécifiquement chargés de missions de sûreté ?",
+    question: "Lors d’un cheminement en gare ou dans un remisage, le conducteur repère un comportement qui lui paraît suspect ou anormal au regard du contexte. Quelle disposition de sûreté est prescrite ?",
     choices: [
-      "Non. La sûreté concerne tous les agents de l'entreprise et chaque conducteur y contribue par sa vigilance.",
-      "Oui. Le conducteur n'intervient en matière de sûreté que lorsqu'il reçoit une instruction d'un agent spécialisé."
+      "Le signaler au PCNS.",
+      "Attendre d’avoir acquis la certitude qu’il s’agit d’un acte de malveillance avant de le signaler."
     ],
     correct: 0,
-    source: "E 50.01"
+    source: "E 50.01 / E 11.02 / E 31.02"
   },
   {
     id: "E5Q002",
     theme: 5,
-    question: "À quel moment la vigilance du conducteur contribue-t-elle à la sûreté selon E50.01 ?",
+    question: "Lorsqu’il abandonne son engin moteur, quelle mesure concernant l’accès aux cabines de conduite fait partie des bons réflexes sûreté ?",
     choices: [
-      "Uniquement lorsqu'une situation anormale ou suspecte a déjà été identifiée.",
-      "Au cours de sa journée de service."
+      "Veiller uniquement à la fermeture sans verrouillage si l’absence doit être de courte durée.",
+      "Veiller à la fermeture avec verrouillage des accès aux cabines de conduite."
     ],
     correct: 1,
-    source: "E 50.01"
+    source: "E 50.01 / E 20.01"
   },
   {
     id: "E5Q003",
     theme: 5,
-    question: "E50.01 présente-t-il la vigilance du conducteur comme une mesure concernant uniquement sa propre sûreté ?",
+    question: "Le conducteur découvre un sac abandonné à bord de sa rame. Dans le cadre de la procédure relative aux colis abandonnés, l’interdiction d’utiliser un moyen de communication auprès du colis concerne-t-elle aussi la radio professionnelle ?",
     choices: [
-      "Non. Le conducteur contribue par sa vigilance à la sûreté de tous.",
-      "Oui. La sûreté des autres personnes relève des services spécialisés."
+      "Non, il ne doit utiliser ni son téléphone ni sa radio auprès du colis.",
+      "Oui, l’interdiction concerne seulement le téléphone mobile personnel ; la radio professionnelle peut être utilisée auprès du colis."
     ],
     correct: 0,
-    source: "E 50.01"
+    source: "E 50.01 / E 31.02"
   },
   {
     id: "E5Q004",
     theme: 5,
-    question: "Quelle logique générale E50.01 associe-t-il aux « bons réflexes sûreté » du conducteur ?",
+    question: "Le conducteur constate la présence d’une personne non autorisée dans une cabine de conduite non utilisée. Le signalement est-il limité aux cabines effectivement utilisées pour la conduite ?",
     choices: [
-      "Ils ne concernent que les situations consécutives à un accident ou à un attentat.",
-      "Ils s'inscrivent dans une vigilance à exercer au cours de la journée de service."
+      "Oui, dans une cabine non utilisée, seule une anomalie affectant la porte ou la serrure doit être signalée.",
+      "Non, la présence de toute personne non autorisée en cabine non utilisée doit être signalée."
     ],
     correct: 1,
-    source: "E 50.01"
+    source: "E 50.01 / E 20.02"
   }
 ];

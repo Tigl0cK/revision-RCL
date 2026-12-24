@@ -13,10 +13,10 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q002",
     theme: 3,
-    question: "Lors du collationnement d'un message, le destinataire répète le texte mais l'émetteur constate une erreur. Quelle formulation est prévue ?",
+    question: "Le destinataire a collationné un message de sécurité, mais l’émetteur relève une divergence. Quelle suite doit donner l’émetteur ?",
     choices: [
-      "L'émetteur annonce « incorrect » et demande au destinataire de recommencer le collationnement.",
-      "L'émetteur annonce « je répète » et retransmet le message."
+      "Demander uniquement au destinataire de confirmer son premier collationnement sans retransmettre le message.",
+      "Signaler l’erreur et répéter le message pour en contrôler la bonne réception."
     ],
     correct: 1,
     source: "E 30.01"
@@ -46,13 +46,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q005",
     theme: 3,
-    question: "Le Régulateur doit transmettre en cours de marche un ordre imposant une vitesse limite entre deux points remarquables. Quelle précaution particulière est prévue ?",
+    question: "Le régulateur transmet par radio un ordre verbal de vitesse limite entre deux points remarquables, distinct des ordres devant être remis par écrit ou par dépêche. Dans quelles conditions peut-il le transmettre en cours de marche ?",
     choices: [
-      "L'ordre doit être transmis à une distance raisonnable de son point d'application et en dehors des zones complexes.",
-      "L'ordre ne peut jamais être transmis en cours de marche, quelle que soit sa nature."
+      "À une distance raisonnable de son point d’application et en dehors des zones complexes.",
+      "Uniquement après l’arrêt complet, comme pour la réception d’un ordre écrit."
     ],
     correct: 0,
-    source: "E 30.01"
+    source: "E 30.01 / E 30.02 / C 20.04"
   },
   {
     id: "E3Q006",
@@ -68,35 +68,35 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q007",
     theme: 3,
-    question: "Une anomalie survient en cours de circulation. Quelle articulation des avis est prévue par E30.01 ?",
+    question: "En cours de circulation, une anomalie intéresse directement la sécurité de l’exploitation ferroviaire ou les conditions de circulation du train. Quels interlocuteurs le conducteur doit-il aviser ?",
     choices: [
-      "Aviser l'opérateur du GI selon les prescriptions correspondant à l'anomalie et aviser dès que possible PÔLE TRAIN.",
-      "Aviser d'abord PÔLE TRAIN, qui détermine ensuite s'il convient d'informer le GI."
+      "L’opérateur du GI selon les prescriptions relatives à l’anomalie, puis dès que possible le PÔLE TRAIN.",
+      "Le PÔLE TRAIN uniquement, chargé de décider s’il y a lieu d’aviser l’opérateur du GI."
     ],
     correct: 0,
-    source: "E 30.01"
+    source: "E 30.01 / E 20.01"
   },
   {
     id: "E3Q008",
     theme: 3,
-    question: "Avant la circulation, une anomalie entraîne un retard prévisible sur le sillon. À qui le conducteur doit-il en rendre compte dès que possible selon E30.01 ?",
+    question: "Avant la circulation, une anomalie entraîne un retard prévisible sur le sillon. À qui le conducteur doit-il en rendre compte dès que possible au titre de l’organisation de son service ?",
     choices: [
       "Exclusivement à l'agent-circulation de la gare origine.",
       "Au PÔLE TRAIN."
     ],
     correct: 1,
-    source: "E 30.01"
+    source: "E 30.01 / E 23.01"
   },
   {
     id: "E3Q009",
     theme: 3,
-    question: "Après la circulation, une anomalie constatée sur l'engin moteur ne s'oppose pas à sa réutilisation normale. E30.01 impose-t-il, pour ce seul motif, l'avis prévu au PÔLE TRAIN pour une anomalie en aval ?",
+    question: "Après la circulation, une anomalie constatée sur l’engin moteur ne s’oppose pas à sa réutilisation normale. Ce seul fait déclenche-t-il l’obligation d’avis au PÔLE TRAIN prévue pour une anomalie constatée en aval de la circulation ?",
     choices: [
       "Non, la disposition visée concerne l'anomalie qui s'oppose à la réutilisation normale de l'engin moteur.",
       "Oui, toute anomalie constatée en aval de la circulation impose cet avis."
     ],
     correct: 0,
-    source: "E 30.01"
+    source: "E 30.01 / E 25.02"
   },
 
   {
@@ -146,9 +146,9 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q014",
     theme: 3,
-    question: "Une prescription doit être ordonnée ou communiquée mais aucune instruction ni aucun ordre spécifique n'est prévu dans les formulaires existants. Quel support est prévu ?",
+    question: "Une prescription doit être ordonnée, mais aucun formulaire de communication spécifique n’est prévu pour cette situation. Quel support est prévu, indépendamment de la disponibilité matérielle du livret de formulaires ?",
     choices: [
-      "Le carnet de poche, qui remplace alors tout formulaire.",
+      "Le carnet de poche tient lieu de formulaire libre dès lors qu’aucun formulaire spécifique n’est prévu.",
       "Le Formulaire Libre FOLI (BC 46)."
     ],
     correct: 1,
@@ -157,13 +157,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q015",
     theme: 3,
-    question: "Un ordre est reçu par radio ou téléphone. Le conducteur ne dispose pas du formulaire correspondant. Quel support peut-il utiliser ?",
+    question: "À l’arrêt, le conducteur doit recevoir un ordre écrit par radio ou téléphone. Le formulaire correspondant existe mais il ne l’a pas en sa possession. Quel support peut-il utiliser ?",
     choices: [
       "Son carnet de poche.",
       "Il doit obligatoirement attendre qu'un formulaire réglementaire lui soit remis."
     ],
     correct: 0,
-    source: "E 30.02"
+    source: "E 30.02 / E 30.01"
   },
   {
     id: "E3Q016",
@@ -190,10 +190,10 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q018",
     theme: 3,
-    question: "Un opérateur au sol de NAVILAND CARGO remet de la main à la main un ordre provenant d'un agent-circulation. Quelle particularité s'applique par rapport à une remise directe par le SGC ?",
+    question: "Un opérateur au sol de NAVILAND CARGO est commandé par le SGC pour remettre au conducteur un ordre de la main à la main. Quelle procédure distingue cette remise de celle effectuée directement par le SGC ?",
     choices: [
-      "Le conducteur n'a pas à vérifier les informations puisque l'agent au sol les a déjà contrôlées.",
-      "L'agent au sol lit l'ordre au conducteur, puis le conducteur accuse réception auprès de l'émetteur mentionné sur l'ordre."
+      "L’opérateur lit l’ordre avant de le remettre ; son intervention dispense le conducteur de l’accusé de réception auprès de l’émetteur, mais pas de la vérification de cohérence.",
+      "L’opérateur lit l’ordre avant de le remettre ; le conducteur en prend connaissance, en accuse réception auprès de l’émetteur et vérifie la cohérence des informations."
     ],
     correct: 1,
     source: "E 30.02"
@@ -267,13 +267,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q025",
     theme: 3,
-    question: "Après avoir dégagé une zone, le conducteur doit transmettre les constatations prescrites par l'ordre mais ne peut pas utiliser la radio. Quelle possibilité est prévue ?",
+    question: "Après avoir dégagé une zone, le conducteur doit transmettre les constatations prescrites par l’ordre mais ne peut utiliser la radio. Quel autre moyen est prévu ?",
     choices: [
-      "S'arrêter au premier téléphone de voie ou utiliser, à l'arrêt, la téléphonie de pleine voie dématérialisée ; à défaut, utiliser la première gare ou le premier poste rencontré.",
-      "Attendre obligatoirement le terminus pour transmettre les constatations."
+      "S’arrêter au premier téléphone de voie ou utiliser, à l’arrêt, la téléphonie de pleine voie dématérialisée ; à défaut, transmettre les constatations à la première gare ou au premier poste rencontré.",
+      "S’arrêter obligatoirement à la première gare, même si un téléphone de voie ou l’application dédiée est utilisable avant celle-ci."
     ],
     correct: 0,
-    source: "E 30.02"
+    source: "E 30.02 / E 31.01 / E 31.02 / F 43.02"
   },
   {
     id: "E3Q026",
@@ -312,13 +312,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q029",
     theme: 3,
-    question: "Comment un téléphone de pleine voie est-il identifié ?",
+    question: "Le conducteur utilise un téléphone de pleine voie qui n’est pas un téléphone de signal. Quelle identification lui permet de se localiser auprès de son correspondant ?",
     choices: [
-      "Par son point kilométrique arrondi à l'hectomètre.",
-      "Par le numéro du signal situé immédiatement en amont."
+      "Le point kilométrique du téléphone arrondi à l’hectomètre.",
+      "Le numéro du signal le plus proche, comme pour le téléphone de signal."
     ],
     correct: 0,
-    source: "E 31.01"
+    source: "E 31.01 / A 11.05 / E 30.01"
   },
   {
     id: "E3Q030",
@@ -346,13 +346,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q032",
     theme: 3,
-    question: "La présence d'un téléphone mobile professionnel modifie-t-elle les procédures de communication et permet-elle de se substituer librement aux autres moyens existants ?",
+    question: "Hors dispositif spécifique de téléphonie de pleine voie dématérialisée et hors nécessité liée à l’exposition à un risque plus grave ou plus fréquent, la simple disponibilité d’un téléphone mobile professionnel permet-elle de remplacer librement les moyens de communication ferroviaires existants ?",
     choices: [
-      "Oui, le téléphone mobile professionnel devient le moyen prioritaire.",
-      "Non. La téléphonie mobile ne modifie pas les procédures et ne se substitue pas aux autres moyens lorsqu'ils existent."
+      "Oui, le téléphone mobile professionnel devient prioritaire dès qu’il permet la même communication.",
+      "Non, elle ne modifie pas les procédures de communication et les moyens existants restent prioritaires."
     ],
     correct: 1,
-    source: "E 31.02"
+    source: "E 31.02 / E 31.03 / E 12.07"
   },
   {
     id: "E3Q033",
@@ -390,10 +390,10 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q036",
     theme: 3,
-    question: "Un téléphone personnel est emporté par le conducteur. Les restrictions d'utilisation prévues pour le téléphone professionnel lui sont-elles applicables ?",
+    question: "Avant de commencer la préparation de l’engin moteur, le conducteur a un téléphone personnel distinct du téléphone professionnel GSM-GFU. Peut-il le laisser en mode silencieux, vibreur désactivé et hors du champ visuel ?",
     choices: [
-      "Non, à condition qu'il ne soit pas utilisé pour des communications de service.",
-      "Oui."
+      "Oui, ces réglages suffisent comme pour le téléphone professionnel en mode d’utilisation courante.",
+      "Non, la situation de métier prescrit la mise hors service des appareils mobiles non professionnels avant la préparation."
     ],
     correct: 1,
     source: "E 31.02"
@@ -424,13 +424,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q039",
     theme: 3,
-    question: "Une ligne est équipée de la radio sol-train. Le conducteur doit-il néanmoins activer le système GSM-GFU ARES ?",
+    question: "En situation normale, un conducteur dispose d’un téléphone GSM-GFU ARES en état de fonctionnement. La présence d’une radio sol-trains en état de fonctionnement sur la ligne le dispense-t-elle de l’activation ARES ?",
     choices: [
-      "Oui. Son activation est obligatoire y compris sur les lignes équipées de la liaison radio sol-train.",
-      "Non, la radio sol-train se substitue au GSM-GFU ARES."
+      "Non, l’activation est obligatoire y compris sur les lignes équipées de la radio sol-trains.",
+      "Oui, lorsque la liaison radio sol-trains fonctionne, l’activation ARES est facultative."
     ],
     correct: 0,
-    source: "E 31.03"
+    source: "E 31.03 / F 50.09"
   },
   {
     id: "E3Q040",
@@ -457,13 +457,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q042",
     theme: 3,
-    question: "Le conducteur perçoit la sonnerie dédiée « Arrêt d'urgence » du GSM-GFU. Quelle réaction est prévue ?",
+    question: "Pendant la marche sur une ligne équipée de la radio sol-trains, le conducteur perçoit la sonnerie dédiée « Arrêt d’urgence » du GSM-GFU. La présence de la radio change-t-elle la première mesure ?",
     choices: [
-      "Il décroche d'abord afin de connaître le motif de l'appel avant d'agir.",
-      "Il commande l'arrêt d'urgence de son train et applique les prescriptions réglementaires correspondantes."
+      "Oui, établir d’abord une communication radio pour confirmer l’appel avant de commander l’arrêt.",
+      "Non, commander l’arrêt d’urgence du train et appliquer les prescriptions correspondantes."
     ],
     correct: 1,
-    source: "E 31.02 / E 31.03"
+    source: "E 31.02 / E 31.03 / F 43.02"
   },
   {
     id: "E3Q043",
@@ -523,10 +523,10 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q048",
     theme: 3,
-    question: "Le conducteur oublie de désactiver une association numéro de train / GSM après l'arrivée. Cette association reste-t-elle active sans limite ?",
+    question: "À l’arrivée au terminus, l’association numéro de train / GSM est encore active. Le fait qu’une désactivation automatique soit prévue au plus tard 20 heures après sa création dispense-t-il le conducteur de désactiver son téléphone ?",
     choices: [
-      "Oui, seule une désactivation manuelle peut la supprimer.",
-      "Non. Le système prévoit notamment une désactivation automatique au plus tard 20 heures après sa création."
+      "Oui, l’association peut être laissée active jusqu’à sa désactivation automatique.",
+      "Non, la désactivation manuelle à l’arrêt après l’arrivée au terminus reste prescrite."
     ],
     correct: 1,
     source: "E 31.03"
@@ -534,10 +534,10 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q049",
     theme: 3,
-    question: "Une association numéro de train / GSM est encore active et une nouvelle association est créée pour ce même numéro de train. Que prévoit le système ?",
+    question: "Outre l’expiration automatique au plus tard 20 heures après sa création, à quel événement le système ARES associe-t-il une désactivation automatique instantanée ?",
     choices: [
-      "L'ancienne association est désactivée instantanément.",
-      "Les deux associations restent actives jusqu'à expiration du délai maximal."
+      "L’activation d’une nouvelle association « numéro de train / numéro de GSM ».",
+      "La simple arrivée à l’heure théorique du terminus figurant au document horaire."
     ],
     correct: 0,
     source: "E 31.03"
@@ -556,57 +556,57 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q051",
     theme: 3,
-    question: "Aucun téléphone GSM-GFU de remplacement n'est disponible à l'origine du sillon. La ligne est équipée de la radio sol-train. À quelle condition la circulation peut-elle exceptionnellement être autorisée ?",
+    question: "À l’origine du sillon, aucun téléphone GSM-GFU de remplacement n’est disponible. La ligne est équipée de la radio sol-trains. Quelle condition permet exceptionnellement de circuler, et quel avis est prévu ?",
     choices: [
-      "L'équipement radio sol-train du conducteur doit être en état de fonctionnement.",
-      "La présence d'une couverture GSM classique suffit."
+      "L’équipement radio sol-trains doit être en état de fonctionnement ; aviser le SGC.",
+      "L’équipement radio sol-trains doit être en état de fonctionnement ; aucun avis au SGC n’est nécessaire puisque la RST est disponible."
     ],
     correct: 0,
-    source: "E 31.03"
+    source: "E 31.03 / F 50.09"
   },
   {
     id: "E3Q052",
     theme: 3,
-    question: "Dans la situation précédente, la ligne est équipée de la radio sol-train mais l'équipement radio sol-train ne fonctionne pas. Aucun téléphone GSM-GFU de remplacement n'est disponible. Le départ est-il autorisé ?",
+    question: "À l’origine du sillon sur une ligne équipée de la radio sol-trains, le téléphone GSM-GFU ARES est indisponible, aucun téléphone de remplacement ne peut être fourni et l’équipement radio sol-trains de l’engin moteur est en dérangement. L’exception prévue pour l’absence de téléphone permet-elle le départ ?",
     choices: [
-      "Oui, jusqu'au premier établissement où un téléphone pourra être fourni.",
-      "Non."
+      "Oui, l’absence du téléphone et la panne de la radio autorisent le départ jusqu’au prochain établissement.",
+      "Non, cette exception exige une radio sol-trains en état de fonctionnement."
     ],
     correct: 1,
-    source: "E 31.03"
+    source: "E 31.03 / F 50.09"
   },
   {
     id: "E3Q053",
     theme: 3,
-    question: "À l'origine du sillon, aucun téléphone GSM-GFU de remplacement n'est disponible. La ligne est désignée au LILI comme équipée de la liaison avec les trains GSM-GFU mais elle dispose également de la téléphonie de pleine voie dématérialisée. Le départ est-il couvert par l'exception prévue ?",
+    question: "À l’origine du sillon, sur une ligne non équipée de radio sol-trains, désignée aux livrets de lignes comme équipée de la liaison GSM-GFU et de la téléphonie de pleine voie dématérialisée, aucun téléphone GSM-GFU de remplacement n’est disponible. Le départ relève-t-il de l’exception prévue pour ces lignes ?",
     choices: [
-      "Non. Cette exception vise la ligne GSM-GFU qui n'est pas également équipée de la téléphonie de pleine voie dématérialisée.",
-      "Oui, puisque la présence de la téléphonie de pleine voie dématérialisée apporte un moyen de communication supplémentaire."
+      "Non, l’exception de départ sur ligne non équipée de RST avec liaison GSM-GFU exige qu’elle ne soit pas également équipée de téléphonie de pleine voie dématérialisée.",
+      "Oui, la téléphonie de pleine voie dématérialisée élargit l’exception de départ aux lignes qui en sont équipées."
     ],
     correct: 0,
-    source: "E 31.03"
+    source: "E 31.03 / E 31.02"
   },
   {
     id: "E3Q054",
     theme: 3,
-    question: "Le téléphone GSM-GFU devient indisponible en cours de route et aucun téléphone de remplacement ne peut être fourni. Quelle possibilité le référentiel prévoit-il ?",
+    question: "En cours de route, le téléphone GSM-GFU devient indisponible. Aucun téléphone de remplacement ne peut être fourni par l’EF. Au titre de cette seule indisponibilité, quelle disposition s’applique ?",
     choices: [
-      "La circulation doit être arrêtée au premier établissement dans tous les cas.",
-      "La circulation est autorisée sur l'ensemble du parcours restant à effectuer jusqu'à la fin du sillon."
+      "La poursuite est exceptionnellement autorisée jusqu’à la fin du sillon sans aviser le SGC, l’incident étant survenu après le départ.",
+      "La poursuite est exceptionnellement autorisée sur le parcours restant jusqu’à la fin du sillon ; aviser le SGC."
     ],
     correct: 1,
-    source: "E 31.03"
+    source: "E 31.03 / F 50.09"
   },
   {
     id: "E3Q055",
     theme: 3,
-    question: "L'absence de fonctionnement du GSM-GFU provient non du téléphone mais d'une indisponibilité du réseau GSM. Quelle règle s'applique ?",
+    question: "Le téléphone GSM-GFU ne fonctionne pas à cause de l’indisponibilité du réseau GSM public, sans panne matérielle du téléphone. Quel régime dégradé s’applique pour le GSM-GFU ?",
     choices: [
-      "Les mêmes dispositions que pour l'absence ou le non-fonctionnement du téléphone.",
-      "La circulation est automatiquement interdite, sans possibilité d'appliquer les cas dégradés."
+      "Les mêmes dispositions que pour l’absence ou le non-fonctionnement du téléphone.",
+      "Un régime distinct interdisant automatiquement la circulation, même dans les cas de circulation exceptionnellement autorisés en l’absence du téléphone."
     ],
     correct: 0,
-    source: "E 31.03"
+    source: "E 31.03 / F 50.09"
   },
   {
     id: "E3Q056",
@@ -633,13 +633,13 @@ const QUESTIONS_PARTIE_E3 = [
   {
     id: "E3Q058",
     theme: 3,
-    question: "Quel avis est prévu pour signaler un dérangement du système GSM-GFU ?",
+    question: "Le mode GSM-GFU ne peut être activé alors que la couverture GSM est assurée. Le conducteur doit transmettre un signalement au SGC. Peut-il utiliser le formulaire libre FOLI au motif que son téléphone est en état ?",
     choices: [
-      "Le FOLI BC 46.",
-      "L'avis AGSM (BC 99)."
+      "Oui, l’avis AGSM est réservé à la perte ou à la panne matérielle du téléphone.",
+      "Non, le dérangement du système doit être signalé avec l’avis spécifique AGSM (BC 99)."
     ],
     correct: 1,
-    source: "E 31.03"
+    source: "E 31.03 / E 30.02"
   },
   {
     id: "E3Q059",
