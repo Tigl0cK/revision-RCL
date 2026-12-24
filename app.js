@@ -325,7 +325,10 @@ const views = {
     $("revisionsView"),
 
   empty:
-    $("emptyView")
+    $("emptyView"),
+
+  reports:
+    $("reportsView")
 
 };
 
@@ -584,7 +587,7 @@ async function refreshProgress() {
 
 function showView(name) {
 
-  if (!activeAccount) return;
+  if (!activeAccount || (name === "reports" && !activeAccount.is_admin)) return;
 
   Object.values(views)
     .forEach(
@@ -1786,6 +1789,8 @@ function nextQuestion() {
 
 function renderQuestion() {
 
+  resetQuestionReport();
+
   const q =
     session.current;
 
@@ -2032,6 +2037,9 @@ async function answer(index) {
     `;
   }
 
+  // Le signalement est accessible après une réponse enregistrée,
+  // qu'elle soit correcte ou incorrecte.
+  prepareQuestionReport(q, index, options);
   $("nextBtn").classList.remove("hidden");
 }
 
@@ -2447,6 +2455,302 @@ document
 
 
 // =====================================================
+// SIGNALEMENTS
+// =====================================================
+
+let reportDraft = null;
+let reportSending = false;
+let reportsLoading = false;
+let reportsGeneration = 0;
+
+function resetQuestionReport() {
+  reportDraft = null;
+  $("reportBtn").textContent = "Signaler cette question";
+  $("reportBtn").disabled = false;
+  $("reportBtn").classList.add("hidden");
+}
+
+function prepareQuestionReport(question, selectedIndex, options) {
+  reportDraft = {
+    id: typeof window.crypto?.randomUUID === "function" ? window.crypto.randomUUID() : undefined,
+    question_id: String(question.id),
+    question_text: String(question.question),
+    answers: options.map(String),
+    selected_answer: selectedIndex,
+    correct_answer: question.correct,
+    article: String(question.source || question.article || "")
+  };
+
+  $("reportBtn").classList.remove("hidden");
+}
+
+function setReportMessage(text = "", error = false) {
+  $("reportMessage").textContent = text;
+  $("reportMessage").classList.toggle("error", error);
+}
+
+function openReportModal() {
+  if (!activeAccount || !reportDraft || reportSending || progressBusy) return;
+
+  $("reportQuestionId").textContent = reportDraft.question_id;
+  $("reportAuthor").textContent = activeAccount.display_name;
+  $("reportComment").value = "";
+  setReportMessage();
+  $("reportModal").classList.remove("hidden");
+  document.querySelector(".app-shell").inert = true;
+  $("reportComment").focus();
+}
+
+function closeReportModal(force = false) {
+  if (reportSending && !force) return;
+  $("reportModal").classList.add("hidden");
+  document.querySelector(".app-shell").inert = progressBusy;
+  $("reportComment").value = "";
+  setReportMessage();
+}
+
+function clearReportSession() {
+  ++reportsGeneration;
+  reportsLoading = false;
+  reportSending = false;
+  $("reportComment").disabled = false;
+  $("submitReportBtn").disabled = false;
+  $("cancelReportBtn").disabled = false;
+  $("submitReportBtn").textContent = "Envoyer";
+  closeReportModal(true);
+  resetQuestionReport();
+  $("reportsList").innerHTML = "";
+  $("reportsStatus").textContent = "";
+  $("refreshReportsBtn").disabled = false;
+}
+
+$("reportBtn").addEventListener("click", openReportModal);
+$("cancelReportBtn").addEventListener("click", () => closeReportModal());
+$("reportModal").addEventListener("click", event => {
+  if (event.target === $("reportModal")) closeReportModal();
+});
+
+$("reportForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!activeAccount || !reportDraft || reportSending || progressBusy) return;
+
+  const comment = $("reportComment").value.trim();
+  if (!comment || comment.length > 2000) {
+    setReportMessage("Saisis un commentaire de 1 à 2 000 caractères.", true);
+    return;
+  }
+
+  const account = activeAccount;
+  const draft = reportDraft;
+  reportSending = true;
+  $("reportComment").disabled = true;
+  $("submitReportBtn").disabled = true;
+  $("cancelReportBtn").disabled = true;
+  $("submitReportBtn").textContent = "Envoi…";
+  setReportMessage();
+
+  try {
+    // L'identité et la date sont attribuées par Supabase, jamais par le formulaire.
+    const { error } = await authClient.from("question_reports")
+      .insert({ ...draft, comment });
+
+    if (activeAccount !== account || reportDraft !== draft) return;
+
+    // Un nouvel essai du même signalement ne crée pas de doublon.
+    if (error && error.code !== "23505") throw error;
+
+    closeReportModal(true);
+    reportDraft = null;
+    $("reportBtn").textContent = "✓ Signalement envoyé";
+    $("reportBtn").disabled = true;
+  } catch (error) {
+    if (activeAccount === account) {
+      console.error("Envoi non confirmé", error);
+      setReportMessage("Impossible de confirmer l’envoi. Ton commentaire est conservé ici ; réessaie.", true);
+    }
+  } finally {
+    if (activeAccount === account) {
+      reportSending = false;
+      $("reportComment").disabled = false;
+      $("submitReportBtn").disabled = false;
+      $("cancelReportBtn").disabled = false;
+      $("submitReportBtn").textContent = "Envoyer";
+    }
+  }
+});
+
+function reportAnswerText(report, index) {
+  const values = Array.isArray(report.answers) ? report.answers : [];
+  return values[index] === undefined
+    ? "Non renseignée"
+    : String.fromCharCode(65 + index) + " — " + values[index];
+}
+
+function reportDate(report) {
+  const date = new Date(report.created_at);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("fr-FR");
+}
+
+function reportQuestionDetails(report) {
+  const values = Array.isArray(report.answers) ? report.answers : [];
+  return [
+    report.question_text,
+    "",
+    ...values.map((text, index) => String.fromCharCode(65 + index) + " — " + text),
+    "",
+    "Réponse choisie : " + reportAnswerText(report, report.selected_answer),
+    "Bonne réponse : " + reportAnswerText(report, report.correct_answer),
+    "Article : " + (report.article || "Non renseigné")
+  ].join("\n");
+}
+
+function reportCopyText(report) {
+  return [
+    "Signalement : " + report.question_id,
+    "Auteur : " + report.reporter_name,
+    "Date : " + reportDate(report),
+    "",
+    reportQuestionDetails(report),
+    "",
+    "Commentaire : " + report.comment
+  ].join("\n");
+}
+
+function reportElement(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+
+async function changeReportStatus(report, button) {
+  if (!activeAccount?.is_admin) return;
+  const account = activeAccount;
+  button.disabled = true;
+  const status = report.status === "treated" ? "new" : "treated";
+
+  try {
+    const { data, error } = await authClient.from("question_reports")
+      .update({ status })
+      .eq("id", report.id)
+      .select("id,status")
+      .maybeSingle();
+
+    if (activeAccount !== account) return;
+    if (error || !data) throw error || new Error("Signalement indisponible");
+    await loadReports();
+  } catch {
+    if (activeAccount === account) {
+      button.disabled = false;
+      $("reportsStatus").textContent = "Modification non confirmée. Actualise les signalements.";
+    }
+  }
+}
+
+function renderReportItem(report) {
+  const item = reportElement("article", "report-item");
+
+  const top = reportElement("div", "report-item-top");
+  top.appendChild(reportElement("strong", "", report.question_id));
+  top.appendChild(reportElement("span", "report-state" + (report.status === "treated" ? " treated" : ""), report.status === "treated" ? "Traité" : "À traiter"));
+  item.appendChild(top);
+
+  item.appendChild(reportElement("p", "report-item-meta", report.reporter_name + " · " + reportDate(report)));
+  item.appendChild(reportElement("p", "report-item-comment", report.comment));
+
+  const details = reportElement("details", "");
+  details.appendChild(reportElement("summary", "", "Afficher la question et les réponses"));
+  details.appendChild(reportElement("pre", "report-item-source", reportQuestionDetails(report)));
+  item.appendChild(details);
+
+  const actions = reportElement("div", "report-item-actions");
+  const copy = reportElement("button", "account-logout", "Copier");
+  copy.type = "button";
+  copy.addEventListener("click", async () => {
+    const value = reportCopyText(report);
+    try {
+      await navigator.clipboard.writeText(value);
+      copy.textContent = "✓ Copié";
+    } catch {
+      // Si Safari refuse l'accès au presse-papiers, laisser le texte sélectionnable.
+      const field = reportElement("textarea", "report-item-source");
+      field.value = value;
+      field.readOnly = true;
+      field.rows = 8;
+      field.style.width = "100%";
+      details.open = true;
+      details.appendChild(field);
+      field.focus();
+      field.select();
+      copy.textContent = "Copie manuelle";
+    }
+  });
+  actions.appendChild(copy);
+
+  const status = reportElement("button", "account-logout", report.status === "treated" ? "À retraiter" : "Marquer comme traité");
+  status.type = "button";
+  status.addEventListener("click", () => changeReportStatus(report, status));
+  actions.appendChild(status);
+  item.appendChild(actions);
+  return item;
+}
+
+async function loadReports() {
+  if (!activeAccount?.is_admin || reportsLoading) return;
+
+  const account = activeAccount;
+  const generation = ++reportsGeneration;
+  reportsLoading = true;
+  $("refreshReportsBtn").disabled = true;
+  $("reportsStatus").textContent = "Chargement…";
+  $("reportsList").innerHTML = "";
+
+  try {
+    const reports = [];
+    // Lecture par petits lots, sans limite silencieuse au nombre de signalements.
+    for (let offset = 0; ; offset += 200) {
+      const { data, error } = await authClient.from("question_reports")
+        .select("id,reporter_name,question_id,question_text,answers,selected_answer,correct_answer,article,comment,status,created_at")
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(offset, offset + 199);
+      if (activeAccount !== account || generation !== reportsGeneration) return;
+      if (error) throw error;
+      reports.push(...(data || []));
+      if (!data || data.length < 200) break;
+    }
+
+    reports.sort((a, b) => Number(a.status === "treated") - Number(b.status === "treated"));
+    const pending = reports.filter(report => report.status !== "treated").length;
+    $("reportsStatus").textContent = reports.length
+      ? pending + " à traiter · " + reports.length + " au total"
+      : "Aucun signalement pour le moment.";
+    reports.forEach(report => $("reportsList").appendChild(renderReportItem(report)));
+  } catch (error) {
+    if (activeAccount === account && generation === reportsGeneration) {
+      $("reportsStatus").textContent = "Impossible de charger les signalements. Actualise pour réessayer.";
+    }
+  } finally {
+    if (activeAccount === account && generation === reportsGeneration) {
+      reportsLoading = false;
+      $("refreshReportsBtn").disabled = false;
+    }
+  }
+}
+
+$("reportsBtn").addEventListener("click", () => {
+  if (!activeAccount?.is_admin) return;
+  showView("reports");
+  loadReports();
+});
+$("refreshReportsBtn").addEventListener("click", loadReports);
+$("reportsBackBtn").addEventListener("click", () => {
+  renderHome();
+  showView("home");
+});
+
+
+// =====================================================
 // AUTHENTIFICATION SUPABASE
 // =====================================================
 
@@ -2468,6 +2772,8 @@ function setLoginEnabled(enabled) {
 function lockQuiz() {
   activeAccount = null;
   activeStorageKey = null;
+  clearReportSession();
+  $("reportsBtn").classList.add("hidden");
   progressVersion = null;
   ++mutationEpoch;
   setProgressBusy(false);
@@ -2505,6 +2811,7 @@ function openAccount(profile, progress) {
   currentChapter = "A";
   $("chapterSelect").value = currentChapter;
   $("accountName").textContent = profile.display_name;
+  $("reportsBtn").classList.toggle("hidden", !profile.is_admin);
   $("loginPassword").value = "";
   $("logoutBtn").disabled = false;
   $("authView").classList.add("hidden");

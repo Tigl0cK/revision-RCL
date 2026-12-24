@@ -14,7 +14,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <link rel="stylesheet" href="./style.css?v=sync1">
+  <link rel="stylesheet" href="./style.css?v=reports1">
 </head>
 <body>
   <div class="app-shell">
@@ -108,6 +108,14 @@
           <span id="revisionCount" class="revision-count">0</span>
         </button>
 
+        <button id="reportsBtn" class="special-card reports-card hidden" type="button">
+          <span class="special-icon">⚑</span>
+          <span class="special-copy">
+            <strong>Signalements</strong>
+            <small>Consulter les remarques des conducteurs</small>
+          </span>
+        </button>
+
         <div class="stats-card">
                            
   <div>
@@ -154,6 +162,10 @@
             ★ Ajouter à mes révisions
           </button>
 
+          <button id="reportBtn" class="report-question-btn hidden" type="button">
+            Signaler cette question
+          </button>
+
           <button id="nextBtn" class="primary-btn hidden" type="button">
             Question suivante
           </button>
@@ -177,6 +189,19 @@
       </section>
 
 
+      <!-- SIGNALEMENTS (ADMINISTRATEUR) -->
+      <section id="reportsView" class="view">
+        <div class="quiz-header">
+          <button id="reportsBackBtn" class="back-btn" type="button">← Accueil</button>
+          <button id="refreshReportsBtn" class="account-logout" type="button">Actualiser</button>
+        </div>
+        <div class="revision-header">
+          <h2>Signalements</h2>
+          <p id="reportsStatus" class="revision-description" role="status" aria-live="polite"></p>
+        </div>
+        <div id="reportsList" class="reports-list"></div>
+      </section>
+
       <!-- ÉCRAN VIDE -->
       <section id="emptyView" class="view">
         <div class="empty-card">
@@ -195,6 +220,27 @@
   <!-- Enregistrement distant en cours -->
   <div id="syncOverlay" class="sync-overlay hidden" role="status" aria-live="polite">
     <div class="sync-box">Enregistrement…</div>
+  </div>
+
+  <!-- SIGNALEMENT D'UNE QUESTION -->
+  <div id="reportModal" class="modal-overlay hidden">
+    <div class="delete-modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <h2 id="reportModalTitle">Signaler une question</h2>
+      <p class="report-context">
+        <strong id="reportQuestionId"></strong>
+        <span id="reportAuthor"></span>
+      </p>
+      <form id="reportForm">
+        <label for="reportComment">Commentaire obligatoire</label>
+        <textarea id="reportComment" maxlength="2000" rows="5"
+          required placeholder="Explique ce qui ne va pas dans cette question…"></textarea>
+        <p id="reportMessage" class="report-message" role="status" aria-live="polite"></p>
+        <div class="delete-actions">
+          <button id="cancelReportBtn" class="delete-no" type="button">Annuler</button>
+          <button id="submitReportBtn" class="report-send" type="submit">Envoyer</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- POP-UP RÉINITIALISATION -->
@@ -278,6 +324,6 @@
   
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js?v=auth1"></script>
-  <script src="./app.js?v=sync1"></script>
+  <script src="./app.js?v=reports1"></script>
 </body>
 </html>
