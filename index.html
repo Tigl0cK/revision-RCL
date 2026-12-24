@@ -14,7 +14,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <link rel="stylesheet" href="./style.css?v=reports2">
+  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.24-01">
 </head>
 <body>
   <div class="app-shell">
@@ -46,11 +46,17 @@
             <button id="loginBtn" class="primary-btn" type="submit" disabled>Se connecter</button>
           </form>
           <p class="auth-note">En cas d'oubli du mot de passe, contacte l'administrateur.</p>
+          <button id="versionRetryBtn" class="account-logout hidden" type="button">Réessayer le chargement</button>
+          <p id="loginVersion" class="app-version"></p>
         </div>
       </section>
 
       <!-- ACCUEIL -->
       <section id="homeView" class="view">
+        <div id="updateBanner" class="update-banner hidden" role="status">
+          <span>Une nouvelle version est disponible.</span>
+          <button id="updateAppBtn" class="account-logout" type="button">Mettre à jour</button>
+        </div>
         <div class="account-card">
           <div class="account-identity">
             <span class="account-label">Connecté en tant que</span>
@@ -135,6 +141,7 @@
 <button id="resetAppBtn" class="reset-app-btn" type="button">
   Réinitialiser les résultats
 </button>
+<p id="homeVersion" class="app-version"></p>
         
       </section>
 
@@ -287,43 +294,179 @@
   </div>
 
 
-  <script src="questions-A1.js"></script>
-  <script src="questions-A2.js"></script>
-  <script src="questions-A3.js"></script>
-  <script src="questions-A4.js"></script>
-  <script src="questions-A5.js"></script>
-  <script src="questions-A6.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A3.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A4.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A5.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-A6.js"></script>
 
-  <script src="questions-B1.js"></script>
-  <script src="questions-B2.js"></script>
-  <script src="questions-B3.js"></script>
-  <script src="questions-B4.js"></script>
-  <script src="questions-B5.js"></script>
-  <script src="questions-B6.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B3.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B4.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B5.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-B6.js"></script>
 
-  <script src="questions-C1.js"></script>
-  <script src="questions-C2.js"></script>
-  <script src="questions-C3.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-C1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-C2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-C3.js"></script>
 
-  <script src="questions-D1.js"></script>
-  <script src="questions-D2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-D1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-D2.js"></script>
 
-  <script src="questions-E1.js"></script>
-  <script src="questions-E2.js"></script>
-  <script src="questions-E3.js"></script>
-  <script src="questions-E4.js"></script>
-  <script src="questions-E5.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-E1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-E2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-E3.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-E4.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-E5.js"></script>
 
-  <script src="questions-F1.js"></script>
-  <script src="questions-F2.js"></script>
-  <script src="questions-F3.js"></script>
-  <script src="questions-F4.js"></script>
-  <script src="questions-F5.js"></script>
-  <script src="questions-F6.js"></script>
-  <script src="questions-F7.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F1.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F2.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F3.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F4.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F5.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F6.js"></script>
+  <script type="application/rcl-script" data-rcl-src="questions-F7.js"></script>
   
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./supabase-config.js?v=auth1"></script>
-  <script src="./app.js?v=reports1"></script>
+  <script type="application/rcl-script" data-rcl-src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="application/rcl-script" data-rcl-src="./supabase-config.js"></script>
+  <script type="application/rcl-script" data-rcl-src="./app.js"></script>
+  <script>
+    // Démarrage : détecte la version publiée avant de charger le quiz.
+    // Les versions suivantes nécessitent simplement de modifier version.json
+    // en même temps que les fichiers modifiés.
+    (() => {
+      const byId = id => document.getElementById(id);
+      let loadedVersion = null;
+      let pendingVersion = null;
+      let checking = false;
+
+      const validVersion = value =>
+        typeof value === "string" && /^[A-Za-z0-9._-]{1,48}$/.test(value);
+
+      function versionedURL(path, version) {
+        const url = new URL(path, location.href);
+        if (url.origin === location.origin) {
+          url.searchParams.set("v", version);
+        }
+        return url.href;
+      }
+
+      async function latestVersion() {
+        const url = new URL("./version.json", location.href);
+        // Une URL unique et une requête sans cache, même sur iPhone.
+        url.searchParams.set("_", String(Date.now()));
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12000);
+
+        try {
+          const response = await fetch(url.href, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error("Version indisponible");
+
+          const data = await response.json();
+          if (!validVersion(data.version)) throw new Error("Version invalide");
+          return data.version;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      function navigateToVersion(version) {
+        if (!validVersion(version)) return;
+
+        const url = new URL(location.href);
+        url.searchParams.set("v", version);
+        location.replace(url.href);
+      }
+
+      function loadScript(path, version) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.async = false;
+          script.src = versionedURL(path, version);
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Chargement impossible : " + path));
+          document.head.appendChild(script);
+        });
+      }
+
+      async function checkForUpdate() {
+        if (!loadedVersion || checking || document.hidden) return;
+        checking = true;
+
+        try {
+          const remote = await latestVersion();
+
+          pendingVersion = remote !== loadedVersion ? remote : null;
+          byId("updateBanner").classList.toggle("hidden", !pendingVersion);
+        } catch {
+          // Un contrôle de version raté ne coupe jamais la session en cours.
+        } finally {
+          checking = false;
+        }
+      }
+
+      async function boot() {
+        try {
+          const version = await latestVersion();
+          const currentURL = new URL(location.href);
+
+          if (currentURL.searchParams.get("v") !== version) {
+            // Le nouveau paramètre force aussi le rechargement du HTML.
+            navigateToVersion(version);
+            return;
+          }
+
+          byId("appStyles").href = versionedURL("./style.css", version);
+          byId("loginVersion").textContent = "Version " + version;
+          byId("homeVersion").textContent = "Version " + version;
+
+          const sources = [...document.querySelectorAll("script[data-rcl-src]")]
+            .map(element => element.dataset.rclSrc);
+
+          const app = sources.pop();
+          const config = sources.pop();
+
+          // Les banques de questions et la bibliothèque sont téléchargées en
+          // parallèle, puis la configuration et le quiz démarrent dans l'ordre.
+          await Promise.all(sources.map(source => loadScript(source, version)));
+          await loadScript(config, version);
+          await loadScript(app, version);
+
+          loadedVersion = version;
+
+          byId("updateAppBtn").addEventListener("click", () => {
+            if (pendingVersion) navigateToVersion(pendingVersion);
+          });
+
+          window.addEventListener("focus", checkForUpdate);
+          window.addEventListener("pageshow", checkForUpdate);
+          document.addEventListener("visibilitychange", checkForUpdate);
+          setInterval(checkForUpdate, 60000);
+
+          // Contrôle supplémentaire si la publication a bougé pendant le chargement.
+          checkForUpdate();
+        } catch (error) {
+          console.error(error);
+          const message = byId("authMessage");
+          message.textContent = "Impossible de charger la dernière version. Vérifie ta connexion Internet et réessaie.";
+          message.classList.add("error");
+          byId("versionRetryBtn").classList.remove("hidden");
+          byId("versionRetryBtn").addEventListener("click", () => {
+            // Même URL, avec un paramètre unique pour contourner le cache HTML.
+            const url = new URL(location.href);
+            url.searchParams.set("reload", String(Date.now()));
+            location.replace(url.href);
+          });
+        }
+      }
+
+      boot();
+    })();
+  </script>
 </body>
 </html>

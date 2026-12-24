@@ -979,3 +979,30 @@ main {
   gap: 8px;
   margin-top: 12px;
 }
+
+/* Contrôle de version */
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border: 1px solid #c7d7eb;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.app-version {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+#versionRetryBtn {
+  display: block;
+  margin: 12px auto 0;
+}
