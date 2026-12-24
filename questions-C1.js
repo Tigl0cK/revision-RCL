@@ -32,8 +32,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q004", theme: 1, type: "qcm", source: "C 10.01",
-    question: "Le pictogramme de détection de fuite CG s'allume lors du desserrage d'un train long. Quelle conduite résulte de C 10.01 ?",
+    id: "C1Q004", theme: 1, type: "qcm", source: "C 10.01 / F 21.02",
+    question: "Pendant le desserrage d’un train long, le pictogramme de détection de fuite CG s’allume, sans autre indice d’anomalie. Faut-il retenir cette seule indication ?",
     choices: [
       "Considérer systématiquement qu'une fuite CG anormale est présente.",
       "Ne pas tenir compte de cette indication dans cette situation."
@@ -87,8 +87,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q009", theme: 1, type: "qcm", source: "C 11.01",
-    question: "Avant la mise en service du frein automatique, quelle condition doit être vérifiée concernant la pression résiduelle à la CG ?",
+    id: "C1Q009", theme: 1, type: "qcm", source: "C 11.01 / C 12.04",
+    question: "Dans la procédure commune de mise en service du frein automatique, une fois l’immobilisation confirmée, quelle pression résiduelle à la CG faut-il vérifier ?",
     choices: [
       "Elle doit être inférieure à 3 bars.",
       "Elle doit être nulle."
@@ -133,7 +133,7 @@ const QUESTIONS_PARTIE_C1 = [
 
   {
     id: "C1Q013", theme: 1, type: "qcm", source: "C 11.02",
-    question: "Lors de la vérification d'étanchéité depuis le poste de conduite, quelle conduite précède l'observation des manomètres CP et CG ?",
+    question: "Lors des vérifications du frein d’une locomotive depuis son poste de conduite, quelle opération précède le contrôle de l’étanchéité de la CP et de la CG ?",
     choices: [
       "Commander NEUTRE après remplissage complet et arrêt de la régulation du compresseur.",
       "Maintenir MARCHE pendant toute la vérification."
@@ -227,8 +227,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q022", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Une locomotive de pousse attelée est ajoutée à un train. Quel essai est prévu par les règles générales des essais du frein ?",
+    id: "C1Q022", theme: 1, type: "qcm", source: "C 11.03 / C 12.02 / B 60.05",
+    question: "En dehors d’un secours, une locomotive de pousse attelée est ajoutée à un train. Quel essai du frein est prévu ?",
     choices: [
       "Un essai partiel.",
       "Un essai de continuité."
@@ -297,8 +297,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q029", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Un train possède une CP qui n'est reliée que sur une partie de la rame. Faut-il néanmoins vérifier sa continuité au cours de l'essai du frein continu ?",
+    id: "C1Q029", theme: 1, type: "qcm", source: "C 11.03 / C 25.01",
+    question: "L’engin moteur de remorque alimente la CP, qui n’est reliée que sur une partie de la rame. Faut-il en contrôler la continuité lors de l’essai du frein continu ?",
     choices: [
       "Oui.",
       "Non, l'essai de continuité CP n'est réalisé que lorsqu'elle parcourt toute la rame."
@@ -308,17 +308,17 @@ const QUESTIONS_PARTIE_C1 = [
 
   {
     id: "C1Q030", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Lors de l'essai du frein continu, peut-on vérifier l'étanchéité de la CG avant élimination complète de la surcharge ?",
+    question: "Lors d’un essai du frein continu, peut-on vérifier l’étanchéité de la CG alors que la surcharge n’est pas encore entièrement éliminée ?",
     choices: [
-      "Non, il faut obligatoirement attendre son élimination complète.",
-      "Oui, après suppression de SURCHARGE et une attente minimale de 10 secondes."
+      "Non, même après suppression de SURCHARGE et commande de NEUTRE, il faut obligatoirement attendre l’élimination complète de la surcharge.",
+      "Oui, après suppression de la fonction SURCHARGE, une attente d’au moins 10 secondes et la commande de NEUTRE."
     ],
     correct: 1
   },
 
   {
     id: "C1Q031", theme: 1, type: "qcm", source: "C 11.03",
-    question: "À quel moment l'élimination complète de la surcharge est-elle en revanche exigée lors de l'essai réglementaire ?",
+    question: "Lors de l’essai réglementaire du frein continu, à quelle étape faut-il impérativement que la surcharge soit complètement éliminée ?",
     choices: [
       "Avant de réaliser la dépression de serrage.",
       "Avant de vérifier l'étanchéité de la CG."
@@ -347,8 +347,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q034", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un incident, le conducteur est intervenu sur un robinet d'arrêt CG. Avant remise en marche, quelle assurance doit-il obtenir ?",
+    id: "C1Q034", theme: 1, type: "qcm", source: "C 11.03 / F 26.01",
+    question: "Après un incident, le conducteur a rouvert un robinet d’arrêt CG dans le corps du train. Quelle double assurance doit-il obtenir avant remise en marche ?",
     choices: [
       "Uniquement la continuité de la CG.",
       "À la fois le fonctionnement des freins au serrage et la continuité de la CG."
@@ -357,18 +357,18 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q035", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un incident de frein, aucune anomalie n'est finalement découverte. La VFF peut-elle néanmoins être nécessaire ?",
+    id: "C1Q035", theme: 1, type: "qcm", source: "C 11.03 / F 23.02 / F 26.01",
+    question: "À la suite d’une insuffisance de freinage, la visite du train ne révèle aucune anomalie. La vérification du fonctionnement des freins (VFF) est-elle requise ?",
     choices: [
-      "Oui.",
-      "Non, elle n'est réalisée que si une intervention matérielle a eu lieu."
+      "Oui, l’absence d’anomalie découverte ne dispense pas de la VFF.",
+      "Non, la VFF ne serait requise que si une intervention sur les équipements de frein avait été effectuée."
     ],
     correct: 0
   },
 
   {
-    id: "C1Q036", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après l'adjonction de l'engin moteur de secours, quelle vérification est explicitement prévue ?",
+    id: "C1Q036", theme: 1, type: "qcm", source: "C 11.03 / F 26.01 / F 44.03",
+    question: "Après une demande de secours, l’engin secourant est raccordé au train en détresse. Aucun agent habilité à réaliser un essai des freins n’est disponible. Quelle vérification est prévue ?",
     choices: [
       "Uniquement un essai de fonctionnement de l'équipement de frein.",
       "Une VFF."
@@ -377,8 +377,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q037", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un stationnement inopiné compris entre 2 heures et 24 heures, en l'absence avérée d'un agent habilité à la TCS PDT_K, quelle vérification le conducteur peut-il être amené à effectuer ?",
+    id: "C1Q037", theme: 1, type: "qcm", source: "C 11.03 / D 21.05 / F 26.01",
+    question: "Après un stationnement non prévu à la marche de 2 à 24 heures, en l’absence avérée d’un agent habilité à la TCS PDT_K, quelle vérification le conducteur peut-il être amené à effectuer ?",
     choices: [
       "Une VFF.",
       "Systématiquement une VFF et une VFD."
@@ -387,8 +387,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q038", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un stationnement inopiné supérieur à 24 heures dans les conditions prévues par C 11.03, quelle assurance supplémentaire est recherchée par rapport à la seule VFF ?",
+    id: "C1Q038", theme: 1, type: "qcm", source: "C 11.03 / F 26.02",
+    question: "Après un stationnement non prévu à la marche de plus de 24 heures, en l’absence avérée d’un agent habilité à la TCS PDT_K, quelle assurance doit s’ajouter au bon fonctionnement au serrage et à la continuité de la CG ?",
     choices: [
       "La continuité de la CP uniquement.",
       "Le bon fonctionnement des freins au desserrage."
@@ -397,8 +397,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q039", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un stationnement inopiné supérieur à 24 heures dans les conditions prévues, quelles vérifications permettent d'obtenir l'assurance exigée avant remise en marche ?",
+    id: "C1Q039", theme: 1, type: "qcm", source: "C 11.03 / F 26.01 / F 26.02",
+    question: "Après un stationnement non prévu à la marche de plus de 24 heures, en l’absence avérée d’un agent habilité à la TCS PDT_K, quelles vérifications permettent d’obtenir l’assurance du serrage, de la continuité CG et du desserrage ?",
     choices: [
       "Une VFF et une VFD.",
       "Une VFF seule, complétée par un essai de fonctionnement depuis la cabine."
@@ -407,8 +407,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q040", theme: 1, type: "qcm", source: "C 11.03",
-    question: "Après un stationnement inopiné supérieur à 24 heures dans les conditions prévues, quelle vérification supplémentaire est explicitement demandée en plus de la VFF et de la VFD ?",
+    id: "C1Q040", theme: 1, type: "qcm", source: "C 11.03 / F 26.02",
+    question: "Après un stationnement non prévu à la marche de plus de 24 heures, en l’absence avérée d’un agent habilité à la TCS PDT_K, quel contrôle supplémentaire est prescrit en plus de la VFF et de la VFD ?",
     choices: [
       "La position de tous les changements de régime.",
       "La bonne fermeture des crémones."
@@ -422,8 +422,8 @@ const QUESTIONS_PARTIE_C1 = [
   // =====================================================
 
   {
-    id: "C1Q041", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Une locomotive seule circule HLP à la vitesse des ME 120. Le frein direct peut-il être utilisé comme frein normal à la place du frein automatique ?",
+    id: "C1Q041", theme: 1, type: "qcm", source: "C 12.01 / B 50.01 / D 21.04",
+    question: "Une locomotive seule circule HLP et est autorisée à la vitesse des ME 120. Le frein direct est-il admis comme frein normal en remplacement du frein automatique ?",
     choices: [
       "Non, l'utilisation du frein automatique est obligatoire.",
       "Oui, comme pour une circulation HLP à la vitesse des ME 100."
@@ -462,8 +462,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q045", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Lors d'un freinage avec le frein automatique, dans quelle situation le dispositif de défreinage de la locomotive ne doit-il pas être utilisé ?",
+    id: "C1Q045", theme: 1, type: "qcm", source: "C 12.01 / D 22.09",
+    question: "Le conducteur est maître de la vitesse de son train et souhaite utiliser le dispositif de défreinage de la locomotive en marche, lors d’un freinage automatique. Dans quel cas cette manœuvre est-elle exclue ?",
     choices: [
       "Lors d'un freinage électrique combiné.",
       "Lorsque le train comporte peu de véhicules."
@@ -502,11 +502,11 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q049", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Un train de marchandises aborde une zone d'aiguilles limitée à 30 km/h. Peut-on utiliser le frein électrique seul pour le freiner sur cette zone ?",
+    id: "C1Q049", theme: 1, type: "qcm", source: "C 12.01 / C 34.01 / D 22.09",
+    question: "Un train de marchandises exclusivement composé de wagons chargés aborde une zone d’aiguilles à vitesse limite de 30 km/h. Le frein électrique seul y est-il admis pour freiner le train ?",
     choices: [
-      "Non.",
-      "Oui, si le frein électrique est combiné par construction."
+      "Non, la règle vaut aussi pour un train ne comportant aucun wagon vide.",
+      "Oui, l’interdiction ne vise que les trains comportant des wagons vides à essieux."
     ],
     correct: 0
   },
@@ -532,8 +532,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q052", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Un incident de frein s'est produit en ligne puis la circulation reprend. Quelle conséquence concerne l'essai dynamique ?",
+    id: "C1Q052", theme: 1, type: "qcm", source: "C 12.01 / F 23.02",
+    question: "Après traitement d’un incident de frein en ligne, un train de fret reprend sa marche. Doit-on renouveler l’essai dynamique du frein ?",
     choices: [
       "Il n'est renouvelé que si la composition a changé.",
       "Il doit être effectué après l'incident."
@@ -582,8 +582,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q057", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Avec un frein non modérable au desserrage, des serrages et desserrages successifs sont nécessaires pour réduire la vitesse. Quelle méthode doit être employée ?",
+    id: "C1Q057", theme: 1, type: "qcm", source: "C 12.01 / A 50.02 / D 22.09",
+    question: "En cours de route, avec un frein non modérable au desserrage, des serrages et desserrages successifs sont nécessaires pour réduire la vitesse. Quelle méthode appliquer ?",
     choices: [
       "Provoquer une chute de vitesse puis un desserrage complet laissant le temps de réalimenter suffisamment les équipements avant un nouveau serrage.",
       "Multiplier de faibles desserrages partiels pour éviter la réalimentation complète."
@@ -602,8 +602,8 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q059", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Un train circule près de sa vitesse limite et le freinage pour s'arrêter devant un signal d'arrêt ne peut commencer qu'aux abords du signal d'annonce. Quelle dépression minimale est prescrite ?",
+    id: "C1Q059", theme: 1, type: "qcm", source: "C 12.01 / A 12.01",
+    question: "Un train remorqué, proche de sa vitesse limite, doit s’arrêter devant un signal d’arrêt et ne peut commencer à freiner qu’aux abords du signal d’annonce. Quelle dépression minimale est prévue ?",
     choices: [
       "Au moins 2 bars à la CG.",
       "1 bar à la CG."
@@ -613,10 +613,10 @@ const QUESTIONS_PARTIE_C1 = [
 
   {
     id: "C1Q060", theme: 1, type: "qcm", source: "C 12.01",
-    question: "Pour terminer normalement l'arrêt d'un train freiné au frein modérable au desserrage, quelle méthode est prévue ?",
+    question: "Pour terminer un arrêt normal au frein modérable au desserrage, quelle combinaison de commande et de pression doit être respectée ?",
     choices: [
-      "Maintenir la dépression initiale jusqu'à l'immobilisation.",
-      "Remonter progressivement la pression CG par DESSERRAGE GRADUÉ tout en conservant l'effort de freinage requis."
+      "Remonter progressivement jusqu’à la pression initiale à la CG ; terminer avec au moins 0,5 bar aux CF.",
+      "Remonter progressivement la pression CG en restant au moins 0,3 bar en dessous de la pression initiale ; terminer avec au moins 0,5 bar aux CF."
     ],
     correct: 1
   },
@@ -667,11 +667,11 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q065", theme: 1, type: "qcm", source: "C 12.02",
-    question: "Une locomotive précédemment acheminée comme véhicule doit être réutilisée. Quelle combinaison d'opérations est prévue concernant son frein ?",
+    id: "C1Q065", theme: 1, type: "qcm", source: "C 12.02 / C 11.01 / C 11.02 / B 60.01",
+    question: "Une locomotive acheminée en véhicule doit être réutilisée en service. Quelles opérations concernant le frein doivent être effectuées ?",
     choices: [
-      "Mettre en service un poste, appliquer C 11.01 puis l'essai de fonctionnement du frein automatique de C 11.02.",
-      "Réaliser uniquement un essai de fonctionnement depuis le poste déjà laissé en service."
+      "Mettre en service un poste, mettre en service le frein automatique, puis vérifier son fonctionnement au serrage et au desserrage.",
+      "Mettre en service un poste puis le frein automatique ; le contrôle de fonctionnement est inutile si le frein a servi pendant l’acheminement en véhicule."
     ],
     correct: 0
   },
@@ -747,8 +747,8 @@ const QUESTIONS_PARTIE_C1 = [
   // =====================================================
 
   {
-    id: "C1Q072", theme: 1, type: "qcm", source: "C 13.01",
-    question: "Pour réaliser l'arrêt d'un train sur une voie en impasse, quel frein C 13.01 impose-t-il d'utiliser ?",
+    id: "C1Q072", theme: 1, type: "qcm", source: "C 13.01 / C 12.01 / F 41.01",
+    question: "Pour effectuer l’arrêt d’un train de marchandises sur une voie en impasse, hors chute de neige ou circulation sur voie enneigée, quel frein doit être utilisé ?",
     choices: [
       "Le frein direct pour améliorer la précision de l'arrêt.",
       "Le frein automatique."
@@ -757,28 +757,28 @@ const QUESTIONS_PARTIE_C1 = [
   },
 
   {
-    id: "C1Q073", theme: 1, type: "qcm", source: "C 13.02",
-    question: "Un arrêt aussi rapide que possible serait normalement nécessaire, mais le conducteur est informé de la présence d'une boîte chaude dans son train. Quelle particularité est prévue ?",
+    id: "C1Q073", theme: 1, type: "qcm", source: "C 13.02 / F 60.01",
+    question: "Le conducteur est avisé d’une alarme danger de boîte chaude dans son train. Quelle particularité concerne la réalisation de l’arrêt ?",
     choices: [
-      "Il est recommandé de ne pas utiliser le freinage d'urgence afin de ne pas soumettre l'essieu à des efforts susceptibles d'entraîner sa rupture.",
-      "Le serrage d'urgence reste impératif, mais sans sablage."
+      "S’arrêter immédiatement sans utiliser le freinage d’urgence afin de limiter les contraintes sur l’essieu.",
+      "S’arrêter immédiatement par freinage d’urgence, mais sans sablage afin de limiter les contraintes sur l’essieu."
     ],
     correct: 0
   },
 
   {
-    id: "C1Q074", theme: 1, type: "qcm", source: "C 13.02",
-    question: "Lors d'un serrage d'urgence, à quel moment la fonction NEUTRE doit-elle être commandée ?",
+    id: "C1Q074", theme: 1, type: "qcm", source: "C 13.02 / F 23.02",
+    question: "Hors procédure particulière d’absence ou d’insuffisance de freinage, quand commander NEUTRE lors d’un serrage d’urgence ?",
     choices: [
-      "Dès le début de la chute de pression CG.",
-      "Lorsque la dépression maximale est atteinte, soit au moins 2,5 bars dans la CG."
+      "Dès le début de la baisse de pression à la CG.",
+      "Lorsque la dépression maximale est atteinte, soit une baisse de pression d’au moins 2,5 bars à la CG."
     ],
     correct: 1
   },
 
   {
-    id: "C1Q075", theme: 1, type: "qcm", source: "C 13.02",
-    question: "La nécessité de l'arrêt d'urgence subsiste après obtention de la dépression maximale. Quelle disposition du robinet doit être maintenue jusqu'à l'arrêt ?",
+    id: "C1Q075", theme: 1, type: "qcm", source: "C 13.02 / F 23.02",
+    question: "Dans la procédure générale d’arrêt d’urgence, hors absence ou insuffisance de freinage, l’arrêt reste nécessaire après obtention de la dépression maximale. Quelle fonction maintenir jusqu’à l’arrêt ?",
     choices: [
       "NEUTRE.",
       "SERRAGE D'URGENCE."

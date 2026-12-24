@@ -25,18 +25,18 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q003", theme: 2, type: "qcm", source: "C 20.01",
-    question: "Un poste portatif GSM-R peut-il être utilisé pour pallier un dérangement de la radio sol-trains de bord ?",
+    id: "C2Q003", theme: 2, type: "qcm", source: "C 20.01 / F 50.09 / E 30.01",
+    question: "Un poste GSM-R portatif en état de marche est disponible en cas de dérangement de la radio sol-trains de bord. Son utilisation est-elle prévue ?",
     choices: [
-      "Oui.",
-      "Non, son emploi est limité aux opérations nécessitant de quitter le poste de conduite."
+      "Oui, il peut pallier ce dérangement, sans dispenser des mesures de traitement de l’anomalie.",
+      "Non, l’emploi des portatifs est limité aux opérations nécessitant de quitter le poste de conduite."
     ],
     correct: 0
   },
 
   {
-    id: "C2Q004", theme: 2, type: "qcm", source: "C 20.01",
-    question: "En GSM-R, le conducteur appuie sur l'alternat alors que le canal est occupé par un correspondant. Quelle indication reçoit-il ?",
+    id: "C2Q004", theme: 2, type: "qcm", source: "C 20.01 / E 30.01",
+    question: "Dans une communication de groupe GSM-R, le conducteur appuie sur l’alternat alors que le canal est occupé par un autre correspondant. Quelle indication reçoit-il ?",
     choices: [
       "« Parlez » accompagné de deux tops sonores.",
       "« Canal occupé » accompagné de tops sonores continus."
@@ -135,8 +135,8 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q014", theme: 2, type: "qcm", source: "C 20.04",
-    question: "Une alerte radio est en cours lorsque le conducteur met en service son poste dans la ZDA. Peut-il immédiatement saisir le canal et le NUTRA ?",
+    id: "C2Q014", theme: 2, type: "qcm", source: "C 20.04 / F 43.02 / E 30.01",
+    question: "Une alerte radio est en cours lorsqu’un conducteur met en service son poste dans la ZDA et reçoit les indications d’alerte. Peut-il aussitôt saisir le canal et le NUTRA ?",
     choices: [
       "Oui, avant d'appliquer les mesures liées à l'alerte.",
       "Non, il les saisit lorsque l'IHM le permet de nouveau, après clôture de l'alerte ou sortie de la ZDA."
@@ -230,11 +230,11 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q023", theme: 2, type: "qcm", source: "C 21.01",
-    question: "En marche sur voie principale, la montée d'un pantographe doit être réalisée à proximité d'un sectionnement à lame d'air. Le référentiel l'interdit-il formellement ?",
+    id: "C2Q023", theme: 2, type: "qcm", source: "C 21.01 / A 31.03",
+    question: "Sur voie principale, pendant le franchissement d’un sectionnement à lame d’air, quelle règle concerne la montée d’un pantographe ?",
     choices: [
-      "Non, mais il prescrit d'éviter cette manœuvre dans les zones présentant un risque d'enchevêtrement.",
-      "Oui, toute montée de pantographe en marche est interdite au franchissement d'un sectionnement."
+      "Éviter de commander sa montée pendant le franchissement, en raison du risque d’enchevêtrement.",
+      "La règle n’impose aucune précaution particulière si le manipulateur de traction est à zéro."
     ],
     correct: 0
   },
@@ -260,8 +260,8 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q026", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Sur un engin déjà sous tension, la montée du deuxième pantographe est commandée en marche. Quelle différence existe par rapport à la manœuvre à l'arrêt ?",
+    id: "C2Q026", theme: 2, type: "qcm", source: "C 21.01 / A 31.03",
+    question: "Sur voie principale, hors aiguilles et sectionnements à lame d’air, le conducteur d’un engin sous tension commande en marche la montée du deuxième pantographe. Quelle différence par rapport à la manœuvre à l’arrêt ?",
     choices: [
       "Les auxiliaires doivent obligatoirement être ouverts en marche.",
       "Le référentiel impose de ramener le manipulateur à zéro mais ne reprend pas l'ouverture des auxiliaires dans cette situation."
@@ -300,18 +300,18 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q030", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Sous 1500 V, une locomotive équipée d'un rhéostat de démarrage effectue un décollage difficile. Quelle utilisation des pantographes est prévue ?",
+    id: "C2Q030", theme: 2, type: "qcm", source: "C 21.01 / A 31.03",
+    question: "Sous 1500 V, une locomotive monocourant exclusivement affectée au service de la manœuvre, équipée d’un rhéostat de démarrage, effectue un décollage difficile lors d’un mouvement de manœuvre guidé. Quelle disposition s’applique ?",
     choices: [
-      "Maintenir uniquement le pantographe normalement utilisé.",
-      "Utiliser les deux pantographes puis abaisser le deuxième dès le décollage du train."
+      "Utiliser les deux pantographes jusqu’au décollage, comme une locomotive de ligne équipée d’un rhéostat de démarrage.",
+      "Utiliser un seul pantographe, compte tenu de l’affectation exclusive à la manœuvre."
     ],
     correct: 1
   },
 
   {
-    id: "C2Q031", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Sous 1500 V, deux locomotives sont en DT et des tampons doivent être comprimés pour effectuer l'attelage. La règle des deux pantographes concerne-t-elle les deux conducteurs ?",
+    id: "C2Q031", theme: 2, type: "qcm", source: "C 21.01 / A 31.03",
+    question: "Sous 1500 V, deux locomotives de ligne équipées d’un rhéostat de démarrage sont en DT et la compression des tampons est nécessaire pour l’attelage. Les deux conducteurs doivent-ils utiliser les deux pantographes ?",
     choices: [
       "Non, elle ne concerne que le conducteur de la locomotive qui assure l'appui sur le train.",
       "Oui, les deux locomotives doivent systématiquement utiliser leurs deux pantographes."
@@ -330,8 +330,8 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q033", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Sous 25 kV, une DT comprend une locomotive monocourant à deux pantographes et une locomotive polycourant. Comment sont choisis les pantographes ?",
+    id: "C2Q033", theme: 2, type: "qcm", source: "C 21.01 / B 60.04",
+    question: "Sous 25 kV, une DT comporte une locomotive monocourant à deux pantographes et une locomotive polycourant, toutes deux sous tension. Comment choisir les pantographes ?",
     choices: [
       "Pantographe Normal sur la polycourant et, sur la monocourant, pantographe le plus éloigné de celui en service sur l'autre locomotive.",
       "Pantographe arrière sur chacune des deux locomotives."
@@ -351,20 +351,20 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q035", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Pour mettre hors tension un engin moteur hors situation d'urgence, dans quel ordre général s'effectuent les opérations avant la mise à zéro du sélecteur de pantographes ?",
+    question: "Hors urgence, quelle séquence précède l’abaissement du dernier pantographe pour mettre un engin moteur hors tension ?",
     choices: [
-      "Traction à zéro, ouverture des circuits auxiliaires, ouverture du ou des disjoncteurs.",
-      "Ouverture du disjoncteur, abaissement du pantographe, puis traction à zéro."
+      "Supprimer l’effort de traction, ouvrir les circuits auxiliaires si la commande est disponible, ouvrir le ou les disjoncteurs, puis abaisser.",
+      "Supprimer l’effort de traction, abaisser le pantographe, puis ouvrir le ou les disjoncteurs et les auxiliaires."
     ],
     correct: 0
   },
 
   {
-    id: "C2Q036", theme: 2, type: "qcm", source: "C 21.01",
-    question: "Une locomotive circule en US avec son pantographe AV. C 21.01 impose-t-il systématiquement une restriction de vitesse du seul fait de cette position ?",
+    id: "C2Q036", theme: 2, type: "qcm", source: "C 21.01 / B 60.04 / D 21.04",
+    question: "L’utilisation du seul pantographe avant peut-elle entraîner une réduction de vitesse propre à certaines séries de locomotives monocourant à deux pantographes ?",
     choices: [
-      "Oui.",
-      "Non."
+      "Non, aucune série ne peut comporter de réduction liée à l’emploi du pantographe avant seul.",
+      "Oui, le principe prévoit cette possibilité selon la série."
     ],
     correct: 1
   },
@@ -385,8 +385,8 @@ const QUESTIONS_PARTIE_C2 = [
   // =====================================================
 
   {
-    id: "C2Q038", theme: 2, type: "qcm", source: "C 22.01",
-    question: "Lors des opérations avant départ, un système de sécurité doit être isolé conformément aux documents techniques. Si l'engin ne peut pas être remplacé immédiatement, peut-il poursuivre son utilisation ?",
+    id: "C2Q038", theme: 2, type: "qcm", source: "C 22.01 / F 50.08",
+    question: "Un système de sécurité doit être isolé selon les documents techniques. Le remplacement de l’engin ne peut être immédiat. Sous réserve des dispositions propres à ce système et des instructions reçues, quelle utilisation exceptionnelle est prévue ?",
     choices: [
       "Non, son remplacement est nécessaire avant tout mouvement.",
       "Il peut exceptionnellement terminer la mission en cours."
@@ -405,8 +405,8 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q040", theme: 2, type: "qcm", source: "C 22.01",
-    question: "Après sa mission, l'engin avarié doit être acheminé vers un centre de maintenance. Peut-il exceptionnellement être utilisé en service pour cet acheminement ?",
+    id: "C2Q040", theme: 2, type: "qcm", source: "C 22.01 / E 30.01",
+    question: "À l’issue de la mission, un engin avarié doit rejoindre un centre de maintenance. Sous réserve du système concerné et des conditions d’exploitation, le PÔLE TRAIN peut-il autoriser son utilisation en service pour cet acheminement ?",
     choices: [
       "Non, il doit obligatoirement être acheminé en véhicule.",
       "Oui, le PÔLE TRAIN peut l'autoriser selon le système concerné et les conditions d'exploitation."
@@ -455,11 +455,11 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q045", theme: 2, type: "qcm", source: "C 22.01",
-    question: "Sur un moteur diesel, le niveau d'huile se situe sous le minimum. Un complément avec la réserve embarquée ne permet toujours pas d'atteindre le minimum. Quelle suite est prévue ?",
+    id: "C2Q045", theme: 2, type: "qcm", source: "C 22.01 / E 22.05",
+    question: "Le niveau d’huile d’un moteur diesel reste inférieur au minimum malgré un complément avec la réserve embarquée. Quelles suites sont prévues ?",
     choices: [
-      "Demander le remplacement de l'engin moteur au PÔLE TRAIN.",
-      "Poursuivre la mission en annotant le carnet de bord."
+      "Demander le remplacement de l’engin au PÔLE TRAIN et annoter le carnet de bord.",
+      "Annoter le carnet de bord et poursuivre la mission sans demander le remplacement."
     ],
     correct: 0
   },
@@ -495,21 +495,21 @@ const QUESTIONS_PARTIE_C2 = [
   },
 
   {
-    id: "C2Q049", theme: 2, type: "qcm", source: "C 22.01",
-    question: "À la PC ou à la RS, la locomotive ne possède qu'une seule lanterne de queue de bord. Quelle conduite est prévue par le référentiel fourni ?",
+    id: "C2Q049", theme: 2, type: "qcm", source: "C 22.01 / D 21.05 / D 20.02",
+    question: "À la PC ou à la RS, une locomotive de ligne n’a qu’une seule lanterne de queue de bord. Quelle disposition rétablit son équipement ?",
     choices: [
-      "Demander la lanterne manquante à l'Agent formation de VSX ou HDE ; à défaut, annoter le carnet de bord.",
-      "Une seule lanterne de secours est suffisante tant que la locomotive n'est pas utilisée en queue."
+      "Demander la lanterne manquante à l’agent-formation de Vénissieux ou Hourcade ; à défaut annoter le carnet de bord.",
+      "Conserver la seule lanterne dont dispose la locomotive, tant qu’elle n’est pas utilisée en queue."
     ],
     correct: 0
   },
 
   {
-    id: "C2Q050", theme: 2, type: "qcm", source: "C 22.01",
-    question: "Une lanterne de bord a été remise à l'Agent formation au départ. Que doit rechercher le conducteur au point de relais ?",
+    id: "C2Q050", theme: 2, type: "qcm", source: "C 22.01 / D 21.05 / D 20.02",
+    question: "Un jeu de deux lanternes de queue de bord a été remis à l’agent-formation au départ. Que doit rechercher le conducteur au point de relais ?",
     choices: [
-      "Uniquement la restitution de la même lanterne.",
-      "La restitution de l'équivalent de l'équipement laissé sur place afin que la locomotive retrouve deux lanternes."
+      "Récupérer obligatoirement les deux lanternes initialement remises, même si d’autres sont disponibles en état de marche.",
+      "Récupérer deux lanternes de queue en état de marche, pas nécessairement les mêmes."
     ],
     correct: 1
   },
@@ -550,8 +550,8 @@ const QUESTIONS_PARTIE_C2 = [
   // =====================================================
 
   {
-    id: "C2Q054", theme: 2, type: "qcm", source: "C 23.01",
-    question: "Lors d'un arrêt permettant la visite de l'engin, la température extérieure est inférieure à 0 °C. Quelle particularité concerne la purge des circuits d'air ?",
+    id: "C2Q054", theme: 2, type: "qcm", source: "C 23.01 / C 26.01",
+    question: "Lors d’un arrêt permettant la visite en cours de route, la température extérieure est négative. Quelle mesure particulière est prévue pour la purge des circuits d’air ?",
     choices: [
       "Elle est supprimée pour éviter le givrage des purges.",
       "Les circuits d'air doivent être purgés plus longuement."
@@ -591,7 +591,7 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q058", theme: 2, type: "qcm", source: "C 23.01",
-    question: "Un moteur diesel vient d'être utilisé à sa puissance maximale juste avant un arrêt supérieur à 10 minutes. Quelle particularité est prévue avant son arrêt ?",
+    question: "Un moteur diesel a été utilisé à sa puissance maximale avant un arrêt de plus de 10 minutes. Aucune autre condition n’impose de le maintenir en marche. Que faut-il faire avant son arrêt ?",
     choices: [
       "Il doit être arrêté immédiatement afin d'éviter tout échauffement supplémentaire.",
       "Il doit être laissé tourner au ralenti quelques minutes."
@@ -786,17 +786,17 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q076", theme: 2, type: "qcm", source: "C 26.01",
-    question: "Le conducteur est commandé pour appliquer les mesures de protection contre le gel, mais le manuel de conduite ne comporte pas d'annexe 3. Quelle conduite est prévue ?",
+    question: "Commandé pour protéger un engin moteur contre le gel, le conducteur ne dispose pas d’annexe 3 dans le manuel de conduite. Quelles mesures communes doit-il appliquer ?",
     choices: [
-      "Attendre des instructions particulières du PÔLE TRAIN.",
-      "Appliquer les dispositions prévues par C 26.01 pour les opérations avant départ ou lors des arrêts."
+      "Purger longuement les circuits d’air, mais couper systématiquement le chauffage des cabines inoccupées et le dégivrage.",
+      "Purger longuement les circuits d’air et maintenir, si possible, le chauffage des cabines inoccupées et le dégivrage des baies frontales."
     ],
     correct: 1
   },
 
   {
     id: "C2Q077", theme: 2, type: "qcm", source: "C 26.01",
-    question: "Pendant une période de redoux, quelle mesure doit précéder la mise sous tension des moteurs de traction ?",
+    question: "En période de redoux, sur une locomotive concernée par les mesures de prévention d’avarie des moteurs de traction, que faut-il faire avant leur mise sous tension ?",
     choices: [
       "Mettre leurs ventilateurs en service pendant une dizaine de minutes.",
       "Maintenir les ventilateurs arrêtés jusqu'à la première mise en traction."
@@ -806,7 +806,7 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q078", theme: 2, type: "qcm", source: "C 26.01",
-    question: "Les mesures de ventilation des moteurs de traction en période de redoux concernent-elles également l'essai de traction réalisé lors des opérations avant départ ?",
+    question: "Sur une locomotive concernée par les mesures de prévention des avaries des moteurs de traction en période de redoux, la ventilation préalable s’applique-t-elle aussi à l’essai de traction avant départ ?",
     choices: [
       "Non, elles ne concernent que la circulation en ligne.",
       "Oui."
@@ -816,7 +816,7 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q079", theme: 2, type: "qcm", source: "C 26.01",
-    question: "En période de redoux, comment doit être réalisée la phase de décollage et de mise en vitesse ?",
+    question: "En période de redoux, quelles précautions de traction s’appliquent aux locomotives concernées par les mesures de prévention d’avarie des moteurs lors du décollage et de la mise en vitesse ?",
     choices: [
       "Sans chercher à atteindre les intensités maximales.",
       "Avec une montée rapide aux intensités maximales afin de sécher les moteurs de traction."
@@ -826,7 +826,7 @@ const QUESTIONS_PARTIE_C2 = [
 
   {
     id: "C2Q080", theme: 2, type: "qcm", source: "C 26.01",
-    question: "En période de redoux, une disjonction vient de se produire. Quelle précaution particulière est prescrite lors de la reprise de traction ?",
+    question: "En période de redoux, une disjonction vient de se produire sur une locomotive concernée par les mesures de prévention d’avarie des moteurs de traction. Quelle précaution de reprise est prescrite ?",
     choices: [
       "Reprendre immédiatement l'intensité maximale si le disjoncteur tient.",
       "Ne pas tractionner au maximum possible."
