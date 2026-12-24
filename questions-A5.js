@@ -160,11 +160,11 @@ const QUESTIONS_PARTIE_5 = [
     id: "A5Q013",
     theme: 5,
     type: "qcm",
-    source: "A 50.02",
-    question: "Dans une forte pente, l'engin moteur dispose d'un frein dynamique en état de fonctionnement. Quel frein doit être utilisé en priorité ?",
+    source: "A 50.02 / C 12.01 / D 22.09",
+    question: "Dans une forte pente, lorsque le frein dynamique fonctionne et que son usage est compatible avec les prescriptions liées au train et à la zone parcourue, quel frein doit être utilisé en priorité ?",
     choices: [
-      "Le frein dynamique.",
-      "Le frein pneumatique."
+      "Le frein dynamique, afin de limiter l’utilisation du frein pneumatique.",
+      "Le frein pneumatique, même lorsque le frein dynamique est disponible et suffisamment efficace."
     ],
     correct: 0
   },

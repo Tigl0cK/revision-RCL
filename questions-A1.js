@@ -225,8 +225,8 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q018",
     theme: 1,
     type: "qcm",
-    source: "A 10.12",
-    question: "Une signalisation temporaire réalisée ou modifiée à l'improviste peut être abordée à plus de 40 km/h. Quelle disposition est prévue ?",
+    source: "A 10.12 / A 14.08 / A 19.01",
+    question: "Une signalisation temporaire de limitation de vitesse ou de traction électrique, réalisée ou modifiée à l’improviste, peut être abordée à plus de 40 km/h. Quelle disposition est prévue ?",
     choices: [
       "Elle est précédée d'un avertissement.",
       "Elle est précédée d'un repère d'approche."
@@ -420,8 +420,8 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q033",
     theme: 1,
     type: "qcm",
-    source: "A 11.10",
-    question: "Après arrêt devant un sémaphore de BAL restant fermé, le conducteur doit-il se faire reconnaître avant de le franchir ?",
+    source: "A 11.10 / F 43.13",
+    question: "Un train dont la signalisation d’avant fonctionne s’arrête devant un sémaphore de BAL qui reste fermé. En l’absence d’autre prescription particulière, doit-il se faire reconnaître avant de le franchir ?",
     choices: [
       "Non.",
       "Oui."
@@ -433,8 +433,8 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q034",
     theme: 1,
     type: "qcm",
-    source: "A 11.10",
-    question: "Après arrêt devant un sémaphore de BAL restant fermé, quel délai faut-il attendre avant de le franchir de soi-même si rien ne s'y oppose ?",
+    source: "A 11.10 / F 43.13",
+    question: "Pour un train dont la signalisation d’avant fonctionne, après arrêt devant un sémaphore de BAL restant fermé, quel délai faut-il attendre avant de le franchir de soi-même, si rien ne s’y oppose ?",
     choices: [
       "3 minutes.",
       "Aucun délai."
@@ -512,10 +512,10 @@ const QUESTIONS_PARTIE_1 = [
     theme: 1,
     type: "qcm",
     source: "A 11.13",
-    question: "Après franchissement autorisé d'un sémaphore de BM fermé, le conducteur doit-il s'arrêter au poste de cantonnement suivant ?",
+    question: "Après franchissement autorisé d’un sémaphore de BM fermé, quel ordre impose explicitement l’arrêt au poste de cantonnement pour remettre le formulaire au garde ?",
     choices: [
-      "Non, il poursuit jusqu'au prochain signal d'arrêt.",
-      "Oui."
+      "L’ordre S (IN 84).",
+      "L’ordre MV (IN 82)."
     ],
     correct: 1
   },
@@ -524,11 +524,11 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q041",
     theme: 1,
     type: "qcm",
-    source: "A 11.15",
-    question: "Un feu rouge clignotant impose-t-il l'arrêt avant le signal ?",
+    source: "A 11.15 / F 43.13",
+    question: "Un train dont la signalisation d’avant est totalement éteinte rencontre un feu rouge clignotant. Doit-il marquer l’arrêt avant le signal ?",
     choices: [
-      "Non.",
-      "Oui."
+      "Oui ; en cas de feu restant présenté, appliquer les prescriptions de F 43.13.",
+      "Non ; la règle ordinaire du franchissement à 15 km/h sans arrêt reste applicable."
     ],
     correct: 0
   },
@@ -771,11 +771,11 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q060",
     theme: 1,
     type: "qcm",
-    source: "A 14.03",
-    question: "Après avoir rencontré un ralentissement 60 fermé, le rappel 60 correspondant est ouvert. Le conducteur peut-il reprendre la vitesse normale si rien ne s'y oppose ?",
+    source: "A 14.03 / C 31.07 / C 31.12",
+    question: "Sous KVB, hors section KVBP avec présentation de TC, après un ralentissement 60 fermé, le conducteur reconnaît le rappel 60 ouvert. Peut-il reprendre sa vitesse normale avant de franchir le rappel ?",
     choices: [
-      "Non, il doit attendre d'avoir dégagé les aiguilles.",
-      "Oui."
+      "Oui : la reconnaissance de l’ouverture du rappel suffit.",
+      "Non : continuer d’appliquer la prescription jusqu’au franchissement du rappel ouvert."
     ],
     correct: 1
   },
@@ -823,11 +823,11 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q064",
     theme: 1,
     type: "qcm",
-    source: "A 14.04",
-    question: "Après rencontre d'un TIV à distance fermé, le TIV de rappel correspondant est observé ouvert. Quelle conduite tenir si rien ne s'y oppose ?",
+    source: "A 14.04 / C 31.07 / C 31.12",
+    question: "Sur une section désignée KVBP, après franchissement d’un TIV à distance mobile fermé, le conducteur constate l’ouverture du rappel et l’information TC est présentée. Peut-il reprendre la vitesse normale avant le rappel si rien ne s’y oppose ?",
     choices: [
-      "Maintenir la limitation jusqu'au dégagement de l'aiguille.",
-      "Reprendre la vitesse normale."
+      "Non, l’ouverture du rappel ne peut être prise en compte qu’après son franchissement, même avec TC.",
+      "Oui, la transmission continue avec TC permet cette reprise."
     ],
     correct: 1
   },
@@ -915,10 +915,10 @@ const QUESTIONS_PARTIE_1 = [
     theme: 1,
     type: "qcm",
     source: "A 14.06",
-    question: "Une transition restrictive coïncide avec un point remarquable et la vitesse en amont est supérieure à 140 km/h. Quelle disposition peut précéder le point ?",
+    question: "Une transition restrictive coïncide avec un point remarquable et la vitesse limite en amont est supérieure à 140 km/h. Quelle signalisation précède le point ?",
     choices: [
-      "Un TIV fixe à distance du type B ou C selon les trains concernés.",
-      "Une pancarte km associée obligatoirement à un TIV ordinaire."
+      "Un TIV fixe à distance du type B ou C selon la catégorie de trains concernée.",
+      "Aucun TIV à distance : le point remarquable suffit dans tous les cas."
     ],
     correct: 0
   },
@@ -954,10 +954,10 @@ const QUESTIONS_PARTIE_1 = [
     theme: 1,
     type: "qcm",
     source: "A 14.07",
-    question: "Quand la vitesse normale peut-elle être reprise après une limitation signalée par TIV pentagonaux ?",
+    question: "Après une limitation signalée par TIV pentagonaux concernant uniquement les engins moteurs, quand la vitesse normale peut-elle être reprise, si rien ne s’y oppose ?",
     choices: [
-      "Lorsque le dernier véhicule du train franchit le tableau blanc de fin.",
-      "Dès que le ou les engins moteurs concernés ont franchi le tableau blanc de fin."
+      "Lorsque le dernier véhicule du train a franchi ce tableau.",
+      "Dès que le ou les engins moteurs concernés ont franchi le tableau blanc de forme pentagonale."
     ],
     correct: 1
   },
@@ -979,11 +979,11 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q076",
     theme: 1,
     type: "qcm",
-    source: "A 14.09",
-    question: "Après un TIV à distance de chantier, un tableau blanc à flèche noire verticale est rencontré sur une branche non concernée par la LTV. Quand la vitesse normale peut-elle être reprise ?",
+    source: "A 14.09 / C 31.06",
+    question: "Après un TIV de chantier, sur une circulation sous KVB, la tête du train franchit le tableau blanc à flèche verticale noire. Quelle vérification accompagne la reprise de vitesse, si rien ne s’y oppose ?",
     choices: [
-      "Lorsque le dernier véhicule a franchi le tableau.",
-      "Dès que la tête du train a franchi le tableau, si rien ne s'y oppose."
+      "Vérifier l’extinction du L au visualisateur principal seulement après dégagement du tableau par le dernier véhicule.",
+      "Vérifier l’extinction du L au visualisateur auxiliaire."
     ],
     correct: 1
   },
@@ -1135,11 +1135,11 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q088",
     theme: 1,
     type: "qcm",
-    source: "A 18.02",
-    question: "Un TLC présente un voyant à damier rouge et blanc. Quelle est sa signification pour le franchissement ?",
+    source: "A 11.08 / A 18.02",
+    question: "Après réception de l’ordre de franchissement d’un voyant à damier rouge et blanc d’un TLC, l’appui sur FC est-il normalement prescrit ?",
     choices: [
-      "Il est assimilé à un sémaphore fermé.",
-      "Il est assimilé à un guidon d'arrêt."
+      "Oui, dans les mêmes conditions que pour un carré fermé.",
+      "Non, sauf dispositions particulières, comme pour le guidon d’arrêt."
     ],
     correct: 1
   },
@@ -1499,8 +1499,8 @@ const QUESTIONS_PARTIE_1 = [
     id: "A1Q116",
     theme: 1,
     type: "qcm",
-    source: "A 18.03",
-    question: "Le TIP présente le numéro de la voie du train et le signal de groupe est fermé. Le conducteur doit-il nécessairement rester arrêté au chevron ?",
+    source: "A 18.03 / A 33.04 / D 13.04",
+    question: "Un mouvement de manœuvre guidé de rebroussement a été préalablement commandé. Le TIP présente le numéro de la voie occupée, mais le signal de groupe est fermé. Le conducteur doit-il nécessairement rester arrêté au chevron ?",
     choices: [
       "Oui, jusqu'à l'ouverture du signal de groupe.",
       "Non, il peut s'avancer jusqu'au point défini pour le mouvement de rebroussement."
@@ -1629,8 +1629,8 @@ const QUESTIONS_PARTIE_1 = [
   id: "A1Q126",
   theme: 1,
   type: "qcm",
-  source: "A 11.05",
-  question: "Signal sans téléphone, GSM-R impossible et pas de solution de téléphonie dématérialisée utilisable. Un agent d'accompagnement est présent dans la cabine : peut-il être envoyé au poste ?",
+  source: "A 11.05 / E 31.01",
+  question: "Signal non muni de téléphone, GSM-R impossible, application de téléphonie de pleine voie dématérialisée indisponible et absence d’assurance que le SGC a constaté la présence du train. Un agent d’accompagnement est présent dans la cabine : peut-il être envoyé au poste ?",
   choices: [
     "Non, seul le conducteur peut effectuer cette reconnaissance.",
     "Oui."
@@ -1798,11 +1798,11 @@ const QUESTIONS_PARTIE_1 = [
   id: "A1Q139",
   theme: 1,
   type: "qcm",
-  source: "A 12.01",
-  question: "En début de zone d'approche, le signal annoncé par l'avertissement est ouvert ou s'ouvre pendant l'approche. Quelle conduite tenir ?",
+  source: "A 12.01 / C 31.07 / C 31.12",
+  question: "Après un avertissement fermé, sur une section désignée KVBP mais sans présentation de TC, le signal annoncé est reconnu ouvert. Le conducteur peut-il immédiatement reprendre sa marche normale ?",
   choices: [
-    "Reprendre la marche normale si rien ne s'y oppose, en tenant compte des indications éventuelles du KVB.",
-    "Maintenir obligatoirement la vitesse d'approche jusqu'au franchissement du signal."
+    "Non, il conserve les prescriptions de l’avertissement jusqu’au franchissement du signal et observe l’IHM KVB.",
+    "Oui, la présence d’une transmission continue sur la section suffit, même sans TC."
   ],
   correct: 0
 },
@@ -1825,7 +1825,7 @@ const QUESTIONS_PARTIE_1 = [
   theme: 1,
   type: "qcm",
   source: "A 12.01",
-  question: "En voie unique, un avertissement précède une gare. Où commence approximativement la zone d'approche VISA liée à la possibilité d'un signal d'arrêt à main ou d'un guidon d'arrêt au point habituel d'arrêt ?",
+  question: "En voie unique, un avertissement précède une gare hors jonction de voie unique et de double voie. Où commence approximativement la zone d’approche VISA liée à la possibilité d’un signal d’arrêt à main ou d’un guidon d’arrêt au point habituel d’arrêt ?",
   choices: [
     "Environ 200 m en amont du point habituel d'arrêt.",
     "Environ 200 m en amont de l'aiguille d'entrée."
@@ -1838,7 +1838,7 @@ const QUESTIONS_PARTIE_1 = [
   theme: 1,
   type: "qcm",
   source: "A 12.01",
-  question: "Après un avertissement fermé précédant une gare de voie unique, quelle vitesse maximale doit être respectée pour aborder la zone d'approche ?",
+  question: "Après un avertissement fermé précédant une gare de voie unique, hors gare de jonction de voie unique et de double voie, quelle vitesse maximale doit être respectée pour aborder la zone d’approche ?",
   choices: [
     "40 km/h.",
     "30 km/h."

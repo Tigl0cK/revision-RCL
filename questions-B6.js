@@ -5,9 +5,9 @@ const QUESTIONS_PARTIE_B6 = [
   // =====================================================
 
   {
-    id: "B6Q001", theme: 6, type: "qcm", source: "B 60.01",
-    question: "Hors secours ou détournement et à l'exception des trains de machines, combien de machines au maximum peuvent être acheminées en tête d'un train ?",
-    choices: ["6.", "3."],
+    id: "B6Q001", theme: 6, type: "qcm", source: "B 60.01 / B 60.04 / B 10.03",
+    question: "Hors secours ou détournement, un train de marchandises ordinaire comporte des machines en tête, dont certaines en véhicule. Quel est le plafond du nombre total de machines en tête (remorque et véhicule) ?",
+    choices: ["Six. Cela ne dispense pas de respecter la limite du nombre de machines en service.", "Trois, comme pour les trains de messageries."],
     correct: 0
   },
 
@@ -59,8 +59,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q007", theme: 6, type: "qcm", source: "B 60.01",
-    question: "Quelle exception existe au principe selon lequel une machine en véhicule est freinée au même régime que le train ?",
+    id: "B6Q007", theme: 6, type: "qcm", source: "B 60.01 / B 10.04",
+    question: "Quel type de train constitue une exception au principe du même régime pour les machines en véhicule placées immédiatement derrière les machines de remorque ?",
     choices: [
       "Les trains de messageries freinés suivant le principe de la « Locomotive Longue ».",
       "Tous les trains de marchandises entièrement freinés au frein continu voyageurs."
@@ -230,8 +230,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q024", theme: 6, type: "qcm", source: "B 60.04",
-    question: "En traction thermique et en cas de nécessité, combien d'US ou d'UM peuvent être admises en traction dans le train ?",
+    id: "B6Q024", theme: 6, type: "qcm", source: "B 60.04 / B 10.03",
+    question: "En traction thermique, en cas de nécessité, quel nombre total d’US ou d’UM en traction dans le train ne doit pas être dépassé ?",
     choices: ["3.", "2."],
     correct: 0
   },
@@ -247,8 +247,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q026", theme: 6, type: "qcm", source: "B 60.04",
-    question: "Un locotracteur est acheminé en véhicule en tête d'un train. Quelle restriction particulière s'applique ?",
+    id: "B6Q026", theme: 6, type: "qcm", source: "B 60.04 / B 60.01 / D 21.04",
+    question: "En complément des limites de sa catégorie, quelle restriction particulière s’impose à un train acheminant un locotracteur en véhicule en tête ?",
     choices: [
       "Ne pas dépasser la vitesse des ME 100, sans dépasser l'éventuelle vitesse plus restrictive indiquée au bulletin de freinage.",
       "Ne pas dépasser systématiquement la vitesse des MA 90."
@@ -262,16 +262,6 @@ const QUESTIONS_PARTIE_B6 = [
     choices: [
       "Non, la vitesse limite de sa catégorie reste applicable.",
       "Oui, il est limité à la vitesse des ME 100."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "B6Q028", theme: 6, type: "qcm", source: "B 60.04",
-    question: "Un ME 120 comporte trois machines en tête. Quelle limitation résulte du nombre de machines ?",
-    choices: [
-      "Ne pas dépasser la vitesse des ME 100.",
-      "La vitesse ME 120 reste applicable."
     ],
     correct: 0
   },
@@ -297,8 +287,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q031", theme: 6, type: "qcm", source: "B 60.04",
-    question: "Pour les indices MA 100, MA 90 et MA 80, le nombre de locomotives en tête entraîne-t-il à lui seul une réduction par rapport à la vitesse limite de la catégorie dans le tableau de B 60.04 ?",
+    id: "B6Q031", theme: 6, type: "qcm", source: "B 60.04 / B 10.03",
+    question: "Pour un MA 100, MA 90 ou MA 80, lorsque le nombre de machines en tête est autorisé et toutes les autres conditions de circulation réunies, la présence de trois machines impose-t-elle à elle seule une réduction de la vitesse de la catégorie ?",
     choices: [
       "Non.",
       "Oui, dès la troisième machine."
@@ -330,16 +320,6 @@ const QUESTIONS_PARTIE_B6 = [
   // =====================================================
   // B 60.05 — POUSSE PAR UNE OU DEUX MACHINES
   // =====================================================
-
-  {
-    id: "B6Q034", theme: 6, type: "qcm", source: "B 60.05",
-    question: "Deux machines participent à la pousse d'un même train. Peuvent-elles être non attelées entre elles ?",
-    choices: [
-      "Non, elles doivent être attelées entre elles.",
-      "Oui, si la pousse elle-même est non attelée au train."
-    ],
-    correct: 0
-  },
 
   {
     id: "B6Q035", theme: 6, type: "qcm", source: "B 60.05",
@@ -380,7 +360,7 @@ const QUESTIONS_PARTIE_B6 = [
 
   {
     id: "B6Q039", theme: 6, type: "qcm", source: "B 60.05",
-    question: "Dans la même situation de pousse attelée, la liaison radio en phonie entre tête et queue est absente. Quelle vitesse liée à la pousse ne doit pas être dépassée ?",
+    question: "Un train du parc ordinaire est en pousse attelée par une ou deux machines. Le conducteur de tête a la commande normale du frein mais il n’existe pas de liaison radio en phonie entre les conducteurs de tête et de queue. Quel plafond de vitesse résulte de la pousse ?",
     choices: ["100 km/h.", "80 km/h."],
     correct: 1
   },
@@ -427,8 +407,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q045", theme: 6, type: "qcm", source: "B 60.05",
-    question: "Une pousse attelée sans liaison radio en phonie est réalisée avec une machine apte à 100 km/h. La seule aptitude de la machine permet-elle de circuler à 100 km/h ?",
+    id: "B6Q045", theme: 6, type: "qcm", source: "B 60.05 / C 12.02",
+    question: "Un train du parc ordinaire est en pousse attelée par une machine apte à 100 km/h. Le conducteur de tête dispose de la commande normale du frein, mais il n’y a pas de liaison radio en phonie. La seule aptitude de la machine permet-elle de circuler à 100 km/h ?",
     choices: [
       "Non, la limitation liée à l'absence de liaison radio reste applicable.",
       "Oui, la vitesse propre de la machine prime sur la règle de pousse."
@@ -509,11 +489,11 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q053", theme: 6, type: "qcm", source: "B 60.06",
-    question: "Un train automoteur équipé d'un autocoupleur central intégral est en pousse attelée avec un matériel muni de l'attelage ordinaire. Le conducteur de tête a la commande normale du frein. La limitation forfaitaire à 30 km/h de B 60.06 s'applique-t-elle directement ?",
+    id: "B6Q053", theme: 6, type: "qcm", source: "B 60.06 / B 20.02",
+    question: "Un train automoteur équipé d’un autocoupleur central intégral est en pousse attelée avec un matériel muni de l’attelage ordinaire. Le conducteur de tête a la commande normale du frein. La simple application du plafond de 30 km/h prévu pour les autres compositions suffit-elle à déterminer les conditions de circulation de cet ensemble ?",
     choices: [
-      "Non, il faut appliquer B 20.02.",
-      "Oui, comme pour toute pousse attelée par un autre train."
+      "Non, il faut également appliquer les dispositions particulières du secours entre ces deux types de matériels, notamment les conditions d’attelage et de masse maximale.",
+      "Oui, le respect du plafond de 30 km/h dispense de vérifier les conditions particulières de ce secours."
     ],
     correct: 0
   },
@@ -536,8 +516,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q056", theme: 6, type: "qcm", source: "B 60.06",
-    question: "Dans cette même situation, les signaux faits par l'agent placé en tête ne sont plus perçus. Quelle condition permet de pousser les véhicules à la vitesse d'un homme au pas ?",
+    id: "B6Q056", theme: 6, type: "qcm", source: "B 60.06 / A 33.05 / C 12.02",
+    question: "Lors d’une pousse attelée par un autre train, le conducteur de tête n’a pas la commande normale du frein et les signaux faits par l’agent placé en tête ne sont plus perçus. Quelle condition permet de pousser les véhicules à la vitesse d’un homme au pas ?",
     choices: [
       "L'agent de tête dispose d'un robinet d'urgence.",
       "Les deux trains restent attelés."
@@ -546,8 +526,8 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q057", theme: 6, type: "qcm", source: "B 60.06",
-    question: "Un autre train assure une pousse non attelée. Quelle vitesse maximale liée à cette situation est prévue ?",
+    id: "B6Q057", theme: 6, type: "qcm", source: "B 60.06 / F 44.01",
+    question: "Un autre train assure une pousse non attelée pour aider au démarrage dans les conditions réglementaires de secours. Quel plafond de vitesse s’applique à cette pousse ?",
     choices: ["30 km/h.", "60 km/h."],
     correct: 0
   },
@@ -559,7 +539,7 @@ const QUESTIONS_PARTIE_B6 = [
 
   {
     id: "B6Q058", theme: 6, type: "qcm", source: "B 60.05 / B 60.06",
-    question: "Quelle différence de vitesse existe, pour du matériel du parc ordinaire, entre une pousse non attelée par une ou deux machines de pousse et une pousse non attelée par un autre train ?",
+    question: "Pour le matériel du parc ordinaire, quels plafonds de vitesse distinguent la pousse non attelée par une ou deux machines de pousse et l’aide au démarrage non attelée par un autre train ?",
     choices: [
       "60 km/h dans le premier cas, 30 km/h dans le second.",
       "30 km/h dans les deux cas."
@@ -579,7 +559,7 @@ const QUESTIONS_PARTIE_B6 = [
 
   {
     id: "B6Q060", theme: 6, type: "qcm", source: "B 60.05",
-    question: "Avec commande normale du frein par le conducteur de tête, quel élément fait passer la limite liée à une pousse attelée de matériel du parc ordinaire de 100 km/h à 80 km/h ?",
+    question: "En pousse attelée par une ou deux machines de pousse, avec commande normale du frein en tête et matériel du parc ordinaire, quel élément fait passer le plafond lié à la pousse de 100 à 80 km/h ?",
     choices: [
       "L'absence de liaison radio en phonie entre les conducteurs de tête et de queue.",
       "La présence de deux machines de pousse au lieu d'une."
@@ -589,20 +569,20 @@ const QUESTIONS_PARTIE_B6 = [
 
   {
     id: "B6Q061", theme: 6, type: "qcm", source: "B 60.01 / B 60.04",
-    question: "Un train comporte plusieurs machines en véhicule en tête. Pour déterminer la restriction résultant de leur nombre et de la composition, quel article doit être appliqué ?",
+    question: "Un train comporte plusieurs machines en véhicule en tête. Outre les autres restrictions, doit-on tenir compte de leur nombre et de l’indice de composition du train pour déterminer la vitesse limite ?",
     choices: [
-      "B 60.04.",
-      "B 60.05."
+      "Oui, en plus de la vitesse propre de chaque machine.",
+      "Non, seules les vitesses propres des machines en véhicule interviennent."
     ],
     correct: 0
   },
 
   {
-    id: "B6Q062", theme: 6, type: "qcm", source: "B 60.01",
-    question: "Une machine est acheminée en véhicule en queue d'un train. La limitation résultant de sa position est-elle déterminée par le même mécanisme que pour plusieurs machines en tête ?",
+    id: "B6Q062", theme: 6, type: "qcm", source: "B 60.01 / B 60.04",
+    question: "Une machine est acheminée en véhicule en queue d’un train. La limitation résultant de sa position est-elle déterminée de la même façon que pour plusieurs machines en tête ?",
     choices: [
-      "Non : en queue, la vitesse de la catégorie ne doit notamment pas dépasser celle des ME 100 ni l'éventuelle restriction portée au bulletin.",
-      "Oui : B 60.04 s'applique de la même manière quelle que soit la position de la machine."
+      "Non : en queue, la vitesse de la catégorie ne doit notamment pas dépasser celle des ME 100 ni l’éventuelle restriction portée au bulletin de freinage.",
+      "Oui, le nombre de machines suffit à déterminer la limitation que la machine soit en tête ou en queue."
     ],
     correct: 0
   },
@@ -628,21 +608,11 @@ const QUESTIONS_PARTIE_B6 = [
   },
 
   {
-    id: "B6Q065", theme: 6, type: "qcm", source: "B 60.04",
-    question: "Un ME 120 passe de deux à trois machines en tête. Toutes les machines sont individuellement aptes à 120 km/h. Quelle conséquence peut malgré tout résulter de ce seul changement de composition ?",
+    id: "B6Q066", theme: 6, type: "qcm", source: "B 60.04 / B 30.12",
+    question: "En cas de secours ou de détournement, le nombre de machines en tête passe de deux à quatre sur un MA 100 et sur un ME 120. Toutes les autres conditions étant satisfaites, ce changement impose-t-il la même restriction de vitesse liée à la composition pour les deux trains ?",
     choices: [
-      "La vitesse est limitée à celle des ME 100.",
-      "Aucune : l'aptitude individuelle des machines permet de conserver la vitesse ME 120."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "B6Q066", theme: 6, type: "qcm", source: "B 60.04",
-    question: "Un MA 100 passe de deux à trois machines en tête. Toutes les autres conditions sont satisfaites. Le même abaissement de catégorie que pour un ME 120 à trois machines s'applique-t-il ?",
-    choices: [
-      "Non, le tableau B 60.04 maintient la vitesse limite de la catégorie MA 100 quel que soit le nombre de locomotives en tête.",
-      "Oui, il doit être limité à la vitesse des MA 90."
+      "Non : le ME 120 est limité à la vitesse des ME 100, alors que le MA 100 n’est pas soumis à une réduction d’indice liée à ce seul nombre de machines.",
+      "Oui : chacun doit être limité à la vitesse de la catégorie immédiatement inférieure."
     ],
     correct: 0
   }

@@ -71,8 +71,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q007",
     theme: 3,
     type: "qcm",
-    source: "B 30.01",
-    question: "Sur un ME 100 freiné suivant le principe de la « Locomotive Longue », quel régime de frein doit être appliqué aux cinq premiers véhicules remorqués, y compris les éventuelles locomotives en véhicule ?",
+    source: "B 30.01 / B 10.04 / B 60.01",
+    question: "Un ME 100 est freiné suivant le principe de la locomotive longue. Ses cinq premiers véhicules remorqués, machines en véhicule comprises, sont freinés et peuvent être placés indifféremment au régime marchandises ou voyageurs. Quel régime doit être utilisé pour ces cinq véhicules ?",
     choices: [
       "Frein continu voyageurs.",
       "Frein continu marchandises."
@@ -84,8 +84,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q008",
     theme: 3,
     type: "qcm",
-    source: "B 30.01",
-    question: "Un ME 100 ordinaire a une masse remorquée exactement égale à 800 t. Quelle masse freinée de la machine de remorque doit être prise en compte ?",
+    source: "B 30.01 / B 10.05",
+    question: "Un ME 100 non freiné locomotive longue remorque exactement 800 t avec une seule machine de remorque dont le frein est normalement en service. Quelle masse freinée est à prendre en compte, selon disponibilité de l’inscription ?",
     choices: [
       "V+E, à défaut V.",
       "M."
@@ -114,16 +114,6 @@ const QUESTIONS_PARTIE_B3 = [
     question: "Un ME 100 freiné suivant le principe de la « Locomotive Longue » ne remorque que 700 t. Quel régime doit être placé sur la machine de remorque ?",
     choices: ["M.", "V."],
     correct: 0
-  },
-
-  {
-    id: "B3Q011",
-    theme: 3,
-    type: "qcm",
-    source: "B 30.01",
-    question: "Un ME 100 ordinaire remorque exactement 800 t. Sur quelle position doit être placé le changement de régime de frein de la machine de remorque ?",
-    choices: ["M.", "V."],
-    correct: 1
   },
 
   {
@@ -207,8 +197,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q018",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "La masse remorquée maximale d'un ME 100 n'est pas respectée. Quelle limitation et quelles règles de freinage sont prévues ?",
+    source: "B 30.02 / D 21.04",
+    question: "Au départ d’une gare, la masse remorquée maximale du ME 100 n’est pas respectée. Quelle limitation et quelles règles de freinage sont prévues ?",
     choices: [
       "Vitesse des MA 100 et freinage selon les règles des MA 100.",
       "Vitesse des ME 100 maintenue avec application des règles de freinage des MA 100."
@@ -298,8 +288,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q025",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "Le freinage rhéostatique d'urgence de la machine de remorque devient indisponible. Si un recalcul est nécessaire, comment sa masse freinée est-elle corrigée ?",
+    source: "B 30.02 / B 10.04 / B 10.05",
+    question: "Le freinage rhéostatique d’urgence de la machine de remorque d’un ME 100 devient indisponible. Sa masse freinée V+E avait été comptabilisée ; comment la corriger si le recalcul est nécessaire ?",
     choices: [
       "Déduire V+E puis ajouter V.",
       "Déduire V+E puis ajouter M."
@@ -337,8 +327,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q028",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "Le frein continu ne fonctionne plus sur le dernier véhicule d'un ME 100. Quelle précaution particulière est prescrite jusqu'à la gare désignée ?",
+    source: "B 30.02 / B 40.31",
+    question: "Après incident de frein sur un ME 100, les conditions de reprise sont satisfaites mais le frein continu ne fonctionne plus sur le dernier véhicule. Quelle précaution est prescrite jusqu’à la gare désignée ?",
     choices: [
       "Éviter toute réaction brutale dans la conduite du train.",
       "Ne plus utiliser le frein automatique."
@@ -376,11 +366,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q031",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "Après adjonction d'une ou plusieurs machines en tête d'un ME 100, la nouvelle longueur dépasse 750 m. Quelle référence doit alors être appliquée concernant cette longueur ?",
+    source: "B 30.02 / B 40.21",
+    question: "Après adjonction d’une ou plusieurs machines en tête d’un ME 100, la longueur totale dépasse 750 mètres. Quelles règles de composition relatives à la longueur doivent alors être examinées ?",
     choices: [
-      "B 40.21 « Train MA 100, dispositions générales ».",
-      "B 30.11 « Train ME 120, dispositions générales »."
+      "Les règles de longueur applicables aux MA 100.",
+      "Les règles de longueur applicables aux ME 120."
     ],
     correct: 0
   },
@@ -415,11 +405,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q034",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "Une machine est ajoutée en véhicule en queue d'un ME 100. Quelle référence doit être appliquée ?",
+    source: "B 30.02 / B 60.01",
+    question: "Après adjonction d’une machine en véhicule en queue d’un ME 100, la vitesse propre à cette machine est inférieure à celle du train. Le conducteur peut-il conserver la vitesse des ME 100 ?",
     choices: [
-      "B 60.01 « Machines en véhicule ».",
-      "B 40.21 « Train MA 100, dispositions générales »."
+      "Non, il doit respecter la vitesse plus restrictive de la machine en véhicule, indiquée au bulletin de freinage.",
+      "Oui, si le freinage reste conforme aux conditions des ME 100."
     ],
     correct: 0
   },
@@ -441,11 +431,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q036",
     theme: 3,
     type: "qcm",
-    source: "B 30.02",
-    question: "Un ME 100 comporte exceptionnellement plus de trois machines en tête dans les conditions prévues de secours ou détournement. La mention portée au bulletin de freinage impose-t-elle, pour ce seul motif, la vitesse des ME 100 ou une vitesse inférieure ?",
+    source: "B 30.02 / B 60.04 / B 10.03",
+    question: "Lors d’un secours ou d’un détournement, le nombre de machines en tête d’un ME 100 passe à quatre. Quelle mention relative à ce seul dépassement doit être portée au bulletin de freinage ?",
     choices: [
-      "Elle mentionne le nombre de machines en tête sans imposer, dans B 30.02, une réduction à un indice inférieur.",
-      "Elle impose systématiquement la vitesse des MA 100."
+      "Le nombre de machines en tête du train.",
+      "Une limitation systématique à la vitesse des MA 100 suivie du nombre de machines."
     ],
     correct: 0
   },
@@ -550,8 +540,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q044",
     theme: 3,
     type: "qcm",
-    source: "B 30.11",
-    question: "Sur un ME 120 freiné suivant le principe de la « Locomotive Longue », les cinq premiers véhicules remorqués, y compris les éventuelles locomotives en véhicule, doivent être freinés :",
+    source: "B 30.11 / B 10.04 / B 60.01",
+    question: "Un ME 120 est freiné suivant le principe de la locomotive longue. Ses cinq premiers véhicules remorqués, machines en véhicule comprises, sont freinés et peuvent être placés indifféremment au régime marchandises ou voyageurs. Quel régime doit être utilisé pour ces cinq véhicules ?",
     choices: [
       "Au frein continu marchandises.",
       "Au frein continu voyageurs."
@@ -563,24 +553,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q045",
     theme: 3,
     type: "qcm",
-    source: "B 30.11",
-    question: "Un ME 120 ordinaire remorque exactement 800 t. Quelle masse freinée de la machine de remorque doit être prise en compte ?",
+    source: "B 30.11 / B 10.05",
+    question: "Un ME 120 non freiné locomotive longue remorque exactement 800 t avec une seule machine de remorque dont le frein est normalement en service. Quelle masse freinée est à prendre en compte, selon disponibilité de l’inscription ?",
     choices: [
       "V+E, à défaut V.",
       "M."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "B3Q046",
-    theme: 3,
-    type: "qcm",
-    source: "B 30.11",
-    question: "Un ME 120 ordinaire remorque 801 t. Quel régime de frein doit être placé sur la machine de remorque ?",
-    choices: [
-      "M.",
-      "V."
     ],
     correct: 0
   },
@@ -625,19 +602,6 @@ const QUESTIONS_PARTIE_B3 = [
   },
 
   {
-    id: "B3Q050",
-    theme: 3,
-    type: "qcm",
-    source: "B 30.11",
-    question: "Un ME 120 comporte trois machines en tête et toutes les autres règles sont satisfaites. Leur seul nombre entraîne-t-il normalement une limitation de vitesse ?",
-    choices: [
-      "Non.",
-      "Oui, à la vitesse des ME 100."
-    ],
-    correct: 0
-  },
-
-  {
     id: "B3Q051",
     theme: 3,
     type: "qcm",
@@ -659,8 +623,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q052",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "La masse remorquée maximale d'un ME 120 n'est pas respectée. Quelle limitation et quelles règles de freinage sont prévues par B 30.12 ?",
+    source: "B 30.12 / D 21.04",
+    question: "Au départ d’une gare, la masse remorquée maximale d’un ME 120 n’est pas respectée. Quelle limitation de vitesse et quelles règles de freinage sont prévues ?",
     choices: [
       "Vitesse des MA 100 et freinage selon les règles des MA 100.",
       "Vitesse des ME 100 et freinage selon les règles des ME 100."
@@ -724,8 +688,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q057",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Le freinage rhéostatique d'urgence de la machine de remorque d'un ME 120 est isolé ou ne fonctionne plus. Si un recalcul est nécessaire, quelle correction est effectuée ?",
+    source: "B 30.12 / B 10.04",
+    question: "Le freinage rhéostatique d’urgence de la machine de remorque d’un ME 120, dont la contribution V+E a été comptabilisée, est isolé. Si le recalcul est nécessaire, quelle correction effectuer ?",
     choices: [
       "La masse V+E est déduite et la masse V est ajoutée.",
       "La moitié de la masse V+E est conservée."
@@ -737,8 +701,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q058",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Après un incident de frein sur un ME 120, la masse freinée réalisée reste suffisante et le train comporte de une à trois machines en tête. Quelle vitesse doit être respectée ?",
+    source: "B 30.12 / B 60.04",
+    question: "Après incident de frein sur un ME 120 avec une seule machine en tête, la masse freinée réalisée reste suffisante. La vitesse avait été déterminée à celle des ME 120 avant l’incident et aucune autre contrainte nouvelle ne s’impose. Quelle vitesse doit être respectée ?",
     choices: [
       "La vitesse précédemment déterminée avant l'incident.",
       "La vitesse des ME 100."
@@ -750,11 +714,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q059",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Après un incident de frein sur un ME 120, la masse freinée réalisée reste suffisante mais le train comporte plus de trois machines en tête. Quelle référence doit être appliquée pour déterminer la vitesse limite ?",
+    source: "B 30.12 / B 60.04",
+    question: "Après un incident de frein sur un ME 120 comportant exceptionnellement quatre machines en tête, la masse freinée réalisée reste suffisante pour les ME 120. Quelle vitesse constitue néanmoins un plafond du fait du nombre de machines ?",
     choices: [
-      "B 60.04 « Détermination de la vitesse limite d'un train comportant plusieurs machines ».",
-      "B 30.02 « Train ME 100, cas exceptionnels et incidents »."
+      "La vitesse des ME 100.",
+      "La vitesse des ME 120."
     ],
     correct: 0
   },
@@ -789,11 +753,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q062",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Après passage aux conditions ME 100, le freinage reste également insuffisant. Quelle logique est ensuite appliquée ?",
+    source: "B 30.12 / B 30.02",
+    question: "Après un incident de frein sur ME 120, la masse freinée réalisée est insuffisante même pour les conditions des ME 100. Quelle démarche faut-il alors entreprendre ?",
     choices: [
-      "Les dispositions de B 30.02 conduisent à examiner les conditions du MA 100.",
-      "Le train doit obligatoirement être immobilisé."
+      "Examiner les conditions de freinage des MA 100.",
+      "Demander le secours sans examiner une catégorie de train inférieure."
     ],
     correct: 0
   },
@@ -802,8 +766,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q063",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Le frein continu ne fonctionne plus sur le dernier véhicule d'un ME 120. Quelle précaution particulière est prescrite jusqu'à la gare désignée ?",
+    source: "B 30.12 / B 40.31",
+    question: "Après incident de frein sur un ME 120, les conditions de reprise sont satisfaites mais le frein continu ne fonctionne plus sur le dernier véhicule. Quelle précaution est prescrite jusqu’à la gare désignée ?",
     choices: [
       "Éviter toute réaction brutale dans la conduite du train.",
       "Limiter systématiquement le train à 30 km/h."
@@ -841,11 +805,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q066",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Après adjonction d'une ou plusieurs machines en tête d'un ME 120, la nouvelle longueur dépasse 750 m. Quelle référence doit être appliquée concernant cette longueur ?",
+    source: "B 30.12 / B 40.21",
+    question: "Après adjonction d’une ou plusieurs machines en tête d’un ME 120, la longueur totale dépasse 750 mètres. Quelles règles de composition relatives à la longueur doivent alors être examinées ?",
     choices: [
-      "B 40.21 « Train MA 100, dispositions générales ».",
-      "B 30.02 « Train ME 100, cas exceptionnels et incidents »."
+      "Les règles de longueur applicables aux MA 100.",
+      "Les règles de longueur applicables aux ME 120."
     ],
     correct: 0
   },
@@ -867,11 +831,11 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q068",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Une machine est ajoutée en véhicule en queue d'un ME 120. Quelle référence doit être appliquée ?",
+    source: "B 30.12 / B 60.01",
+    question: "En cas de secours ou de détournement, une machine est ajoutée en véhicule en queue d’un ME 120. Elle n’impose aucune restriction de vitesse propre inférieure à celle des ME 100. Quel plafond de vitesse résulte de sa position en queue ?",
     choices: [
-      "B 60.01 « Machines en véhicule ».",
-      "B 30.02 « Train ME 100, cas exceptionnels et incidents »."
+      "La vitesse des ME 100.",
+      "La vitesse des ME 120, si les conditions de freinage des ME 120 restent satisfaites."
     ],
     correct: 0
   },
@@ -893,8 +857,8 @@ const QUESTIONS_PARTIE_B3 = [
     id: "B3Q070",
     theme: 3,
     type: "qcm",
-    source: "B 30.12",
-    question: "Un ME 120 comporte exceptionnellement quatre machines en tête dans les conditions prévues de secours ou détournement. Quelle limitation est imposée par B 30.12 ?",
+    source: "B 30.12 / B 60.04",
+    question: "Un ME 120 comporte exceptionnellement quatre machines en tête dans le cadre d’un secours ou d’un détournement. Quelle limitation liée à ce nombre de machines doit figurer au bulletin de freinage ?",
     choices: [
       "Ne pas dépasser la vitesse des ME 100.",
       "Ne pas dépasser la vitesse des MA 100."

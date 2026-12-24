@@ -51,8 +51,8 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q005",
     theme: 4,
     type: "qcm",
-    source: "B 40.01",
-    question: "Sur une ligne à freinage forfaitaire, combien de véhicules successifs non freinés sont admis au maximum sur un MA 80 ne dépassant pas 750 m ?",
+    source: "B 40.01 / B 40.11 / B 40.21",
+    question: "Sur une ligne à freinage forfaitaire, un MA 80 n’est pas autorisé à dépasser 750 m. Combien de véhicules successifs non freinés sont au maximum admis en freinage normal ?",
     choices: ["10.", "5."],
     correct: 0
   },
@@ -279,8 +279,8 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q024",
     theme: 4,
     type: "qcm",
-    source: "B 40.02",
-    question: "Lorsqu'au départ les règles de freinage normales du MA 80 ne sont pas satisfaites, quelle condition reste explicitement exigée concernant le dernier véhicule ?",
+    source: "B 40.02 / B 40.31",
+    question: "Au départ d’une gare, le freinage forfaitaire nécessaire d’un MA 80 n’est pas réalisé et le train doit être freiné pour l’arrêt et la dérive. Quelle condition reste exigée concernant le dernier véhicule ?",
     choices: [
       "Le frein continu doit fonctionner sur le dernier véhicule.",
       "Le dernier véhicule peut être non freiné si le freinage de dérive est réalisé."
@@ -318,11 +318,11 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q027",
     theme: 4,
     type: "qcm",
-    source: "B 40.02",
-    question: "Après un incident, la masse freinée d'arrêt permet de déterminer une vitesse réduite pour un MA 80, mais le freinage de dérive nécessaire n'est pas réalisé. Peut-il repartir à la vitesse réduite déterminée ?",
+    source: "B 40.02 / B 40.31",
+    question: "Après un incident de frein en pleine voie sur un MA 80, une vitesse réduite est compatible avec le freinage d’arrêt restant, mais le freinage de dérive nécessaire n’est pas réalisé. Peut-il repartir au seul titre du calcul de la vitesse compatible avec le freinage d’arrêt ?",
     choices: [
-      "Non, il faut appliquer B 40.31.",
-      "Oui, puisque la vitesse a été déterminée à partir du freinage restant."
+      "Non, il faut rechercher les possibilités de reprise à vitesse réduite après mise en action de tous les freins utilisables et vérification du freinage de dérive, ou déterminer les modalités du secours.",
+      "Oui, dès lors que la masse freinée restante permet cette vitesse."
     ],
     correct: 0
   },
@@ -332,10 +332,10 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.02",
-    question: "Sur une ligne à freinage d'arrêt et de dérive, la masse freinée de dérive d'un MA 80 est réalisée et répartie, mais la masse freinée totale est insuffisante pour la vitesse initiale. Quelle démarche est prévue ?",
+    question: "Après un incident de frein sur un MA 80, sur une ligne à freinage d’arrêt et de dérive, la masse freinée de dérive est réalisée et correctement répartie, mais la masse freinée totale ne permet plus la vitesse initiale. Quelle démarche est prévue ?",
     choices: [
-      "Rechercher une vitesse compatible avec la masse freinée effectivement réalisée à l'aide du tableau FA.",
-      "Appliquer directement B 40.31 sans rechercher de vitesse inférieure."
+      "Rechercher une vitesse compatible avec la masse freinée effectivement réalisée à l’aide du tableau de freinage d’arrêt (FA).",
+      "Appliquer directement les dispositions exceptionnelles de reprise à 20 km/h, sans rechercher une vitesse compatible avec le freinage d’arrêt."
     ],
     correct: 0
   },
@@ -344,11 +344,11 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q029",
     theme: 4,
     type: "qcm",
-    source: "B 40.02",
-    question: "Sur une ligne à freinage d'arrêt et de dérive, aucune vitesse ne peut être déterminée avec la masse freinée effectivement réalisée d'un MA 80. Quelle disposition s'applique ?",
+    source: "B 40.02 / B 40.31",
+    question: "Après un incident de frein en pleine voie sur un MA 80, aucune vitesse compatible avec les conditions de freinage d’arrêt et de dérive ne peut être déterminée. Le conducteur ne parvient pas à rétablir le fonctionnement normal du frein. Quelle action doit précéder la nouvelle vérification des conditions de reprise ?",
     choices: [
-      "B 40.31.",
-      "Maintien de la marche à 30 km/h."
+      "Mettre ou faire mettre en action le frein continu voyageurs ou marchandises sur tous les véhicules sur lesquels cela est possible.",
+      "Conserver les équipements isolés et reprendre la marche en se fondant uniquement sur le freinage restant."
     ],
     correct: 0
   },
@@ -516,11 +516,11 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q043",
     theme: 4,
     type: "qcm",
-    source: "B 40.12",
-    question: "Après un incident sur un MA 90, le freinage de dérive n'est plus réalisé. Faut-il rechercher directement une marche aux conditions du MA 80 ?",
+    source: "B 40.12 / B 40.31",
+    question: "Après un incident en pleine voie sur un MA 90, sur une ligne à freinage d’arrêt et de dérive, le freinage de dérive nécessaire n’est pas réalisé. Le conducteur a-t-il seulement à rechercher une vitesse aux conditions des MA 80 ?",
     choices: [
-      "Non, B 40.31 doit être appliqué.",
-      "Oui, le passage aux conditions MA 80 suffit."
+      "Non, il faut vérifier les conditions exceptionnelles de reprise de marche après avoir mis en action tous les freins utilisables, ou déterminer les modalités du secours.",
+      "Oui, le calcul du freinage d’arrêt des MA 80 suffit."
     ],
     correct: 0
   },
@@ -676,7 +676,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.22",
-    question: "Les règles normales de freinage d'un MA 100 ne sont plus satisfaites. Comme quel train doit-il être freiné ?",
+    question: "Au départ d’une gare, la masse freinée nécessaire pour un MA 100, en freinage forfaitaire ou en freinage d’arrêt, n’est pas réalisée. Comme quel train doit-il alors être freiné ?",
     choices: [
       "MA 90.",
       "MA 80."
@@ -714,11 +714,11 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q059",
     theme: 4,
     type: "qcm",
-    source: "B 40.22",
-    question: "À la suite d'un incident sur un MA 100, le freinage de dérive n'est plus réalisé. Quelle référence doit finalement être appliquée ?",
+    source: "B 40.22 / B 40.31",
+    question: "Après un incident de frein en pleine voie sur un MA 100, le freinage d’arrêt et de dérive normal n’est plus assuré. Après rétablissement de tous les freins utilisables, la masse freinée totale reste inférieure à la masse freinée de dérive nécessaire. La reprise à 20 km/h jusqu’à la première gare est-elle autorisée ?",
     choices: [
-      "B 40.31.",
-      "B 40.12 uniquement."
+      "Non, il faut aviser l’agent-circulation et déterminer avec lui les modalités du secours.",
+      "Oui, la vitesse de 20 km/h dispense de satisfaire à la masse freinée de dérive nécessaire."
     ],
     correct: 0
   },
@@ -747,7 +747,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Les dispositions de B 40.31 après un incident de frein en pleine voie concernent-elles uniquement les trains de marchandises ?",
+    question: "Après un incident de frein en pleine voie, le freinage normal ne peut être rétabli. Pour envisager une reprise à 20 km/h jusqu’à la première gare, les dispositions exceptionnelles fondées sur la masse freinée de dérive nécessaire concernent-elles uniquement les trains de marchandises ?",
     choices: [
       "Non, elles concernent toutes les catégories de trains.",
       "Oui, uniquement les MA 80, MA 90 et MA 100."
@@ -760,7 +760,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Après un incident de frein en pleine voie, avant d'appliquer les dispositions dégradées de B 40.31, quelle action est attendue du conducteur ?",
+    question: "Après un incident de frein en pleine voie, les conditions de freinage ne sont plus satisfaites. Avant de mettre en œuvre les dispositions exceptionnelles de reprise de marche, quelle action est attendue du conducteur ?",
     choices: [
       "S'efforcer de rétablir le fonctionnement normal du frein.",
       "Isoler immédiatement tous les équipements dont le fonctionnement est incertain."
@@ -786,7 +786,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Après un incident relevant de B 40.31, la masse freinée restante est au moins égale au freinage de dérive nécessaire sur la section à parcourir. Quelle reprise de marche est autorisée ?",
+    question: "Après un incident de frein en pleine voie, le conducteur ne peut pas rétablir les conditions normales de freinage. Il a mis en action tous les freins utilisables et la masse freinée totale est au moins égale à la masse freinée de dérive nécessaire sur la section à parcourir. Quelle reprise de marche est alors autorisée ?",
     choices: [
       "Jusqu'à la première gare, avec les plus grandes précautions, sans dépasser 20 km/h.",
       "Jusqu'au terminus du train, sans dépasser 30 km/h."
@@ -799,7 +799,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Pour permettre la reprise de marche à 20 km/h prévue par B 40.31, la répartition normale du freinage de dérive dans la deuxième moitié du train doit-elle encore être satisfaite ?",
+    question: "Après un incident de frein en pleine voie, les conditions normales de freinage ne peuvent être rétablies. Tous les freins utilisables ont été mis en action. Pour déterminer si une reprise jusqu’à la première gare à 20 km/h est possible, faut-il encore vérifier la répartition normale du freinage de dérive dans la seconde moitié du train ?",
     choices: [
       "Non, la comparaison est effectuée sans tenir compte de la répartition.",
       "Oui, la moitié du freinage de dérive doit toujours se trouver dans la deuxième moitié."
@@ -812,7 +812,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Après un incident relevant de B 40.31, la masse freinée restante est inférieure au freinage de dérive nécessaire. Quelle conduite tenir ?",
+    question: "Après un incident de frein en pleine voie, les conditions normales de freinage ne peuvent être rétablies. Malgré la mise en action de tous les freins utilisables, la masse freinée totale reste inférieure à la masse freinée de dérive nécessaire. Quelle conduite tenir ?",
     choices: [
       "Aviser l'agent-circulation et déterminer avec lui les modalités du secours.",
       "Reprendre la marche à 20 km/h jusqu'à la première gare."
@@ -825,7 +825,7 @@ const QUESTIONS_PARTIE_B4 = [
     theme: 4,
     type: "qcm",
     source: "B 40.31",
-    question: "Dans le cadre de B 40.31, le freinage de dérive nécessaire est réalisé, mais le frein continu ne fonctionne plus sur le dernier véhicule normalement freiné. Quelle précaution supplémentaire est prescrite ?",
+    question: "Après un incident de frein en pleine voie, le freinage normal ne peut être rétabli. La masse freinée de dérive nécessaire est réalisée après mise en action des freins utilisables, mais le frein continu ne fonctionne plus sur le dernier véhicule normalement freiné. Lors de la reprise à 20 km/h jusqu’à la première gare, quelle précaution supplémentaire est prescrite ?",
     choices: [
       "Éviter toute réaction brutale dans la conduite du train jusqu'à la gare désignée.",
       "Réduire obligatoirement la vitesse à 10 km/h."
@@ -837,11 +837,11 @@ const QUESTIONS_PARTIE_B4 = [
     id: "B4Q068",
     theme: 4,
     type: "qcm",
-    source: "B 40.31",
-    question: "Le freinage de dérive restant est insuffisant pour permettre la reprise de marche selon B 40.31. Une partie du train peut-elle éventuellement être conduite à la gare en avant ou à un évitement télécommandé ?",
+    source: "B 40.31 / F 44.01 / F 44.04",
+    question: "Après un incident de frein en pleine voie, la mise en action de tous les freins utilisables ne permet pas de réaliser la masse freinée de dérive nécessaire. Si le conducteur envisage de conduire une partie du train à la gare en avant ou à un évitement télécommandé, le seul recalcul du freinage de la partie emmenée suffit-il ?",
     choices: [
-      "Oui, en appliquant les dispositions correspondantes et en recalculant les nouvelles conditions de freinage.",
-      "Non, la seule solution prévue est le secours par un autre train."
+      "Non : il faut notamment que les deux parties puissent circuler sans l’assistance d’un engin moteur de secours, immobiliser la partie abandonnée, rédiger la demande de secours et recalculer les nouvelles conditions de freinage.",
+      "Oui, le freinage de la partie abandonnée n’a pas à permettre sa circulation puisqu’elle est immobilisée."
     ],
     correct: 0
   }

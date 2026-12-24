@@ -200,10 +200,10 @@ const QUESTIONS_PARTIE_6 = [
     theme: 6,
     type: "qcm",
     source: "A 60.01",
-    question: "Combien de causes d'origine du déshuntage sont identifiées dans le référentiel ?",
+    question: "Un matériel dont le référentiel indique qu’il shunte à l’arrêt présente un dysfonctionnement de boucle inductive d’aide au shuntage. La seule défaillance impose-t-elle des mesures d’urgence de protection lorsque ce matériel est immobile ?",
     choices: [
-      "3.",
-      "2."
+      "Non, le référentiel distingue les matériels qui shuntent à l’arrêt.",
+      "Oui, la défaillance impose ces mesures même si le matériel shunte à l’arrêt."
     ],
     correct: 0
   },
@@ -360,19 +360,6 @@ const QUESTIONS_PARTIE_6 = [
     choices: [
       "3 catégories : A, B et C.",
       "2 catégories : A et B."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "A6Q029",
-    theme: 6,
-    type: "qcm",
-    source: "A 60.01",
-    question: "Où sont reprises les mesures à mettre en œuvre par le conducteur en fonction de la catégorie de circulation et de la situation de déshuntage rencontrée ?",
-    choices: [
-      "À l'article F 51.15 « Anomalie du dispositif d'aide au shuntage ».",
-      "À l'article A 60.01 uniquement."
     ],
     correct: 0
   },

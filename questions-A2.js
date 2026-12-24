@@ -132,10 +132,10 @@ const QUESTIONS_PARTIE_2 = [
     "source": "A21.03"
   },
   {
-    "question": "Sur une ligne où la circulation se fait normalement à gauche, à partir du TECS présenté, de quel côté le conducteur observe-t-il les signaux qui le concernent ?",
+    "question": "Sur une ligne où la circulation se fait normalement à gauche, après présentation du TECS, certains signaux peuvent-ils encore être implantés à gauche entre le TECS et l’aiguille d’entrée de l’intervalle ?",
     "choices": [
-      "À droite.",
-      "À gauche."
+      "Oui, c’est une particularité prévue en ICS.",
+      "Non, à partir du TECS, aucune implantation de ce type ne subsiste à gauche."
     ],
     "correct": 0,
     "id": "A2Q012",
@@ -468,16 +468,16 @@ const QUESTIONS_PARTIE_2 = [
     "source": "A23.02"
   },
   {
-    "question": "Le conducteur a reçu l'ordre écrit de VUT mais n'a pas encore reçu l'AuM. Peut-il s'engager à contresens si le carré d'origine est ouvert ?",
+    "question": "Après un mouvement de manœuvre guidé ayant nécessité une autorisation de franchissement, le conducteur dispose de l’ordre écrit de VUT. Sous quelle forme l’AuM supplémentaire prévue dans ce cas particulier doit-elle être délivrée ?",
     "choices": [
-      "Oui.",
-      "Non."
+      "Le formulaire de franchissement utilisé lors de la manœuvre préalable suffit.",
+      "Au moyen du signal à main d’AuM."
     ],
     "correct": 1,
     "id": "A2Q040",
     "theme": 2,
     "type": "qcm",
-    "source": "A23.02"
+    "source": "A 23.02 / D 13.04"
   },
   {
     "question": "Le carré éventuellement situé à l'origine d'un parcours à contresens sur VUT peut-il être implanté à gauche, à droite ou au-dessus de la voie ?",
@@ -720,7 +720,7 @@ const QUESTIONS_PARTIE_2 = [
     "source": "A24.03"
   },
   {
-    "question": "Le conducteur n'est pas en tête d'un mouvement à contre-voie. Comment la circulation doit-elle être guidée ?",
+    "question": "Hors du cas particulier de refoulement sans guidage autorisé par dépêche en pleine voie, comment un mouvement à contre-voie est-il guidé lorsque le conducteur n’est pas en tête ?",
     "choices": [
       "Par des signaux de manœuvre.",
       "Par les seuls signaux implantés pour le sens inverse."
@@ -729,7 +729,7 @@ const QUESTIONS_PARTIE_2 = [
     "id": "A2Q061",
     "theme": 2,
     "type": "qcm",
-    "source": "A24.03"
+    "source": "A 24.03 / A 20.01"
   },
   {
     "question": "À contre-voie, la répétition réagit à un signal rencontré à revers. Quelle conduite tenir ?",
@@ -840,10 +840,10 @@ const QUESTIONS_PARTIE_2 = [
     "source": "A22.03 / A23.03"
   },
   {
-    "question": "La répétition d'un signal rencontré à revers est sollicitée. Dans quelle situation cette réaction est-elle normalement annulée ?",
+    "question": "Dans quel régime de circulation à contresens le dispositif de répétition des signaux rencontrés à revers est-il annulé ?",
     "choices": [
-      "À contresens sur ICS.",
-      "À contresens sur VUT."
+      "Sur ICS.",
+      "Sur VUT."
     ],
     "correct": 0,
     "id": "A2Q071",
@@ -948,7 +948,7 @@ const QUESTIONS_PARTIE_2 = [
     "source": "A21.03 / A22.02"
   },
   {
-    "question": "À défaut de présentation du tableau de sortie, quelle règle est commune à l'ICS et à la VUTP ?",
+    "question": "À défaut de présentation du tableau de sortie, quelle disposition commune s’applique à la sortie d’une ICS et à la sortie d’une VUTP commandée par un carré ?",
     "choices": [
       "Le conducteur est informé verbalement de la fin du parcours à contresens.",
       "Le conducteur reçoit nécessairement un ordre écrit."
@@ -989,10 +989,10 @@ const QUESTIONS_PARTIE_2 = [
   theme: 2,
   type: "qcm",
   source: "A 22.04",
-  question: "À la sortie d'une VUTP commandée par un carré, le tableau de sortie FIN de VUT n'est pas présenté. Comment le conducteur est-il informé de la fin du parcours à contresens ?",
+  question: "En BA, après franchissement du carré violet de sortie d’une VUTP, à quelle zone s’applique la limitation spécifique de 30 km/h ?",
   choices: [
-    "Par un ordre verbal.",
-    "Par une AuM écrite."
+    "Aux appareils de voie de la zone correspondant à la marche à vue jusqu’à l’entrée du canton suivant.",
+    "À l’ensemble du parcours en marche à vue, y compris les parties sans appareils de voie, au seul titre de cette prescription de 30 km/h."
   ],
   correct: 0
 },
@@ -1002,10 +1002,10 @@ const QUESTIONS_PARTIE_2 = [
   theme: 2,
   type: "qcm",
   source: "A 22.04",
-  question: "La sortie d'une VUTP est commandée par un carré violet. Quel tableau précède ce signal ?",
+  question: "À la sortie d’une VUTP commandée par carré violet, le tableau à distance FIN de VUT est-il systématiquement accompagné d’un TIV 30 à distance ?",
   choices: [
-    "Le tableau de sortie FIN de VUT.",
-    "Le tableau à distance FIN de VUT."
+    "Oui ; ce TIV est systématiquement groupé au tableau à distance.",
+    "Non ; le TIV 30 à distance en losange peut l’accompagner."
   ],
   correct: 1
 },
@@ -1037,40 +1037,14 @@ const QUESTIONS_PARTIE_2 = [
 },
 
 {
-  id: "A2Q087",
-  theme: 2,
-  type: "qcm",
-  source: "A 24.03",
-  question: "En circulation à contre-voie, que fait le conducteur des indications données par la répétition des signaux rencontrés à revers ?",
-  choices: [
-    "Il les acquitte mais n'en tient pas compte.",
-    "Il ne les acquitte pas afin de ne pas reconnaître une signalisation qui ne s'adresse pas à lui."
-  ],
-  correct: 0
-},
-
-{
-  id: "A2Q088",
-  theme: 2,
-  type: "qcm",
-  source: "A 24.03",
-  question: "À contre-voie, quelles pancartes de l'autre voie doivent notamment être observées ?",
-  choices: [
-    "Uniquement les pancartes S.",
-    "Les pancartes S et les pancartes de changement de canal radio."
-  ],
-  correct: 1
-},
-
-{
   id: "A2Q089",
   theme: 2,
   type: "qcm",
-  source: "A 24.03",
-  question: "Pour les faits en liaison avec le cantonnement lors d'une circulation à contre-voie, comment le conducteur doit-il opérer ?",
+  source: "A 24.03 / A 23.03 / A 21.04",
+  question: "Pour les faits en liaison avec le cantonnement, quelle différence oppose une circulation à contre-voie à une circulation à contresens sur ICS ?",
   choices: [
-    "Comme en block manuel.",
-    "Comme en VUT, quelle que soit la ligne."
+    "À contre-voie : comme en BM ; sur ICS : comme en BA.",
+    "À contre-voie et sur ICS : comme en BA."
   ],
   correct: 0
 }

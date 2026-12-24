@@ -277,8 +277,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q022",
     theme: 4,
     type: "qcm",
-    source: "A 41.03",
-    question: "En freinage continu voyageurs, combien de véhicules successifs non freinés peuvent au maximum être présents dans un mouvement de manœuvre non guidé ?",
+    source: "A 41.03 / B 30.01",
+    question: "Pour une évolution (mouvement de manœuvre non guidé) freinée au frein continu voyageurs selon A 41.03, combien de véhicules successifs non freinés peuvent au maximum être présents ?",
     choices: [
       "10.",
       "5."
@@ -290,11 +290,11 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q023",
     theme: 4,
     type: "qcm",
-    source: "A 41.03",
-    question: "En freinage continu voyageurs, un véhicule non freiné ou dont le frein est isolé peut-il être ajouté en queue ?",
+    source: "A 41.03 / B 30.01",
+    question: "En freinage normal, l’ajout d’un véhicule non freiné en queue d’une évolution freinée au frein continu voyageurs est-il soumis à la même règle que pour un ME 100 ?",
     choices: [
-      "Oui.",
-      "Non."
+      "Non, cet ajout est explicitement admis pour l’évolution ; le dernier véhicule du ME 100 doit être freiné en freinage normal.",
+      "Oui, le régime voyageurs impose dans les deux cas le freinage du dernier véhicule."
     ],
     correct: 0
   },
@@ -303,11 +303,11 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q024",
     theme: 4,
     type: "qcm",
-    source: "A 41.03",
-    question: "En freinage continu voyageurs, quel pourcentage minimal de masse freinée totale est nécessaire pour une longueur inférieure ou égale à 550 m ?",
+    source: "A 41.03 / B 30.01",
+    question: "Pour une évolution freinée au frein continu voyageurs, le pourcentage minimal du tableau selon la longueur est atteint. Cette vérification suffit-elle à établir la conformité de la masse freinée ?",
     choices: [
-      "60 %.",
-      "63 %."
+      "Non, la masse freinée totale doit également atteindre la masse nécessaire suivant les tableaux ME 100 en regard de la masse totale.",
+      "Oui, dès lors que le pourcentage correspondant à la longueur est atteint."
     ],
     correct: 0
   },
@@ -317,10 +317,10 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "En freinage continu voyageurs, quel pourcentage minimal de masse freinée totale est nécessaire au-delà de 550 m et jusqu'à 650 m ?",
+    question: "Une rame remorquée vient d’effectuer un train et est ensuite acheminée en évolution sans être remaniée. Selon quelles règles son freinage est-il normalement établi ?",
     choices: [
-      "63 %.",
-      "66 %."
+      "Selon la catégorie du train qu’elle vient d’assurer.",
+      "Selon le seul tableau de pourcentage de l’évolution freinée voyageurs, quelle que soit la catégorie du train arrivé."
     ],
     correct: 0
   },
@@ -330,10 +330,10 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "En freinage continu voyageurs, quel pourcentage minimal de masse freinée totale est nécessaire au-delà de 650 m et jusqu'à 750 m ?",
+    question: "Une évolution freinée au frein continu voyageurs satisfait à la masse freinée requise. Onze véhicules successifs ne sont pas freinés : le freinage peut-il être considéré comme normal ?",
     choices: [
-      "66 %.",
-      "63 %."
+      "Non, la limite de dix véhicules successifs non freinés reste applicable.",
+      "Oui, la masse freinée suffisante permet de dépasser ce nombre."
     ],
     correct: 0
   },
@@ -343,10 +343,10 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "En freinage continu voyageurs, quel pourcentage minimal de masse freinée totale est nécessaire au-delà de 750 m et jusqu'à 850 m ?",
+    question: "Les essais de frein d’une évolution sont-ils toujours réalisés selon les mêmes dispositions que pour les trains ?",
     choices: [
-      "73 %.",
-      "66 %."
+      "Non, la consigne locale Mouvement de manœuvre non guidé ou de desserte peut prévoir des dispositions particulières.",
+      "Oui, aucune consigne locale ne peut prévoir de dispositions différentes."
     ],
     correct: 0
   },
@@ -369,7 +369,7 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "Sur une ligne à freinage forfaitaire, un mouvement de manœuvre non guidé est autorisé à dépasser 750 m. Combien de véhicules successifs non freinés sont admis au maximum ?",
+    question: "Sur une ligne à freinage forfaitaire, un mouvement de manœuvre non guidé freiné au frein continu marchandises est autorisé à dépasser 750 m. Combien de véhicules successifs non freinés sont admis au maximum ?",
     choices: [
       "5.",
       "10."
@@ -381,11 +381,11 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q030",
     theme: 4,
     type: "qcm",
-    source: "A 41.03",
-    question: "Sur une ligne à freinage forfaitaire, quel pourcentage minimal de masse freinée totale est nécessaire pour une longueur inférieure ou égale à 800 m ?",
+    source: "A 41.03 / B 40.01",
+    question: "Une évolution freinée au frein continu marchandises sur ligne à freinage forfaitaire atteint le pourcentage minimal correspondant à sa longueur. Quel autre critère de masse freinée doit être vérifié ?",
     choices: [
-      "47 %.",
-      "55 %."
+      "La masse freinée nécessaire suivant les tableaux MA 80 en regard de la masse totale du train.",
+      "La masse freinée nécessaire suivant les tableaux ME 100 en regard de la masse totale du train."
     ],
     correct: 0
   },
@@ -395,10 +395,10 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "Sur une ligne à freinage forfaitaire, quel pourcentage minimal de masse freinée totale est nécessaire au-delà de 800 m et jusqu'à 900 m ?",
+    question: "Pour une évolution au frein continu marchandises sur une ligne non forfaitaire, quelle masse freinée totale minimale est exigée ?",
     choices: [
-      "55 %.",
-      "59 %."
+      "La plus élevée des masses freinées d’arrêt et de dérive nécessaires.",
+      "La seule masse freinée d’arrêt nécessaire, la dérive concernant uniquement la répartition des freins."
     ],
     correct: 0
   },
@@ -408,10 +408,10 @@ const QUESTIONS_PARTIE_4 = [
     theme: 4,
     type: "qcm",
     source: "A 41.03",
-    question: "Sur une ligne à freinage forfaitaire, quel pourcentage minimal de masse freinée totale est nécessaire au-delà de 900 m et jusqu'à 1000 m ?",
+    question: "Pour une évolution au frein continu marchandises sur une ligne non forfaitaire, comment détermine-t-on la deuxième moitié du train pour la répartition du freinage de dérive ?",
     choices: [
-      "59 %.",
-      "55 %."
+      "En comptant les véhicules.",
+      "En partageant la longueur totale du train en deux parties égales."
     ],
     correct: 0
   },
@@ -433,8 +433,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q034",
     theme: 4,
     type: "qcm",
-    source: "A 41.03",
-    question: "Sur une ligne autre qu'à freinage forfaitaire, quelle répartition de la masse freinée de dérive est exigée ?",
+    source: "A 41.03 / B 40.01",
+    question: "Sur une ligne autre qu’à freinage forfaitaire, quelle répartition de la masse freinée de dérive est exigée pour un mouvement de manœuvre non guidé freiné au frein continu marchandises ?",
     choices: [
       "La moitié au moins de la masse freinée de dérive nécessaire doit se trouver dans la deuxième moitié du train.",
       "La moitié au moins de la masse freinée de dérive nécessaire doit se trouver dans la première moitié du train."
@@ -524,11 +524,11 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q041",
     theme: 4,
     type: "qcm",
-    source: "A 42.01",
-    question: "Lors d'un rebroussement de faible amplitude sans changement de cabine, le KVB peut ne plus déterminer correctement la position de l'engin moteur. Quelle action est prévue ?",
+    source: "A 42.01 / C 31.04",
+    question: "Un rebroussement de faible amplitude sans changement de poste de conduite rend nécessaire l’appui sur MV. Quel est son effet sur les informations sol KVB ?",
     choices: [
-      "Neutraliser les fonctions habituelles du KVB par appui sur le bouton MV sur une distance de 3500 m.",
-      "Neutraliser totalement le KVB jusqu'au prochain changement de cabine."
+      "Le traitement des points d’information est inhibé sur 3 500 m, avec maintien du contrôle de vitesse à 30 km/h.",
+      "Seul le contrôle d’arrêt est inhibé, les informations de vitesse venant du sol restent traitées normalement."
     ],
     correct: 0
   },
@@ -563,8 +563,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q044",
     theme: 4,
     type: "qcm",
-    source: "A 42.03",
-    question: "Quelle cabine le conducteur d'un mouvement de manœuvre non guidé occupe-t-il normalement ?",
+    source: "A 42.03 / D 22.01",
+    question: "Dans le cas général d’un mouvement de manœuvre non guidé où l’engin moteur circule seul ou en tête, quelle cabine le conducteur occupe-t-il ?",
     choices: [
       "La cabine de conduite avant dans le sens de la marche.",
       "La cabine depuis laquelle il a pris son service, quel que soit le sens de marche."
@@ -732,8 +732,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q057",
     theme: 4,
     type: "qcm",
-    source: "A 42.04",
-    question: "La sortie d'une voie de service est commandée par un signal s'adressant à elle seule. L'arrêt avant les croisements est-il imposé ?",
+    source: "A 42.04 / A 33.06",
+    question: "La sortie d’une voie de service est commandée par un signal ouvert s’adressant à elle seule. L’arrêt avant les croisements est-il imposé au seul titre de la règle des voies convergentes ?",
     choices: [
       "Non.",
       "Oui."
@@ -758,8 +758,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q059",
     theme: 4,
     type: "qcm",
-    source: "A 43.01",
-    question: "Après un incident de frein en pleine voie, le pourcentage de masse freinée restante est au moins égal au freinage de dérive nécessaire. Dans quelles conditions le mouvement peut-il reprendre ?",
+    source: "A 43.01 / B 40.31",
+    question: "Après un incident de frein en pleine voie sur un mouvement de manœuvre non guidé, le pourcentage de masse freinée restante est au moins égal au freinage de dérive nécessaire. Dans quelles conditions le mouvement peut-il reprendre ?",
     choices: [
       "Sans dépasser 20 km/h jusqu'à la première gare, en observant les plus grandes précautions.",
       "Sans dépasser 30 km/h jusqu'à destination."
@@ -771,8 +771,8 @@ const QUESTIONS_PARTIE_4 = [
     id: "A4Q060",
     theme: 4,
     type: "qcm",
-    source: "A 43.01",
-    question: "Après un incident de frein en pleine voie, le pourcentage de masse freinée restante est inférieur au freinage de dérive nécessaire. Quelle mesure doit être prise ?",
+    source: "A 43.01 / B 40.31",
+    question: "Après un incident de frein en pleine voie sur un mouvement de manœuvre non guidé, le pourcentage de masse freinée restante est inférieur au freinage de dérive nécessaire. Quelle mesure doit être prise ?",
     choices: [
       "Demander le secours.",
       "Reprendre la marche à 20 km/h jusqu'à la première gare."
@@ -811,10 +811,10 @@ const QUESTIONS_PARTIE_4 = [
   theme: 4,
   type: "qcm",
   source: "A 43.01",
-  question: "Après incident de frein en gare, un agent-formation est présent. Le mouvement de manœuvre non guidé est composé de matériel ordinaire. Qui détermine les nouvelles conditions de freinage communiquées au conducteur ?",
+  question: "Après incident de frein en gare sur un mouvement de manœuvre non guidé composé de matériel ordinaire, un agent-formation est présent. Comment sont déterminées et communiquées les conditions de reprise ?",
   choices: [
-    "Elles sont traitées comme avant départ, avec avis écrit de la vitesse à ne pas dépasser.",
-    "Le conducteur applique directement le contrôle du freinage de dérive prévu pour l'absence d'agent-formation."
+    "Comme avant départ : le conducteur reçoit par écrit l’avis de la vitesse à ne pas dépasser.",
+    "Le conducteur applique directement la vérification du freinage de dérive prévue en l’absence d’agent-formation."
   ],
   correct: 0
 },
@@ -823,8 +823,8 @@ const QUESTIONS_PARTIE_4 = [
   id: "A4Q064",
   theme: 4,
   type: "qcm",
-  source: "A 43.01",
-  question: "Après incident de frein en pleine voie, le pourcentage de masse freinée restante est au moins égal au freinage de dérive. Faut-il tenir compte de la répartition du freinage de dérive ?",
+  source: "A 43.01 / A 41.03",
+  question: "Après incident de frein en pleine voie sur un mouvement de manœuvre non guidé, lorsqu’on vérifie la masse freinée restante par rapport au freinage de dérive nécessaire, faut-il tenir compte de la répartition de celui-ci ?",
   choices: [
     "Oui, sa répartition doit rester conforme aux règles normales.",
     "Non."
@@ -837,7 +837,7 @@ const QUESTIONS_PARTIE_4 = [
   theme: 4,
   type: "qcm",
   source: "A 43.01",
-  question: "Après incident de frein, le freinage restant est au moins égal au freinage de dérive. Avant de reprendre à 20 km/h jusqu'à la première gare, quelle opération KVB est prescrite ?",
+  question: "Sur un mouvement de manœuvre non guidé après incident de frein en pleine voie, la masse freinée restante permet la reprise à 20 km/h jusqu’à la première gare. Quelle opération KVB est prescrite avant de reprendre ?",
   choices: [
     "Modifier les paramètres du KVB et valider.",
     "Isoler le KVB jusqu'à la première gare."
@@ -845,17 +845,6 @@ const QUESTIONS_PARTIE_4 = [
   correct: 0
 },
 
-{
-  id: "A4Q066",
-  theme: 4,
-  type: "qcm",
-  source: "A 43.01",
-  question: "Après incident de frein en pleine voie, la masse freinée restante est inférieure au freinage de dérive nécessaire. Quelle conduite tenir ?",
-  choices: [
-    "Reprendre à 20 km/h jusqu'à la première gare.",
-    "Demander le secours."
-  ],
-  correct: 1
-}
+
 
 ];

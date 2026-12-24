@@ -36,7 +36,7 @@ const QUESTIONS_PARTIE_B5 = [
 
   {
     id: "B5Q004", theme: 5, type: "qcm", source: "B 50.01",
-    question: "Une machine HLP remorque un ou plusieurs éléments automoteurs. Cette composition est-elle prévue par B 50.01 ?",
+    question: "Une machine haut-le-pied remorque un ou plusieurs éléments automoteurs. Cette composition est-elle admise pour un haut-le-pied ?",
     choices: [
       "Non, seuls un ou deux véhicules ordinaires peuvent être remorqués par un HLP.",
       "Oui."
@@ -198,7 +198,7 @@ const QUESTIONS_PARTIE_B5 = [
 
   {
     id: "B5Q020", theme: 5, type: "qcm", source: "B 50.02",
-    question: "À la suite d'un incident, le freinage d'un HLP ne satisfait plus aux conditions de B 50.01. Selon quelle logique sa vitesse est-elle redéterminée ?",
+    question: "À la suite d’un incident, le freinage d’un haut-le-pied ne satisfait plus aux conditions normales prévues pour cette catégorie. Selon quelle logique sa vitesse est-elle redéterminée ?",
     choices: [
       "Il est freiné comme un MA 100, MA 90 ou MA 80 selon les conditions de freinage réalisées.",
       "Il est systématiquement freiné comme un MA 80."
@@ -275,13 +275,6 @@ const QUESTIONS_PARTIE_B5 = [
     id: "B5Q027", theme: 5, type: "qcm", source: "B 51.01",
     question: "Sauf disposition plus restrictive du livret de lignes, combien de machines peut comporter au maximum un train de machines ?",
     choices: ["13.", "12."],
-    correct: 0
-  },
-
-  {
-    id: "B5Q028", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Un train de machines comporte 13 machines. Cette composition est-elle admise en l'absence de disposition plus restrictive au livret de lignes ?",
-    choices: ["Oui.", "Non, la limite est de 12 machines."],
     correct: 0
   },
 
@@ -363,8 +356,8 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q037", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Un train de machines est composé de six machines. Quelle catégorie sert de référence à sa vitesse limite ?",
+    id: "B5Q037", theme: 5, type: "qcm", source: "B 51.01 / D 21.04",
+    question: "Les conditions normales de freinage sont satisfaites. Un train de machines est composé de six machines. Quelle catégorie sert de référence à sa vitesse limite ?",
     choices: [
       "ME 100.",
       "MA 90."
@@ -373,8 +366,8 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q038", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Une septième machine est ajoutée à un train de machines qui en comportait six. Quelle conséquence cela entraîne-t-il sur la référence utilisée pour déterminer sa vitesse limite ?",
+    id: "B5Q038", theme: 5, type: "qcm", source: "B 51.01 / D 21.04",
+    question: "Les conditions normales de freinage sont satisfaites. Une septième machine est ajoutée à un train de machines qui en comportait six. Quelle conséquence cela entraîne-t-il sur la référence utilisée pour déterminer sa vitesse limite ?",
     choices: [
       "La référence passe de ME 100 à MA 90.",
       "La référence reste ME 100 jusqu'à 13 machines."
@@ -383,8 +376,8 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q039", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Un train de machines comporte 13 machines. Quelle catégorie sert de référence à sa vitesse limite ?",
+    id: "B5Q039", theme: 5, type: "qcm", source: "B 51.01 / D 21.04",
+    question: "Les conditions normales de freinage sont satisfaites. Un train de machines comporte 13 machines. Quelle catégorie sert de référence à sa vitesse limite ?",
     choices: [
       "MA 90.",
       "MA 100."
@@ -393,8 +386,8 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q040", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Pour un train de machines de 3 à 6 machines, le livret de lignes n'indique aucune vitesse correspondant à l'indice ME 100. Quelle référence doit être utilisée ?",
+    id: "B5Q040", theme: 5, type: "qcm", source: "B 51.01 / D 21.04",
+    question: "Les conditions normales de freinage sont satisfaites. Pour un train de machines de 3 à 6 machines, le livret de lignes n'indique aucune vitesse correspondant à l'indice ME 100. Quelle référence doit être utilisée ?",
     choices: [
       "L'indice de composition inférieur le plus proche.",
       "L'indice MA 90 dans tous les cas."
@@ -403,8 +396,8 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q041", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Pour un train de machines de 7 à 13 machines, le livret de lignes ne donne pas de vitesse correspondant au MA 90. Quelle référence doit être recherchée ?",
+    id: "B5Q041", theme: 5, type: "qcm", source: "B 51.01 / D 21.04",
+    question: "Les conditions normales de freinage sont satisfaites. Pour un train de machines de 7 à 13 machines, le livret de lignes ne donne pas de vitesse correspondant au MA 90. Quelle référence doit être recherchée ?",
     choices: [
       "L'indice de composition inférieur le plus proche.",
       "La vitesse du MA 100."
@@ -430,7 +423,7 @@ const QUESTIONS_PARTIE_B5 = [
 
   {
     id: "B5Q043", theme: 5, type: "qcm", source: "B 51.02",
-    question: "Le freinage d'un train de machines ne peut plus être réalisé dans les conditions de B 51.01. Selon quelles catégories peut-il alors être freiné ?",
+    question: "Le freinage d’un train de machines ne peut plus être réalisé dans les conditions normales prévues pour les ME 100. Selon quelles catégories peut-il alors être freiné ?",
     choices: [
       "MA 100, MA 90 ou MA 80.",
       "ME 100 ou ME 120 uniquement."
@@ -489,21 +482,21 @@ const QUESTIONS_PARTIE_B5 = [
   },
 
   {
-    id: "B5Q049", theme: 5, type: "qcm", source: "B 51.02",
-    question: "Sur une ligne à freinage forfaitaire, les règles normales du train de machines ne sont plus satisfaites. À quelles dispositions renvoie B 51.02 pour déterminer la vitesse après recherche du freinage correspondant ?",
+    id: "B5Q049", theme: 5, type: "qcm", source: "B 51.02 / B 40.22 / B 40.12",
+    question: "Sur une ligne à freinage forfaitaire, après un incident de frein, un train de machines ne satisfait plus aux conditions normales de freinage. Si l’on examine les conditions des MA 100 et qu’elles ne sont pas satisfaites, quelle catégorie est examinée ensuite ?",
     choices: [
-      "À la situation correspondante du MA 100 prévue à B 40.22.",
-      "Aux seules règles HLP de B 50.02."
+      "MA 90.",
+      "MA 80 directement."
     ],
     correct: 0
   },
 
   {
-    id: "B5Q050", theme: 5, type: "qcm", source: "B 51.02",
-    question: "Sur une ligne à freinage d'arrêt et de dérive, les règles normales du train de machines ne sont plus satisfaites. Quelle logique est utilisée pour déterminer la vitesse compatible avec le freinage restant ?",
+    id: "B5Q050", theme: 5, type: "qcm", source: "B 51.02 / B 40.22 / B 40.12 / B 40.02",
+    question: "Après un incident de frein sur une ligne à freinage d’arrêt et de dérive, le freinage normal d’un train de machines ne peut plus être rétabli. En examinant les conditions des MA 100, la masse freinée de dérive nécessaire est réalisée et répartie mais la masse freinée totale est insuffisante. Quelle catégorie faut-il examiner ensuite ?",
     choices: [
-      "Les dispositions correspondantes du MA 100 prévues à B 40.22 sont appliquées.",
-      "Le train est automatiquement limité à la vitesse des MA 80 sans autre vérification."
+      "Les MA 90.",
+      "Les MA 80 directement."
     ],
     correct: 0
   },
@@ -523,41 +516,11 @@ const QUESTIONS_PARTIE_B5 = [
   // =====================================================
 
   {
-    id: "B5Q052", theme: 5, type: "qcm", source: "B 50.01 / B 51.01",
-    question: "Deux machines dont une est en véhicule circulent ensemble sans autre véhicule. Une troisième machine est ajoutée. Quelle modification réglementaire essentielle intervient ?",
-    choices: [
-      "Le groupe passe de HLP à train de machines.",
-      "Il reste HLP mais sa vitesse est limitée à celle des MA 90."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "B5Q053", theme: 5, type: "qcm", source: "B 50.01 / B 51.01",
-    question: "Quelle différence le référentiel établit-il sur ligne à fortes pentes entre une machine HLP non équipée du FAMAD et une machine non équipée du FAMAD incorporée à un train de machines ?",
-    choices: [
-      "La première ne peut pas y circuler ; pour la seconde, sa masse freinée n'est pas prise en compte dans la masse freinée totale.",
-      "Dans les deux cas, seule la masse freinée de la machine est écartée du calcul."
-    ],
-    correct: 0
-  },
-
-  {
     id: "B5Q054", theme: 5, type: "qcm", source: "B 50.01 / B 51.01",
     question: "Un groupe passe de deux à trois machines. Si les règles normales de freinage sont satisfaites, quelle référence de vitesse devient applicable du seul fait de ce changement de composition ?",
     choices: [
       "La référence ME 100 applicable aux trains de machines de 3 à 6 machines.",
       "La référence MA 90 applicable à tous les trains de machines."
-    ],
-    correct: 0
-  },
-
-  {
-    id: "B5Q055", theme: 5, type: "qcm", source: "B 51.01",
-    question: "Un train de machines passe de six à sept machines sans autre modification. Quelle règle de vitesse change ?",
-    choices: [
-      "La référence passe des ME 100 aux MA 90.",
-      "La référence reste celle des ME 100 ; le passage aux MA 90 n'intervient qu'au-delà de 10 machines."
     ],
     correct: 0
   },

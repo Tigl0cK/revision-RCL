@@ -41,25 +41,12 @@ const QUESTIONS_PARTIE_B2 = [
     theme: 2,
     type: "qcm",
     source: "B 20.02",
-    question: "Un élément automoteur équipé d'autocoupleur central intégral et de tampons doit porter secours à un train muni de l'attelage ordinaire. Quelle disposition d'attelage est prévue ?",
+    question: "Un élément Z2 équipé d’autocoupleur central intégral et de tampons doit porter secours, attelé, à un train muni de l’attelage ordinaire. Quelle disposition d’attelage est prévue ?",
     choices: [
       "Montage de l'attelage de secours type « banlieue ».",
       "L'accouplement direct sur l'autocoupleur est admis dès lors que les tampons sont présents."
     ],
     correct: 0
-  },
-
-  {
-    id: "B2Q004",
-    theme: 2,
-    type: "qcm",
-    source: "B 20.02",
-    question: "Un élément automoteur équipé de tampons doit simplement aider au démarrage d'un train. Une pousse non attelée est-elle admise ?",
-    choices: [
-      "Non, le montage de l'attelage de secours est obligatoire dès qu'un effort de pousse est exercé.",
-      "Oui."
-    ],
-    correct: 1
   },
 
   {
@@ -158,10 +145,10 @@ const QUESTIONS_PARTIE_B2 = [
     theme: 2,
     type: "qcm",
     source: "B 20.02",
-    question: "Un matériel en UM porte secours à un train freiné au frein continu voyageurs. Pour une rampe donnée, comment détermine-t-on la capacité de charge remorquable de l'UM ?",
+    question: "Un matériel en UM porte secours à un matériel freiné voyageurs. Pour une rampe donnée, comment déterminer sa capacité de charge remorquable ?",
     choices: [
-      "On retient uniquement la capacité de l'élément de tête.",
-      "On additionne les capacités de charge remorquable de chaque élément constituant l'UM."
+      "Additionner les capacités de chaque élément, même si le total dépasse 1 100 t.",
+      "Additionner les capacités de chaque élément, sans dépasser 1 100 t."
     ],
     correct: 1
   },
@@ -184,7 +171,7 @@ const QUESTIONS_PARTIE_B2 = [
     theme: 2,
     type: "qcm",
     source: "B 20.02",
-    question: "Deux éléments en UM disposent respectivement de capacités de charge remorquable de 450 t et 500 t pour la rampe considérée. Quelle capacité peut être retenue dans le cadre du secours prévu à B 20.02 ?",
+    question: "Deux éléments en UM portent secours à un matériel freiné au frein continu voyageurs. Leurs capacités de charge remorquable pour la rampe considérée sont 450 et 500 t. Quelle capacité peut être retenue ?",
     choices: [
       "500 t, correspondant à l'élément ayant la capacité la plus élevée.",
       "950 t."
@@ -249,7 +236,7 @@ const QUESTIONS_PARTIE_B2 = [
     theme: 2,
     type: "qcm",
     source: "B 20.02",
-    question: "Un train composé d'éléments automoteurs porte secours à un train FRET muni de l'attelage ordinaire, autre qu'une locomotive. La limitation à 30 km/h prévue par B 20.02 s'applique-t-elle ?",
+    question: "Un train composé d’éléments automoteurs équipés d’autocoupleurs centraux intégraux porte secours à un train de marchandises muni de l’attelage ordinaire, autre qu’une locomotive. La limitation à 30 km/h applicable au secours d’un train de voyageurs muni de l’attelage ordinaire concerne-t-elle aussi ce train de marchandises ?",
     choices: [
       "Oui.",
       "Non, elle ne concerne que le secours d'un train de voyageurs."
@@ -358,11 +345,11 @@ const QUESTIONS_PARTIE_B2 = [
     id: "B2Q027",
     theme: 2,
     type: "qcm",
-    source: "B 20.03",
-    question: "Un train automoteur équipé de l'attelage ordinaire porte secours à un train composé uniquement d'une locomotive. La limitation générale à 30 km/h de B 20.03 est-elle formulée pour ce cas ?",
+    source: "B 20.03 / B 20.02 / D 21.04",
+    question: "Pour un train automoteur doté de l’attelage ordinaire, la règle de calcul de la masse à vérifier est-elle identique lorsqu’il fournit le secours et lorsqu’il est secouru ?",
     choices: [
-      "Non, la règle vise le secours avec un train muni de l'attelage ordinaire autre que locomotive.",
-      "Oui, toute opération de secours relevant de B 20.03 est limitée à 30 km/h."
+      "Non : masse du train secouru dans le premier cas ; somme des masses du train secouru et du train secourant dans le second.",
+      "Oui : dans les deux cas seule la masse du train secouru entre dans la comparaison."
     ],
     correct: 0
   },

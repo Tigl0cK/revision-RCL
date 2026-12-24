@@ -675,11 +675,11 @@ const QUESTIONS_PARTIE_3 = [
     "id": "A3Q057",
     "theme": 3,
     "type": "qcm",
-    "source": "A 33.03",
-    "question": "L'action sur le bouton MV inhibe-t-elle toutes les fonctions du KVB pendant 3500 m ?",
+    "source": "A 33.03 / C 31.04",
+    "question": "Lors d’un mouvement de manœuvre nécessitant l’appui sur BP-MV, le KVB contrôle-t-il encore une vitesse maximale et que deviennent les paramètres antérieurement validés ?",
     "choices": [
-      "Non, le contrôle de la vitesse maximale autorisée reste assuré.",
-      "Oui, toutes les fonctions du KVB sont inhibées pendant cette distance."
+      "Oui, contrôle à 30 km/h ; les paramètres validés précédemment sont effacés.",
+      "Oui, contrôle à 30 km/h ; les paramètres validés sont conservés sans nouvelle validation à la fin du mouvement."
     ],
     "correct": 0
   },
@@ -795,11 +795,11 @@ const QUESTIONS_PARTIE_3 = [
     "id": "A3Q067",
     "theme": 3,
     "type": "qcm",
-    "source": "A 33.05",
-    "question": "Après atteinte des 3500 m associés à MV, une nouvelle distance forfaitaire peut-elle être réinitialisée en marche ?",
+    "source": "A 33.05 / C 31.04",
+    "question": "Le mouvement doit dépasser 3 500 m. Quelle différence existe entre un nouvel appui sur MV avant et après l’extinction de l’indication MV ?",
     "choices": [
-      "Non, la nouvelle réinitialisation se fait à l'arrêt.",
-      "Oui, l'appui sur MV en marche initialise directement 3500 m supplémentaires."
+      "Avant extinction, réinitialisation possible en marche ; après extinction, réinitialisation à l’arrêt.",
+      "Dans les deux cas, la réinitialisation doit être effectuée à l’arrêt."
     ],
     "correct": 0
   },
@@ -892,7 +892,7 @@ const QUESTIONS_PARTIE_3 = [
     "theme": 3,
     "type": "qcm",
     "source": "A 33.06",
-    "question": "Dans la situation précédente, un signal de sortie commun situé au-delà des croisements est ouvert. Cela dispense-t-il de l'arrêt avant les croisements ?",
+    "question": "Dans le cas général, à la sortie d’une voie de service appartenant à un groupe de voies convergentes et non commandée par un signal ouvert s’adressant à elle seule, un signal commun au-delà des croisements est ouvert. Dispense-t-il de l’arrêt avant les croisements ?",
     "choices": [
       "Non.",
       "Oui."
@@ -928,7 +928,7 @@ const QUESTIONS_PARTIE_3 = [
     "theme": 3,
     "type": "qcm",
     "source": "A 33.07",
-    "question": "Un refoulement est guidé en phonie. Quelle vitesse ne doit pas être dépassée ?",
+    "question": "Hors incident survenant à un train en ligne, un mouvement de manœuvre guidé de refoulement est guidé en phonie. Quelle vitesse ne doit pas être dépassée ?",
     "choices": [
       "15 km/h.",
       "30 km/h."
@@ -940,7 +940,7 @@ const QUESTIONS_PARTIE_3 = [
     "theme": 3,
     "type": "qcm",
     "source": "A 33.07",
-    "question": "Un refoulement est guidé par signaux à main. Quelle vitesse ne doit pas être dépassée ?",
+    "question": "Hors incident survenant à un train en ligne, un mouvement de manœuvre guidé de refoulement est guidé par signaux à main. Quelle vitesse ne doit pas être dépassée ?",
     "choices": [
       "15 km/h.",
       "30 km/h."
@@ -976,7 +976,7 @@ const QUESTIONS_PARTIE_3 = [
     "theme": 3,
     "type": "qcm",
     "source": "A 33.07",
-    "question": "En guidage par phonie, à quel intervalle maximal les ordres doivent-ils être répétés ?",
+    "question": "En guidage de refoulement par phonie, hors cas de débranchement dans un triage, à quel intervalle maximal les ordres doivent-ils être répétés ?",
     "choices": [
       "Deux secondes.",
       "Cinq secondes."
@@ -1083,11 +1083,11 @@ const QUESTIONS_PARTIE_3 = [
     "id": "A3Q091",
     "theme": 3,
     "type": "qcm",
-    "source": "A 35.03",
-    "question": "Après une mise hors tension caténaire en manœuvre guidée, la vérification des pantographes est-elle effectuée depuis la cabine ?",
+    "source": "A 35.03 / F 40.02 / E 11.02",
+    "question": "Après arrêt d’urgence pour mise hors tension en manœuvre guidée, où la vérification des pantographes en service doit-elle être réalisée, en respectant les règles de sécurité du personnel ?",
     "choices": [
-      "Non, le référentiel prévoit une vérification depuis le sol de leur contact avec la caténaire et de leur état.",
-      "Oui, le conducteur ne descend pas avant d'avoir reçu les instructions du chef de la manœuvre."
+      "Depuis le sol, en vérifiant leur contact avec la caténaire et leur état.",
+      "Uniquement depuis la cabine, la vérification depuis le sol ne concernant que les trains en ligne."
     ],
     "correct": 0
   },
@@ -1165,19 +1165,6 @@ const QUESTIONS_PARTIE_3 = [
     "Pour lui permettre notamment d'apprécier la distance disponible pour s'arrêter compte tenu de la rame et de son freinage."
   ],
   correct: 1
-},
-
-{
-  id: "A3Q098",
-  theme: 3,
-  type: "qcm",
-  source: "A 33.01",
-  question: "Une manœuvre est effectuée en tête d'un train comportant une machine de pousse. Quand le conducteur de la pousse peut-il pousser le train ?",
-  choices: [
-    "Après avoir été informé que le mouvement de manœuvre guidé est terminé.",
-    "Dès qu'il a été avisé du début de la manœuvre."
-  ],
-  correct: 0
 },
 
 {

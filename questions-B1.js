@@ -156,8 +156,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q012",
     theme: 1,
     type: "qcm",
-    source: "B 10.02",
-    question: "Pour bénéficier de la dispense particulière de bulletin de freinage prévue pour certains mouvements de manœuvre non guidés, leur parcours maximal est de :",
+    source: "B 10.02 / A 41.02",
+    question: "Un mouvement de manœuvre non guidé a pour origine ou destination un établissement désigné au paragraphe 5.2 du livret de lignes. Les conditions particulières de freinage permettant la simplification du renseignement du conducteur sont satisfaites. Quel est le parcours maximal autorisé pour bénéficier de cette disposition ?",
     choices: [
       "10 km.",
       "15 km."
@@ -170,7 +170,7 @@ const QUESTIONS_PARTIE_B1 = [
     theme: 1,
     type: "qcm",
     source: "B 10.02",
-    question: "Un mouvement de manœuvre non guidé bénéficiant de la disposition particulière des parcours de 15 km est freiné au régime M ou G. Chaque véhicule doit présenter au minimum le pourcentage de freinage nécessaire :",
+    question: "Un mouvement de manœuvre non guidé parcourt au maximum 15 km, au départ ou à destination d’un établissement désigné au paragraphe 5.2 du livret de lignes. Tous ses véhicules sont freinés au régime M ou G. À quel type de train correspond le pourcentage minimal de freinage à réaliser sur chaque véhicule pour bénéficier du renseignement simplifié du conducteur ?",
     choices: [
       "Aux trains MA 80.",
       "Aux trains ME 100."
@@ -182,8 +182,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q014",
     theme: 1,
     type: "qcm",
-    source: "B 10.02",
-    question: "Le même mouvement de manœuvre non guidé est entièrement freiné au régime V ou P. Chaque véhicule doit présenter au minimum le pourcentage nécessaire :",
+    source: "B 10.02 / A 41.02",
+    question: "Un mouvement de manœuvre non guidé parcourt au maximum 15 km, au départ ou à destination d’un établissement désigné au paragraphe 5.2 du livret de lignes. Tous ses véhicules sont freinés au régime V ou P. À quel type de train correspond le pourcentage minimal de freinage à réaliser sur chaque véhicule pour bénéficier du renseignement simplifié du conducteur ?",
     choices: [
       "Aux trains MA 80.",
       "Aux trains ME 100."
@@ -196,10 +196,10 @@ const QUESTIONS_PARTIE_B1 = [
     theme: 1,
     type: "qcm",
     source: "B 10.02",
-    question: "Dans le cas particulier permettant de considérer un mouvement de manœuvre non guidé comme MA 80 ou ME 100, tous ses véhicules doivent-ils être freinés ?",
+    question: "Pour bénéficier des dispositions permettant de considérer un mouvement de manœuvre non guidé de 15 km au maximum, desservant un établissement désigné au paragraphe 5.2 du livret de lignes, comme un MA 80 ou un ME 100, le respect du pourcentage minimal de freinage est-il suffisant si certains véhicules ne sont pas freinés ?",
     choices: [
-      "Oui.",
-      "Non, le respect de la masse freinée globale suffit."
+      "Non, tous les véhicules doivent être freinés.",
+      "Oui, le respect de la masse freinée globale suffit."
     ],
     correct: 0
   },
@@ -209,7 +209,7 @@ const QUESTIONS_PARTIE_B1 = [
     theme: 1,
     type: "qcm",
     source: "B 10.02",
-    question: "Les conditions permettant d'appliquer à un mouvement de manœuvre non guidé la disposition simplifiée MA 80 ou ME 100 ne peuvent pas être respectées. Quelle règle s'applique ?",
+    question: "Un mouvement de manœuvre non guidé de 15 km au maximum dessert un établissement désigné au paragraphe 5.2 du livret de lignes. Les conditions de freinage par véhicule permettant le renseignement simplifié du conducteur ne sont pas satisfaites. Comment doit-il être freiné et comment le conducteur est-il renseigné ?",
     choices: [
       "Il est limité à 30 km/h sans autre calcul.",
       "Il doit être freiné à la masse et le conducteur renseigné au moyen d'un bulletin de freinage."
@@ -317,8 +317,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q024",
     theme: 1,
     type: "qcm",
-    source: "B 10.03",
-    question: "En traction électrique, lors d'un secours ou d'un détournement, le nombre maximal de machines en tête dépasse celui prescrit. Pour déterminer la vitesse, quelle référence est utilisée en premier lieu ?",
+    source: "B 10.03 / D 21.04",
+    question: "En traction électrique, lors d’un secours ou d’un détournement d’un train de messageries, le nombre de machines en tête dépasse le nombre prescrit. Pour déterminer la vitesse liée à ce dépassement, quelle référence est utilisée en premier lieu ?",
     choices: [
       "L'indice immédiatement inférieur, dans tous les cas.",
       "La vitesse indiquée au livret de lignes pour l'indice ou le code autorisant ce nombre de machines."
@@ -330,8 +330,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q025",
     theme: 1,
     type: "qcm",
-    source: "B 10.03",
-    question: "En traction électrique, le nombre de machines en tête dépasse celui prescrit et aucune vitesse correspondant à ce nombre n'est prévue pour l'indice ou le code considéré. Quelle référence retenir ?",
+    source: "B 10.03 / D 21.04",
+    question: "En traction électrique, lors d’un secours ou d’un détournement d’un train de messageries, le nombre de machines en tête dépasse les valeurs prescrites. À défaut d’indice ou de code prévu pour ce nombre, quelle référence retenir ?",
     choices: [
       "L'indice ou le code de composition inférieur le plus proche.",
       "La vitesse de l'engin moteur le plus restrictif, sans autre disposition."
@@ -343,8 +343,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q026",
     theme: 1,
     type: "qcm",
-    source: "B 10.03",
-    question: "Le dépassement du nombre prescrit de machines en traction entraîne-t-il cette limitation de vitesse pour un train de marchandises ?",
+    source: "B 10.03 / B 60.04",
+    question: "En traction électrique, en cas de secours ou de détournement d’un train de marchandises, le nombre de machines en tête dépasse la valeur prescrite. Ce seul dépassement impose-t-il de retenir la vitesse de l’indice ou du code de composition autorisant ce nombre de machines, comme pour les autres catégories de trains ?",
     choices: [
       "Oui, comme pour les autres trains.",
       "Non, mais le nombre de machines en traction dans le train doit être mentionné sur le bulletin de freinage."
@@ -413,8 +413,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q031",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Pour un ME 100 ou ME 120 de 800 tonnes exactement, sur quelle position est placé le changement de régime de frein de la machine de remorque ?",
+    source: "B 10.04 / B 30.01 / B 30.11",
+    question: "Un ME 100 ou ME 120 non freiné suivant le principe de la locomotive longue présente une masse remorquée exactement égale à 800 t. Quel régime est appliqué à la machine de remorque ?",
     choices: [
       "V.",
       "M."
@@ -439,8 +439,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q033",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Pour qu'un freinage normal soit réalisé, le fonctionnement du frein continu est notamment exigé :",
+    source: "B 10.04 / A 41.03",
+    question: "Dans le cas général du freinage normal d’un train de messageries ou de marchandises, sur quels véhicules le frein continu doit-il notamment fonctionner ?",
     choices: [
       "Sur le premier et le dernier véhicule.",
       "Sur le premier véhicule seulement, la masse freinée globale couvrant le reste."
@@ -478,11 +478,11 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q036",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Dans un train de marchandises, la somme des masses freinées des véhicules au frein continu voyageurs peut atteindre, sans disposition supplémentaire :",
+    source: "B 10.04 / B 40.01",
+    question: "Pour un train de marchandises freiné au régime marchandises comportant certains véhicules freinés voyageurs, quel plafond s’applique à la somme de leurs masses freinées voyageurs ?",
     choices: [
-      "150 tonnes.",
-      "200 tonnes."
+      "150 tonnes, avec mention de la masse freinée voyageurs au bulletin de freinage.",
+      "200 tonnes, avec mention de la masse freinée voyageurs au bulletin de freinage."
     ],
     correct: 1
   },
@@ -491,8 +491,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q037",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Dans un train de marchandises, la masse freinée au frein continu voyageurs dépasse 200 tonnes. Que faire des véhicules supplémentaires ne comportant que ce régime ?",
+    source: "B 10.04 / B 40.01",
+    question: "Un train de marchandises freiné au régime marchandises atteint 200 t de masse freinée voyageurs. Que faire du frein des autres véhicules ne comportant que le régime voyageurs ?",
     choices: [
       "Isoler leur frein et les étiqueter en conséquence.",
       "Les maintenir freinés et limiter le train à la vitesse des MA 80."
@@ -504,8 +504,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q038",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Sur une ligne désignée à fortes pentes, comment est traitée la masse freinée d'une machine non équipée du FAMAD ?",
+    source: "B 10.04 / A 50.01 / B 50.01",
+    question: "Sur une ligne désignée à fortes pentes, dans un train de marchandises comportant une machine non équipée du FAMAD, comment est traitée sa masse freinée ?",
     choices: [
       "Elle est prise en compte uniquement pour le freinage d'arrêt.",
       "Elle n'est pas prise en compte pour déterminer la masse freinée totale du train."
@@ -548,8 +548,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q041",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Dans le principe de la Locomotive Longue, combien de premiers véhicules remorqués derrière la ou les machines de remorque doivent être freinés au régime marchandises ?",
+    source: "B 10.04 / D 21.02 / D 22.03",
+    question: "Dans le décompte initial de la locomotive longue, combien de premières positions de véhicules remorqués sont concernées par le régime marchandises, en comptant les locomotives en véhicule ?",
     choices: [
       "5, machines en véhicule comprises.",
       "5, sans compter les machines en véhicule."
@@ -561,8 +561,8 @@ const QUESTIONS_PARTIE_B1 = [
     id: "B1Q042",
     theme: 1,
     type: "qcm",
-    source: "B 10.04",
-    question: "Parmi les cinq premiers véhicules d'un train freiné suivant le principe de la Locomotive Longue, l'un d'eux ne peut pas être freiné au régime marchandises. Quelle disposition est prévue ?",
+    source: "B 10.04 / D 21.02 / B 30.01",
+    question: "Le troisième véhicule remorqué d’un train freiné suivant le principe de la locomotive longue ne peut pas être freiné au régime marchandises. Quelle disposition est prévue ?",
     choices: [
       "Il est maintenu au régime voyageurs et le véhicule suivant est placé au régime marchandises.",
       "Son frein est isolé."
@@ -601,7 +601,7 @@ const QUESTIONS_PARTIE_B1 = [
     theme: 1,
     type: "qcm",
     source: "B 10.04",
-    question: "Le cinquième véhicule d'une Locomotive Longue est un wagon double. Combien de véhicules sont finalement freinés au régime marchandises ?",
+    question: "Les quatre premières positions d’une locomotive longue sont effectivement freinées au régime marchandises. La cinquième est occupée par un wagon double dont le frein est en service sur G. Selon le décompte réglementaire, combien de véhicules sont alors freinés à ce régime ?",
     choices: [
       "6.",
       "5, le second plateau étant considéré hors des cinq premiers."
