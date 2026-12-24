@@ -84,13 +84,13 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q008",
     theme: 3,
-    question: "Un tableau lumineux normalement susceptible d'être présenté est rencontré éteint. Quelle règle générale s'applique ?",
+    question: "Un tableau lumineux autre qu’un TIV à distance et dont l’extinction n’est pas prévue en situation normale est rencontré éteint. Comment doit-il être considéré ?",
     choices: [
       "Le considérer comme fermé.",
       "Le considérer comme non présenté."
     ],
     correct: 0,
-    source: "F 30.01"
+    source: "F 30.01 / A 10.01"
   },
   {
     id: "F3Q009",
@@ -401,7 +401,7 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q035",
     theme: 3,
-    question: "Après l'attente prévue devant un sémaphore de BAPR fermé sans possibilité de se faire reconnaître, quelle action précède son franchissement ?",
+    question: "Arrêté devant un sémaphore de BAPR fermé, le conducteur ne peut se faire reconnaître et aucune consigne n’est affichée. Après 15 minutes décomptées depuis l’arrêt, quelle action précède le franchissement ?",
     choices: [
       "Appuyer sur le ou les boutons FC.",
       "Réarmer systématiquement la répétition des signaux."
@@ -445,7 +445,7 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q039",
     theme: 3,
-    question: "Au signal d'entrée du canton suivant, le conducteur reste dans l'impossibilité de se faire reconnaître après avoir appliqué la procédure BAPR. Quelle suite est prévue ?",
+    question: "Après avoir franchi un sémaphore de BAPR fermé sans pouvoir se faire reconnaître, en l’absence de consigne et après l’attente réglementaire, le conducteur s’arrête au signal d’entrée du canton suivant. Ce signal est ouvert mais il reste impossible de se faire reconnaître. Quelle suite est prévue ?",
     choices: [
       "Reprendre la marche et rendre compte à la première gare d'arrêt normal ou accidentel.",
       "Rester arrêté jusqu'à établissement d'une communication."
@@ -532,13 +532,13 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q046",
     theme: 3,
-    question: "Dans la même situation, la gare ne comporte aucun signal de sortie. Quelle condition est requise pour repartir ?",
+    question: "Un freinage d’urgence avec clignotement de FC du KVB survient à la sortie d’une gare donnant accès à une ligne à voie unique ou à voie banalisée. La gare ne comporte aucun signal de sortie. Après protection et avis, quelle condition est requise pour reprendre la marche ?",
     choices: [
       "Un ordre verbal de pénétrer en canton occupé.",
       "Recevoir l'AuM d'un agent du SGC puis reprendre en respectant la règle de l'arrêt accidentel."
     ],
     correct: 1,
-    source: "F 31.01"
+    source: "F 31.01 / D 13.04 / D 13.05"
   },
   {
     id: "F3Q047",
@@ -674,13 +674,13 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q058",
     theme: 3,
-    question: "L'indication « 00 », « 00 » ou « 000 » apparaît inopinément. Quelle conduite générale est imposée ?",
+    question: "L’indication « 00 » ou « 000 » du KVB apparaît inopinément. Quelle conduite générale est imposée, indépendamment de la restriction particulière liée à « 000 » ?",
     choices: [
       "S'arrêter immédiatement et appliquer le guide de dépannage.",
       "Se mettre aussitôt que possible en marche à vue jusqu'au franchissement du signal d'entrée du canton suivant."
     ],
     correct: 1,
-    source: "F 31.03"
+    source: "F 31.03 / C 31.01"
   },
   {
     id: "F3Q059",
@@ -740,10 +740,10 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q064",
     theme: 3,
-    question: "Après dégagement d'une LTV, l'indication L reste présente au-delà d'au moins 4500 m à partir du tableau blanc. Quelle suite s'applique ?",
+    question: "Après dégagement d’une limitation temporaire de vitesse, l’indication L reste présente après avoir parcouru 4500 m à partir du tableau blanc circulaire ou du tableau blanc à flèche verticale noire. Quelle suite s’applique ?",
     choices: [
       "Maintenir uniquement le taux de la LTV jusqu'à extinction.",
-      "S'arrêter au plus tard 80 km après constatation de l'anomalie et appliquer le guide de dépannage."
+      "Continuer à observer le taux de la limitation, s’arrêter au plus tard 80 km après constatation de l’anomalie et appliquer le guide de dépannage."
     ],
     correct: 1,
     source: "F 31.03"
@@ -828,18 +828,18 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q072",
     theme: 3,
-    question: "Après une prise en charge KVB sans FC ayant provoqué l'arrêt, les paramètres affichés sont incorrects. Quelle action est prévue ?",
+    question: "Une prise en charge KVB sans FC a provoqué l’arrêt, sans excès de vitesse ni décélération insuffisante. Le conducteur constate que les paramètres affichés sont incorrects. Quelle action est prévue ?",
     choices: [
       "Appliquer obligatoirement le guide de dépannage avant toute correction.",
       "Afficher les valeurs correctes."
     ],
     correct: 1,
-    source: "F 31.03"
+    source: "F 31.03 / C 31.03"
   },
   {
     id: "F3Q073",
     theme: 3,
-    question: "Une anomalie KVB sans FC n'a pas provoqué l'arrêt. Quelle règle d'arrêt s'applique ?",
+    question: "Une indication de survitesse anormale du KVB, sans apparition de FC, n’a pas provoqué l’arrêt. Quelle règle d’arrêt pour dépannage s’applique ?",
     choices: [
       "S'arrêter au plus tard 80 km après constatation de l'anomalie puis appliquer le guide de dépannage.",
       "Poursuivre jusqu'à la première gare d'arrêt normal, quelle que soit sa distance."
@@ -877,13 +877,13 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q076",
     theme: 3,
-    question: "Une anomalie KVB est identifiée comme un dérangement des installations au sol. Faut-il annoter le carnet de bord au titre de F31.04 ?",
+    question: "Une anomalie KVB est identifiée comme un dérangement des installations au sol. Faut-il annoter le carnet de bord de l’engin moteur pour cette anomalie ?",
     choices: [
       "Oui, toute anomalie KVB doit être inscrite au carnet de bord.",
       "Non, le carnet de bord n'est pas annoté en cas de dérangement des installations au sol."
     ],
     correct: 1,
-    source: "F 31.04"
+    source: "F 31.04 / E 25.02"
   },
   {
     id: "F3Q077",
@@ -970,24 +970,24 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q084",
     theme: 3,
-    question: "La même anomalie survient à la sortie d'une gare de VU ne comportant pas de signal de sortie. Comment l'AuM est-elle reçue ?",
+    question: "Une répétition inopinée « signal fermé » se produit à la sortie d’une gare de voie unique ne comportant pas de signal de sortie. Après arrêt d’urgence, protection et avis, sous quelle forme l’AuM doit-elle être reçue ?",
     choices: [
       "Elle est réputée acquise après signalement de l'anomalie.",
       "Directement sous forme manuelle, par écrit ou par dépêche."
     ],
     correct: 1,
-    source: "F 32.01"
+    source: "F 32.01 / D 13.04"
   },
   {
     id: "F3Q085",
     theme: 3,
-    question: "Une anomalie isolée de répétition imposant l'arrêt d'urgence se produit hors du cas particulier d'une sortie de gare vers VU ou voie banalisée. Quelle reprise est prévue ?",
+    question: "Sur une ligne à double voie, l’indication sonore « signal fermé » se déclenche au franchissement d’un signal ouvert. Après l’arrêt d’urgence, quelle reprise est prévue ?",
     choices: [
       "Repartir en marche à vue sur au moins la DCO à partir du point d'arrêt, puis respecter la règle de l'arrêt accidentel.",
       "Repartir en marche à vue jusqu'au prochain signal de cantonnement uniquement."
     ],
     correct: 0,
-    source: "F 32.01"
+    source: "F 32.01 / D 13.05 / C 32.02"
   },
   {
     id: "F3Q086",
@@ -1003,10 +1003,10 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q087",
     theme: 3,
-    question: "Le conducteur perçoit une deuxième anomalie de répétition de même nature. Quelle conséquence en tire-t-il pour cette indication ?",
+    question: "Le conducteur perçoit une deuxième anomalie de répétition de même nature. À partir de quand ne tient-il plus compte de ces anomalies ?",
     choices: [
-      "Il considère la répétition de l'engin moteur en dérangement pour cette indication.",
-      "Il continue à traiter chaque nouvelle occurrence comme une anomalie isolée."
+      "Après avoir appliqué les prescriptions concernant cette deuxième anomalie, il considère la répétition en dérangement pour cette indication et ignore les nouvelles anomalies de même nature.",
+      "Dès la deuxième anomalie, il n’applique plus les prescriptions concernant cette indication."
     ],
     correct: 0,
     source: "F 32.01"
@@ -1041,13 +1041,13 @@ const QUESTIONS_PARTIE_F3 = [
   {
     id: "F3Q090",
     theme: 3,
-    question: "Sur une ligne à signalisation au sol, le KVB et le DAAT sont tous deux isolés, mais la répétition des signaux reste disponible. Quelle prescription particulière F33.01 impose-t-elle pour la poursuite ?",
+    question: "Sur une ligne à signalisation au sol, après application du guide de dépannage et autorisation de poursuivre, le KVB et le DAAT sont isolés mais la répétition des signaux reste disponible. Quelle conduite est prescrite pour cette combinaison ?",
     choices: [
-      "Limiter la vitesse et se faire assister par un agent.",
-      "Poursuivre la marche."
+      "Appliquer systématiquement une restriction de vitesse spécifique et se faire assister par un agent.",
+      "Poursuivre la marche et signaler l’anomalie selon les dispositions prévues."
     ],
     correct: 1,
-    source: "F 33.01"
+    source: "F 33.01 / F 50.01"
   }
 
 ];

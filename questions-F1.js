@@ -17,13 +17,13 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q002",
     theme: 1,
-    question: "Lors du sondage effectué à la suite d'une résistance anormale à l'avancement, une fuite CG est constatée. Quelle procédure devient applicable ?",
+    question: "À la suite d’une résistance anormale à l’avancement, le sondage du frein met en évidence une chute de pression dans la CG caractérisant une fuite. Quel traitement faut-il engager ?",
     choices: [
-      "La procédure de visite complète prévue en F10.01 est poursuivie avant toute autre action.",
-      "Les mesures immédiates prévues en F21.02 pour une chute de pression dans la CG sont appliquées."
+      "Le traitement réservé à la résistance à l’avancement sans fuite CG, avec réalimentation préalable et observation du train.",
+      "Les mesures immédiates relatives à une chute de pression dans la CG."
     ],
     correct: 1,
-    source: "F 10.01"
+    source: "F 10.01 / F 21.02"
   },
   {
     id: "F1Q003",
@@ -83,13 +83,13 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q008",
     theme: 1,
-    question: "La visite complète consécutive à une résistance anormale ne révèle aucune anomalie. Quelle conduite prévoit F10.01 ?",
+    question: "Après une résistance anormale à l’avancement sans fuite CG ni présomption de déraillement, la visite jusqu’à la signalisation d’arrière n’a révélé aucune anomalie. Quelle conduite est prévue ?",
     choices: [
       "Demander systématiquement l'autorisation du SGC avant toute remise en mouvement.",
       "Reprendre la marche en surveillant le train."
     ],
     correct: 1,
-    source: "F 10.01"
+    source: "F 10.01 / F 10.02"
   },
 
   // ============================================================
@@ -99,24 +99,24 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q009",
     theme: 1,
-    question: "Sur ligne conventionnelle, un choc ou mouvement anormal paraît provenir de la caténaire. F10.02 constitue-t-il à lui seul la procédure à appliquer ?",
+    question: "Sur ligne conventionnelle, un choc ou mouvement anormal paraît provenir de la caténaire. Le simple traitement d’un choc ou mouvement anormal suffit-il ?",
     choices: [
       "Non. Les dispositions relatives à l'avarie à la caténaire ou au choc à la toiture doivent être appliquées.",
       "Oui. L'origine caténaire ne modifie pas la procédure tant qu'aucun dommage n'est visible."
     ],
     correct: 0,
-    source: "F 10.02"
+    source: "F 10.02 / F 40.04"
   },
   {
     id: "F1Q010",
     theme: 1,
-    question: "Le conducteur ressent un choc résultant apparemment d'un engagement de gabarit lors du croisement d'un autre train. Quelle particularité s'applique ?",
+    question: "Un conducteur ressent un choc paraissant résulter d’un engagement de gabarit lors du croisement d’un autre train. Le traitement du choc ou mouvement anormal dispense-t-il d’appliquer les mesures relatives au train circulant dans des conditions dangereuses ?",
     choices: [
-      "Seules les mesures de F10.02 sont applicables jusqu'à identification certaine de l'origine.",
-      "Outre les mesures de F10.02, les dispositions relatives au train circulant dans des conditions dangereuses doivent également être appliquées."
+      "Oui, ces mesures ne sont applicables qu’après confirmation de l’avarie du train croisé.",
+      "Non, les mesures relatives au train circulant dans des conditions dangereuses s’ajoutent au traitement du choc ou mouvement anormal."
     ],
     correct: 1,
-    source: "F 10.02"
+    source: "F 10.02 / F 43.05"
   },
   {
     id: "F1Q011",
@@ -132,24 +132,24 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q012",
     theme: 1,
-    question: "Une voie principale voisine présente un danger provenant d'un heurt. Quelle mesure prévoit F10.02 ?",
+    question: "Après un heurt, le conducteur constate qu’une voie principale voisine présente également un danger. Quelle protection du point dangereux est prévue ?",
     choices: [
       "Attendre l'assurance du SGC avant de prendre toute mesure de protection.",
       "Protéger le point dangereux comme un obstacle."
     ],
     correct: 1,
-    source: "F 10.02"
+    source: "F 10.02 / F 43.01"
   },
   {
     id: "F1Q013",
     theme: 1,
-    question: "Après un choc ou mouvement anormal, la préparation de la visite impose-t-elle systématiquement une demande PERS ?",
+    question: "Après un choc ou mouvement anormal, le conducteur doit préparer une visite. La demande PERS est-elle systématiquement prescrite quelle que soit la configuration des lieux ?",
     choices: [
-      "Non. La demande de protection du personnel PERS est réalisée si nécessaire en fonction de la situation rencontrée.",
-      "Oui, dès lors que le conducteur doit descendre de son engin moteur en pleine voie."
+      "Non, elle est réalisée si nécessaire en fonction de la situation, en respectant les règles de protection du personnel.",
+      "Oui, la demande PERS est imposée pour toute visite en pleine voie, même si les conditions réglementaires de sécurité sont déjà réunies."
     ],
     correct: 0,
-    source: "F 10.02"
+    source: "F 10.02 / E 11.01 / E 11.07"
   },
   {
     id: "F1Q014",
@@ -209,13 +209,13 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q019",
     theme: 1,
-    question: "En BA sans compteur d'essieux avec barre de court-circuit opérante, la défectuosité de voie n'est pas visible mais présente un risque de déraillement. Quelle mesure complémentaire est prévue ?",
+    question: "En BA sans compteurs d’essieux sur une section où la barre de court-circuit est opérante, le conducteur la place à la suite d’une anomalie de voie. La défectuosité n’est pas visible et présente un risque de déraillement. Quelle mesure complémentaire est prévue ?",
     choices: [
       "Repérer le point dangereux avec un signal d'arrêt à main.",
       "Maintenir obligatoirement le train à l'arrêt jusqu'à l'arrivée d'un agent de maintenance."
     ],
     correct: 0,
-    source: "F 10.02"
+    source: "F 10.02 / A 60.01"
   },
   {
     id: "F1Q020",
@@ -319,13 +319,13 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q029",
     theme: 1,
-    question: "Une anomalie ayant affecté le matériel doit être signalée. Quel support F10.02 prévoit-il selon la nature du matériel concerné ?",
+    question: "À la suite d’un choc ou mouvement anormal ayant affecté le matériel roulant, sur quel support doit être signalé l’incident selon qu’il s’agit d’un véhicule remorqué ou d’un engin moteur ?",
     choices: [
       "Le carnet d'étiquettes IN, ou le carnet de bord lorsqu'il s'agit d'un engin moteur.",
       "Uniquement le bulletin de service, quelle que soit la nature du matériel."
     ],
     correct: 0,
-    source: "F 10.02"
+    source: "F 10.02 / E 22.09 / E 22.05"
   },
   {
     id: "F1Q030",
@@ -346,29 +346,29 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q031",
     theme: 1,
-    question: "Pour un arrêt de courte durée, le conducteur reste en cabine ou ne s'éloigne pas. Quelle immobilisation est prévue ?",
+    question: "Hors visite à la suite d’une fuite CG, du signalement d’un blocage ou d’une boîte chaude, un arrêt est de courte durée et le conducteur reste en cabine ou ne s’éloigne pas. Quelle immobilisation est prévue ?",
     choices: [
       "Traction coupée, inverseur à zéro et dépression de 1,5 bar à la CG ; NEUTRE en cas d'abandon momentané du poste.",
       "Vidange complète de la CG et mise en place systématique des cales antidérive."
     ],
     correct: 0,
-    source: "F 10.03"
+    source: "F 10.03 / D 22.08"
   },
   {
     id: "F1Q032",
     theme: 1,
-    question: "Lors d'un arrêt de courte durée, le conducteur s'éloigne à moins de 100 mètres pour une opération sur le terrain. Quelle mesure distingue notamment cette situation du cas où il ne s'éloigne pas ?",
+    question: "Hors visite après fuite CG, signalement d’un blocage ou boîte chaude, le conducteur s’éloigne à moins de 100 mètres lors d’un arrêt de courte durée pour une opération sur le terrain. Quelle mesure distingue cette situation du cas où il ne s’éloigne pas ?",
     choices: [
       "La CG reste uniquement en dépression de 1,5 bar afin de pouvoir repartir rapidement.",
       "Après la dépression de 1,5 bar et la commande NEUTRE, il enfonce le bouton-poussoir d'urgence ou vidange complètement la CG."
     ],
     correct: 1,
-    source: "F 10.03"
+    source: "F 10.03 / D 22.08"
   },
   {
     id: "F1Q033",
     theme: 1,
-    question: "Le conducteur reste sur le train et peut alimenter la CG, hors cas d'insuffisance de freinage. Quelle mesure d'immobilisation est prévue ?",
+    question: "Hors visite à la suite d’une fuite CG, du signalement d’un blocage ou d’une boîte chaude, le conducteur reste sur le train et peut alimenter la CG, sans insuffisance de freinage. Quelle mesure d’immobilisation est prévue ?",
     choices: [
       "Effectuer une dépression de 1,5 bar à la CG et surveiller le maintien du serrage.",
       "Vidanger complètement la CG et serrer obligatoirement les freins d'immobilisation des véhicules."
@@ -423,24 +423,24 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q038",
     theme: 1,
-    question: "Lorsqu'un train doit être abandonné en pleine voie sans engin moteur de remorque, dans quel cas F10.03 interdit-il d'abandonner une partie du train ?",
+    question: "Le conducteur envisage d’abandonner une partie du train en pleine voie sans engin moteur de remorque. Dans quel cas est-il interdit de le faire ?",
     choices: [
       "Lorsque le train comporte des véhicules freinés au régime marchandises.",
       "Lorsque le secours a été demandé pour insuffisance de freinage."
     ],
     correct: 1,
-    source: "F 10.03"
+    source: "F 10.03 / F 22.02"
   },
   {
     id: "F1Q039",
     theme: 1,
-    question: "Lorsqu'un fractionnement est envisagé avant l'abandon d'une partie du train en pleine voie, quelle condition doit guider ce fractionnement ?",
+    question: "Lorsqu’un fractionnement est envisagé avant l’abandon d’une partie du train en pleine voie, quel objectif de freinage doit être recherché si possible ?",
     choices: [
-      "Chaque partie doit pouvoir circuler, du point de vue du freinage, sans l'assistance d'un engin moteur de secours.",
-      "La partie abandonnée doit obligatoirement comporter au moins la moitié de la masse freinée initiale."
+      "Que chacune des parties puisse circuler sans l’assistance d’un engin moteur de secours du point de vue du freinage.",
+      "Que seule la partie remorquée puisse circuler sans l’assistance d’un engin moteur de secours."
     ],
     correct: 0,
-    source: "F 10.03"
+    source: "F 10.03 / B 40.31 / F 44.04"
   },
   {
     id: "F1Q040",
@@ -467,24 +467,24 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q042",
     theme: 1,
-    question: "Lors d'une visite après fuite CG, blocage ou boîte chaude nécessitant le maintien de la CG alimentée, comment le train est-il notamment immobilisé ?",
+    question: "Pour une visite après fuite CG, signalement d’un blocage ou boîte chaude, la CG doit être alimentée sans utiliser la fonction SURCHARGE. La traction est coupée et l’inverseur à zéro. Hors dispositions particulières des documents techniques, quels moyens d’immobilisation faut-il utiliser ?",
     choices: [
-      "Uniquement par le frein automatique, la pression CG étant suffisante pour assurer le serrage.",
-      "Par le frein direct, complété selon le besoin par frein à main, freins d'immobilisation et cales antidérive."
+      "Frein direct, frein à main des engins moteurs s’il existe et freins d’immobilisation des véhicules en nombre suffisant ; cales antidérive seulement si nécessaire.",
+      "Frein direct, frein à main des engins moteurs s’il existe, cales antidérive, et freins d’immobilisation des véhicules si nécessaire en nombre suffisant."
     ],
     correct: 1,
-    source: "F 10.03"
+    source: "F 10.03 / C 10.02"
   },
   {
     id: "F1Q043",
     theme: 1,
-    question: "Lors d'une visite après fuite CG, la CG n'a pas à être alimentée à la pression de régime et l'engin dispose d'un FIL. Dans quel cadre le FIL peut-il être utilisé selon F10.03 ?",
+    question: "La CG n’a pas à être alimentée à la pression de régime lors d’une visite après fuite CG, signalement d’un blocage ou boîte chaude. Si l’engin dispose d’un FIL, pour quelle visite peut-il être utilisé ?",
     choices: [
       "Seulement pour effectuer la visite du train à la suite d'une fuite CG.",
       "Pour toute visite consécutive à une fuite CG, un blocage ou une boîte chaude."
     ],
     correct: 0,
-    source: "F 10.03"
+    source: "F 10.03 / C 10.02"
   },
   {
     id: "F1Q044",
@@ -500,12 +500,12 @@ const QUESTIONS_PARTIE_F1 = [
   {
     id: "F1Q045",
     theme: 1,
-    question: "Des dispositions particulières d'immobilisation peuvent-elles compléter celles de F10.03 sur certaines lignes ?",
+    question: "Les règles générales d’immobilisation en pleine voie peuvent-elles être complétées par des dispositions particulières propres à certaines lignes ?",
     choices: [
       "Oui. Des mesures particulières peuvent être prévues au paragraphe 5 des livrets de lignes.",
-      "Non. Les règles de F10.03 sont exhaustives et ne peuvent être complétées localement."
+      "Non, les règles générales d’immobilisation ne peuvent être complétées localement."
     ],
     correct: 0,
-    source: "F 10.03"
+    source: "F 10.03 / E 22.01"
   }
 ];

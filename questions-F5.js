@@ -51,13 +51,13 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q005",
     theme: 5,
-    question: "Une anomalie apparaît sur un dispositif de sécurité sans provoquer l'arrêt. L'indication « Voir guide » permet-elle d'attendre systématiquement le point de relais ?",
+    question: "En ligne, pour un dispositif de sécurité autre que la radio, une anomalie n’impose pas l’arrêt immédiat et aucune disposition particulière n’est applicable. L’orientation du dépannage indique « Voir guide » et le guide est consulté à l’arrêt. Peut-on attendre systématiquement le point de relais ?",
     choices: [
       "Non. Le guide doit être appliqué au premier arrêt et au plus tard 80 km après la constatation.",
       "Oui, le point de relais constitue dans tous les cas l'échéance maximale."
     ],
     correct: 0,
-    source: "F 50.01"
+    source: "F 50.01 / F 50.04 / F 50.08 / F 50.09"
   },
   {
     id: "F5Q006",
@@ -73,7 +73,7 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q007",
     theme: 5,
-    question: "Sur un train automoteur équipé du SIE, une page « Voir guide » n'a pas encore été appliquée. Une modification de composition est prévue avant le terminus. Quelle échéance prévaut ?",
+    question: "Sur un train automoteur équipé du SIE, l’application du guide de dépannage peut être différée. Une modification de composition est prévue avant le terminus. Quelle échéance maximale liée à la composition doit être respectée ?",
     choices: [
       "Le guide doit être appliqué avant cette modification de composition.",
       "L'application peut être différée jusqu'au terminus puisque le matériel reste dans le même train."
@@ -243,35 +243,35 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q022",
     theme: 5,
-    question: "Même situation, mais le premier arrêt prévu est à plus de 80 km. Quelle règle s'applique ?",
+    question: "En ligne, une anomalie sur un dispositif de sécurité autre que la radio n’impose pas l’arrêt immédiat et aucune disposition particulière ne s’applique. Le premier arrêt prévu est à plus de 80 km du lieu de constatation. Quelle règle s’applique ?",
     choices: [
       "Le premier arrêt prévu reste prioritaire quelle que soit sa distance.",
-      "Choisir un point d'application du guide situé au plus à 80 km du lieu de constatation."
+      "Choisir un point d’application du guide situé au plus à 80 km du lieu de constatation."
     ],
     correct: 1,
-    source: "F 50.04"
+    source: "F 50.04 / F 50.08 / F 50.09"
   },
   {
     id: "F5Q023",
     theme: 5,
-    question: "Une anomalie d'un dispositif de sécurité est constatée en ligne et la radio sol-trains fonctionne. Le premier arrêt est à plus de 80 km. Comment est déterminé le point d'application du guide ?",
+    question: "En ligne, une anomalie sur un dispositif de sécurité autre que la radio n’impose pas l’arrêt immédiat et le premier arrêt est à plus de 80 km. La radio sol-trains fonctionne. Comment est déterminé le point d’application du guide ?",
     choices: [
       "D'entente avec le régulateur.",
       "Par le conducteur seul, puis le régulateur est avisé après le dépannage."
     ],
     correct: 0,
-    source: "F 50.04"
+    source: "F 50.04 / F 50.09"
   },
   {
     id: "F5Q024",
     theme: 5,
-    question: "Une anomalie autre que sur un dispositif de sécurité ne provoque pas l'arrêt. Quelle destination le conducteur tente-t-il prioritairement d'atteindre ?",
+    question: "Une anomalie autre que sur un dispositif de sécurité ne provoque ni n’exige un arrêt immédiat, et la poursuite ne compromet ni la sécurité ni l’intégrité de l’engin. Quel point le conducteur tente-t-il d’atteindre ?",
     choices: [
       "Le premier point d'arrêt prévu, obligatoirement dans la limite de 80 km.",
       "Le point de relais ou un point d'arrêt d'une durée suffisante pour consulter le guide."
     ],
     correct: 1,
-    source: "F 50.04"
+    source: "F 50.01 / F 50.04"
   },
   {
     id: "F5Q025",
@@ -287,10 +287,10 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q026",
     theme: 5,
-    question: "Dans le choix d'un point permettant de poursuivre avant application du guide, quelle pression minimale au réservoir principal doit être préservée ?",
+    question: "En ligne, lorsqu’une anomalie permet de différer le dépannage, à quelle condition de pression du réservoir principal la poursuite de marche est-elle notamment subordonnée ?",
     choices: [
-      "Une pression suffisante pour obtenir un serrage d'urgence.",
-      "Une pression supérieure à 6 bars."
+      "La pression peut rester égale à 6 bars, mais ne doit pas descendre en dessous.",
+      "La pression doit rester strictement supérieure à 6 bars."
     ],
     correct: 1,
     source: "F 50.04"
@@ -336,24 +336,24 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q030",
     theme: 5,
-    question: "Une avarie impose l'utilisation d'une cabine autre que la cabine avant du train. Cette solution relève-t-elle d'une reprise normale sans condition particulière ?",
+    question: "À la suite d’une avarie du poste de conduite de tête, le conducteur utilise la cabine avant d’une locomotive située immédiatement derrière l’engin moteur de tête. À la différence d’une locomotive située plus loin dans le train, le guidage comme un mouvement de manœuvre guidé de refoulement est-il systématique ?",
     choices: [
-      "Oui, dès lors que toutes les commandes de frein restent disponibles.",
-      "Non, elle relève des conditions particulières prévues pour cette situation."
+      "Oui, il est prescrit systématiquement dans les deux cas.",
+      "Non, il est requis si les circonstances le justifient ; pour une locomotive non immédiatement derrière l’engin de tête, il est prescrit."
     ],
     correct: 1,
-    source: "F 50.05"
+    source: "F 50.05 / A 31.01"
   },
   {
     id: "F5Q031",
     theme: 5,
-    question: "Le conducteur ne parvient plus à couper l'effort de traction au manipulateur. Quelle caractéristique justifie que cette avarie relève des mesures techniques immédiates ?",
+    question: "En ligne, hors mouvement de manœuvre guidé, le conducteur ne parvient plus à couper l’effort de traction par le manipulateur. Dans quelles circonstances doit-il ouvrir le disjoncteur ou arrêter le moteur diesel lorsqu’il tente de gagner la première gare ouverte au service ?",
     choices: [
-      "La nécessité de supprimer sans délai l'effort de traction par un autre moyen.",
-      "L'impossibilité d'utiliser le frein électrique."
+      "En cas de dépassement de la vitesse autorisée, des intensités ou tensions permises, ou d’utilisation du frein.",
+      "Dès le constat de l’impossibilité, dans tous les cas, comme lors d’un mouvement de manœuvre guidé."
     ],
     correct: 0,
-    source: "F 50.06"
+    source: "F 50.06 / A 35.02"
   },
   {
     id: "F5Q032",
@@ -418,7 +418,7 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q037",
     theme: 5,
-    question: "La VA est isolée sur l'engin moteur placé en tête et un agent peut assister le conducteur. Quelle restriction de vitesse découle de la seule isolation de la VA ?",
+    question: "La VA est isolée sur l’engin moteur de tête et un agent habilité à la fonction d’agent d’accompagnement peut assister le conducteur. Quelle restriction de vitesse découle de la seule isolation de la VA ?",
     choices: [
       "Aucune restriction de vitesse.",
       "70 km/h au maximum."
@@ -440,7 +440,7 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q039",
     theme: 5,
-    question: "La VA est isolée sur l'engin de tête, aucun agent ne peut assister le conducteur et le train n'appartient pas à la catégorie permettant 70 km/h. Quelle limitation s'applique ?",
+    question: "La VA est isolée sur l’engin de tête, aucun agent ne peut assister le conducteur et le train a une vitesse limite inférieure à celle des MA 100. Quelle limitation s’applique ?",
     choices: [
       "50 km/h.",
       "60 km/h."
@@ -579,11 +579,11 @@ const QUESTIONS_PARTIE_F5 = [
     theme: 5,
     question: "Le régulateur informe le conducteur que son train émet une alerte radio intempestive. Quelle action est prévue ?",
     choices: [
-      "S'arrêter si ce n'est déjà fait, se conformer aux instructions et traiter l'anomalie selon F50.04.",
+      "S’arrêter si ce n’est déjà fait, se conformer aux instructions et appliquer les mesures relatives à une anomalie de l’engin moteur en ligne.",
       "Couper puis remettre la radio en service sans arrêter le train."
     ],
     correct: 0,
-    source: "F 50.09"
+    source: "F 50.09 / F 50.04"
   },
   {
     id: "F5Q052",
@@ -599,10 +599,10 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q053",
     theme: 5,
-    question: "Après le dégagement prévu d'une zone d'absence réseau GSM-R avérée, la liaison ne revient pas. Comment la situation doit-elle être traitée ?",
+    question: "Après le dégagement prévu d’une zone d’absence réseau GSM-R avérée, la liaison ne revient pas. Comment la situation doit-elle être traitée ?",
     choices: [
-      "Comme une anomalie de la radio sol-trains selon les dispositions de l'article.",
-      "Comme la prolongation normale de la zone d'absence réseau jusqu'à la prochaine gare."
+      "Comme une anomalie de la liaison radio sol-trains, en cherchant à distinguer son origine sol ou bord.",
+      "Comme la prolongation normale de la zone d’absence réseau jusqu’à la prochaine gare."
     ],
     correct: 0,
     source: "F 50.09"
@@ -637,18 +637,18 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q056",
     theme: 5,
-    question: "L'indicateur de panne n'est pas présenté, mais l'indicateur de vitesse reste bloqué à 0. Quelle association de mesures est prévue ?",
+    question: "En l’absence de dispositions particulières dans les documents techniques, l’indicateur de panne n’est pas présenté mais l’indicateur de vitesse est bloqué à 0. Quelle association de mesures est prévue ?",
     choices: [
       "Ne pas utiliser la VI et conserver la VA normalement.",
       "Placer ESSAI VA sur MARCHE, appliquer les prescriptions de non-fonctionnement du FRH URG et utiliser la VI si elle existe."
     ],
     correct: 1,
-    source: "F 50.10"
+    source: "F 50.10 / F 50.07"
   },
   {
     id: "F5Q057",
     theme: 5,
-    question: "L'indicateur de panne n'est pas présenté et l'indicateur de vitesse est bloqué sur une valeur différente de 0. Quelle différence avec un blocage à 0 est prévue ?",
+    question: "En l’absence de dispositions techniques particulières, l’indicateur de vitesse est bloqué sur une valeur différente de 0 et aucun indicateur de panne n’est présenté. Quelle différence avec un blocage à 0 sans indication de panne est prévue ?",
     choices: [
       "Le dispositif de VI peut être utilisé sans que les mesures ESSAI VA / FRH URG prescrites pour le cas à 0 soient ajoutées.",
       "Le dispositif de VI devient interdit."
@@ -692,10 +692,10 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q061",
     theme: 5,
-    question: "Une anomalie de l'indicateur de vitesse est constatée et des dispositions particulières existent dans les documents techniques. Quelle règle prévaut ?",
+    question: "Une anomalie de l’indicateur de vitesse est constatée et des dispositions particulières existent dans les documents techniques. Quelle règle prévaut ?",
     choices: [
-      "Appliquer ces dispositions techniques, complétées si nécessaire par les prescriptions complémentaires de l'article.",
-      "Appliquer exclusivement les mesures génériques de F50.10."
+      "Appliquer ces dispositions techniques, complétées si nécessaire par les prescriptions de prudence, de signalement et de choix du point de dépannage.",
+      "Appliquer exclusivement les mesures génériques prévues pour un indicateur de vitesse en anomalie."
     ],
     correct: 0,
     source: "F 50.10"
@@ -752,13 +752,13 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q066",
     theme: 5,
-    question: "Dans la même situation, l'agent sédentaire ne donne pas l'ordre de poursuivre. Quelle suite s'impose ?",
+    question: "Après arrêt pour avarie de l’avertisseur sonore, le robinet d’isolement est ouvert ou le dépannage n’aboutit pas. L’agent sédentaire ne donne pas l’ordre de poursuivre. Quelle suite s’impose ?",
     choices: [
       "Reprendre à 30 km/h jusqu'à la première gare.",
       "Demander le secours."
     ],
     correct: 1,
-    source: "F 50.11"
+    source: "F 50.11 / D 11.04"
   },
   {
     id: "F5Q067",
@@ -779,13 +779,13 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q068",
     theme: 5,
-    question: "Hors présence de givre ou de vent violent, une difficulté inhabituelle de captage est constatée. Comment doit-elle être considérée ?",
+    question: "Une difficulté inhabituelle de captage est constatée sans givre, sans vent violent et hors situation identifiée de mauvais captage due à une forte chaleur. Comment doit-elle être considérée ?",
     choices: [
       "Comme une baisse de tension jusqu'à preuve du contraire.",
       "Comme une présomption d'avarie de pantographe."
     ],
     correct: 1,
-    source: "F 50.12"
+    source: "F 50.12 / F 41.02 / F 41.03"
   },
   {
     id: "F5Q069",
@@ -834,24 +834,24 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q073",
     theme: 5,
-    question: "Sur une locomotive monocourant à deux pantographes reliés électriquement, un seul pantographe était levé au moment de l'incident et aucune avarie n'est visible. Quel pantographe doit être utilisé pour la suite ?",
+    question: "Après présomption d’avarie de pantographe sur une locomotive monocourant à deux pantographes reliés électriquement, un seul était levé lors de l’incident et aucune avarie n’est visible après examen. Quel pantographe doit être utilisé pour la suite ?",
     choices: [
       "L'autre pantographe, après vérification visuelle de sa montée et de sa descente.",
       "Celui qui était en service, puisqu'aucune avarie n'est visible."
     ],
     correct: 0,
-    source: "F 50.12"
+    source: "F 50.12 / F 40.04 / C 21.01"
   },
   {
     id: "F5Q074",
     theme: 5,
-    question: "Dans ce cas particulier d'une locomotive monocourant à deux pantographes reliés électriquement, comment est traité le pantographe qui était en service au moment de l'incident ?",
+    question: "Après présomption d’avarie de pantographe sur une locomotive monocourant à deux pantographes reliés électriquement, un seul était levé lors de l’incident et aucune avarie n’est visible. Comment est traité le pantographe alors en service ?",
     choices: [
       "Il reste disponible comme pantographe de secours.",
       "Il est considéré comme avarié et le guide est appliqué pour son isolement."
     ],
     correct: 1,
-    source: "F 50.12"
+    source: "F 50.12 / F 40.04"
   },
   {
     id: "F5Q075",
@@ -867,13 +867,13 @@ const QUESTIONS_PARTIE_F5 = [
   {
     id: "F5Q076",
     theme: 5,
-    question: "Après présomption d'avarie sans défaut visible dans les « autres situations » que le cas particulier de la locomotive monocourant, quelle vérification concerne le ou les pantographes utilisés lors de l'incident ?",
+    question: "Après présomption d’avarie de pantographe sans défaut visible, sur un engin moteur ne relevant pas du cas d’une locomotive monocourant à deux pantographes reliés électriquement dont un seul était levé, quelle vérification concerne le ou les pantographes utilisés lors de l’incident ?",
     choices: [
       "Vérifier uniquement leur position abaissée.",
       "S'assurer visuellement qu'ils montent et descendent correctement."
     ],
     correct: 1,
-    source: "F 50.12"
+    source: "F 50.12 / F 40.04"
   },
   {
     id: "F5Q077",
@@ -911,7 +911,7 @@ const QUESTIONS_PARTIE_F5 = [
       "Maintenir tous les circuits basse tension afin de préserver les moyens de communication."
     ],
     correct: 0,
-    source: "F 52.01"
+    source: "F 51.01 / F 52.01 — Protection des batteries lors d’un stationnement prolongé, p.188"
   },
   {
     id: "F5Q080",
@@ -922,7 +922,7 @@ const QUESTIONS_PARTIE_F5 = [
       "Utiliser en priorité les téléphones ; certaines séries disposent toutefois d'un dispositif permettant l'usage de la radio en économisant les batteries."
     ],
     correct: 1,
-    source: "F 52.01"
+    source: "F 51.01 / F 52.01 — Protection des batteries lors d’un stationnement prolongé, p.188"
   }
 
 ];

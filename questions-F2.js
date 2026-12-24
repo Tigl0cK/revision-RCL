@@ -17,13 +17,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q002",
     theme: 2,
-    question: "Une mise en action intempestive du frein paraît liée à la CG. Peut-elle en réalité avoir pour origine une baisse de pression de la CP ?",
+    question: "À partir de quel seuil de pression de la CP la pression CG suit-elle celle de la CP ?",
     choices: [
-      "Non, les deux conduites sont indépendantes dans cette situation.",
-      "Oui. Lorsque la pression CP devient suffisamment faible, la pression CG suit celle de la CP."
+      "Lorsque la pression CP devient inférieure à 6 bars.",
+      "Lorsque la pression CP devient inférieure à 5 bars."
     ],
     correct: 1,
-    source: "F 21.01"
+    source: "F 21.01 / F 24.01 / C 11.01 / C 11.02 / C 11.03"
   },
 
   // ============================================================
@@ -55,24 +55,24 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q005",
     theme: 2,
-    question: "Une dépression CG non provoquée survient juste après le franchissement d'une zone signalisée par TIV à 50 km/h. La lampe FEP est éteinte. Quelle présomption s'impose ?",
+    question: "Hors fonctionnement identifié d’un automatisme, une dépression CG non provoquée survient juste après le franchissement d’une LTV ou LPV signalée par TIV de 50 km/h. La lampe FEP est éteinte. Quelle présomption s’impose ?",
     choices: [
       "Le train doit être considéré comme déraillé.",
       "La présomption de déraillement ne s'applique qu'à un TIV inférieur strictement à 50 km/h."
     ],
     correct: 0,
-    source: "F 21.02"
+    source: "F 21.02 / A 14.01 / A 14.02 / A 14.03 / A 14.04"
   },
   {
     id: "F2Q006",
     theme: 2,
-    question: "Une dépression CG non provoquée survient simultanément à une mise hors tension de la caténaire. Quelle particularité s'applique ?",
+    question: "Hors fonctionnement identifié d’un automatisme, une dépression CG non provoquée survient en même temps qu’une mise hors tension de la caténaire. La lampe FEP est éteinte ou n’existe pas. Quelle présomption s’impose ?",
     choices: [
       "La mise hors tension oriente uniquement vers une anomalie CP.",
       "Le conducteur doit considérer que le train est déraillé."
     ],
     correct: 1,
-    source: "F 21.02"
+    source: "F 21.02 / F 40.02"
   },
   {
     id: "F2Q007",
@@ -110,13 +110,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q010",
     theme: 2,
-    question: "Dans la même situation, la pression RE remonte ou reste au moins à 3 bars. Quelle orientation prend alors la recherche ?",
+    question: "Après une chute de pression CG hors présomption de déraillement ou de rupture d’attelage, la pression RP remonte à sa pression de régime. L’engin possède un robinet à commande électrique et un manomètre RE. Après suppression de NEUTRE, la pression RE remonte ou reste au moins à 3 bars. Quelle orientation prend la recherche ?",
     choices: [
       "Le conducteur conclut à une anomalie de l'engin moteur et demande le secours.",
       "Il immobilise le train et recherche la fuite à partir du robinet."
     ],
     correct: 1,
-    source: "F 21.02"
+    source: "F 21.02 / F 10.03"
   },
   {
     id: "F2Q011",
@@ -181,13 +181,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q016",
     theme: 2,
-    question: "Une fuite CG est découverte après le robinet d'isolement de l'équipement de frein. Quelle réponse correspond à F21.03 ?",
+    question: "Une fuite CG est découverte après le robinet d’isolement de l’équipement de frein d’un véhicule. Quelle mesure faut-il appliquer à cet équipement ?",
     choices: [
       "Couper la CG à l'arrière du véhicule précédent.",
       "Isoler l'équipement de frein concerné puis déterminer la vitesse limite en fonction du freinage réalisé."
     ],
     correct: 1,
-    source: "F 21.03"
+    source: "F 21.03 / F 25.01"
   },
   {
     id: "F2Q017",
@@ -269,18 +269,18 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q024",
     theme: 2,
-    question: "Lors du même fractionnement, l'étanchéité n'est pas satisfaisante après fermeture du robinet situé vers le milieu du train. Où faut-il poursuivre la recherche ?",
+    question: "Aucune fuite visible n’a été découverte. Après contrôle satisfaisant de l’étanchéité de l’engin moteur seul et réouverture des robinets entre engin et premier véhicule, le conducteur ferme le robinet CG à l’arrière d’un véhicule situé vers le milieu du train. L’étanchéité n’est pas satisfaisante. Où se situe la fuite ?",
     choices: [
       "Dans la deuxième demi-rame.",
       "Dans la première demi-rame."
     ],
     correct: 1,
-    source: "F 21.03"
+    source: "F 21.03 / C 11.01"
   },
   {
     id: "F2Q025",
     theme: 2,
-    question: "Une fois la demi-rame en cause identifiée, dans quel sens les véhicules doivent-ils être testés pour localiser la fuite ?",
+    question: "Lors d’une recherche de fuite CG par fractionnement, la demi-rame en cause a été identifiée. Dans quel sens faut-il tester ses véhicules un par un ?",
     choices: [
       "En partant de la source d'air jusqu'à découverte de la fuite.",
       "En partant systématiquement de la queue vers l'engin moteur."
@@ -411,13 +411,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q036",
     theme: 2,
-    question: "Le freinage d'urgence ne suffit pas à arrêter le train lors d'une insuffisance de freinage. Quelle logique prévoit F23.02 ?",
+    question: "Après un serrage gradué ayant produit une dépression CG correcte et non suivie d’une réalimentation intempestive, le conducteur constate une insuffisance de freinage et commande le freinage d’urgence. Doit-il attendre l’effet complet de celui-ci avant d’utiliser les autres moyens d’arrêt disponibles ?",
     choices: [
-      "Attendre l'action complète du frein automatique avant d'utiliser un autre moyen.",
-      "Mettre en œuvre les autres moyens disponibles pour arrêter le train et utiliser les sablières si elles existent."
+      "Oui, les autres moyens ne doivent être actionnés qu’après constat de l’inefficacité du freinage d’urgence.",
+      "Non, mettre en œuvre les autres moyens disponibles et utiliser les sablières si elles existent."
     ],
     correct: 1,
-    source: "F 23.02"
+    source: "F 23.02 / D 22.04 / D 11.05"
   },
   {
     id: "F2Q037",
@@ -466,24 +466,24 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q041",
     theme: 2,
-    question: "Un véhicule ne serre pas alors que son équipement de frein est indiqué en service. Quelle disposition est prévue ?",
+    question: "Lors de la visite après insuffisance de freinage, un véhicule ne serre pas alors que son équipement de frein est en service. Quelle suite est prescrite ?",
     choices: [
-      "Isoler son équipement de frein puis procéder à la vérification du fonctionnement des freins.",
-      "Le remettre en service après avoir attendu le remplissage des RC."
+      "Isoler l’équipement, effectuer la VFF et déterminer la vitesse limite du train.",
+      "Maintenir l’équipement en service, attendre le remplissage des RC puis effectuer la VFF."
     ],
     correct: 0,
-    source: "F 23.02"
+    source: "F 23.02 / B 30.02 / D 21.04"
   },
   {
     id: "F2Q042",
     theme: 2,
-    question: "Un véhicule ne serre pas et son frein est trouvé isolé. Aucun étiquetage, bulletin de signalement ou fiche rose ne s'oppose à sa remise en service. Quelle conduite est prévue ?",
+    question: "Lors de la recherche d’une insuffisance de freinage, un véhicule ne serre pas et son frein est trouvé isolé. Aucun étiquetage, bulletin de signalement ni fiche rose ne s’oppose à la remise en service. Quelle vérification s’impose dans ce cas ?",
     choices: [
-      "Maintenir l'isolement puisqu'il était déjà présent avant l'incident.",
-      "Remettre le frein en service puis procéder à la vérification du fonctionnement des freins."
+      "Maintenir l’isolement et effectuer la VFF sans tenter de remettre en service cet équipement.",
+      "Remettre le frein en service et effectuer une VFF, avec au moins cinq minutes de remplissage."
     ],
     correct: 1,
-    source: "F 23.02"
+    source: "F 23.02 / F 26.01"
   },
   {
     id: "F2Q043",
@@ -619,13 +619,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q054",
     theme: 2,
-    question: "Sur un véhicule équipé de la CP, quelle conduite doit être interrompue lors de l'isolement du frein ?",
+    question: "Lors de l’isolement d’un équipement de frein sur un véhicule équipé de la CP, quelle alimentation du RA doit être interrompue ?",
     choices: [
-      "Uniquement l'alimentation dérivée de la CG.",
-      "L'alimentation du RA par la CG et par la CP, selon l'équipement."
+      "Uniquement l’alimentation dérivée de la CG, l’alimentation du RA par la CP étant maintenue.",
+      "L’alimentation dérivée de la CG et celle dérivée de la CP, selon l’équipement."
     ],
     correct: 1,
-    source: "F 25.01"
+    source: "F 25.01 / C 11.01 / C 11.02 / C 11.03"
   },
   {
     id: "F2Q055",
@@ -652,13 +652,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q057",
     theme: 2,
-    question: "Une anomalie réelle ou supposée du frein est rencontrée sur un véhicule remorqué hors présence d'un agent du matériel. Quel signalement est normalement prévu ?",
+    question: "Un équipement de frein d’un véhicule remorqué autre qu’un engin moteur doit être isolé à la suite d’une anomalie propre à cet équipement. Il n’y a ni agent du matériel présent, ni avarie aux roues. Quelle étiquette est prévue ?",
     choices: [
-      "Apposer une étiquette IS.",
-      "Apposer systématiquement une étiquette IN."
+      "Une étiquette IS.",
+      "Une étiquette IN, comme pour un isolement de frein motivé par une boîte chaude."
     ],
     correct: 0,
-    source: "F 25.01"
+    source: "F 25.01 / E 22.09 / F 60.01"
   },
   {
     id: "F2Q058",
@@ -723,13 +723,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q063",
     theme: 2,
-    question: "Un robinet d'arrêt CG situé dans le corps du train a été manœuvré à l'ouverture. La VFF est-elle requise ?",
+    question: "Dans le corps du train, un robinet d’arrêt CP a été manœuvré à l’ouverture pour remédier à une anomalie. La continuité CG n’a pas été modifiée. Une VFF est-elle requise ?",
     choices: [
-      "Oui.",
-      "Non, sauf si le robinet était fermé depuis plus de deux heures."
+      "Oui, l’ouverture d’un robinet d’arrêt CP dans le corps du train impose également une VFF.",
+      "Non, cette obligation est réservée à l’ouverture d’un robinet d’arrêt CG."
     ],
     correct: 0,
-    source: "F 26.01"
+    source: "F 26.01 / F 24.01"
   },
   {
     id: "F2Q064",
@@ -844,13 +844,13 @@ const QUESTIONS_PARTIE_F2 = [
   {
     id: "F2Q074",
     theme: 2,
-    question: "Une VFF n'est pas satisfaisante sur du matériel du parc ordinaire. Quelle procédure est prévue ?",
+    question: "Une VFF n’est pas satisfaisante sur du matériel du parc ordinaire. Quelle procédure est prévue ?",
     choices: [
-      "Appliquer directement le guide de dépannage sans nouvelle visite.",
-      "Effectuer la visite jusqu'au véhicule porteur de la signalisation d'arrière puis appliquer F23.02 selon les anomalies découvertes."
+      "Appliquer directement le guide de dépannage de l’engin moteur sans nouvelle visite de la rame.",
+      "Effectuer la visite jusqu’au véhicule porteur de la signalisation d’arrière puis appliquer les mesures relatives à l’insuffisance de freinage malgré une dépression CG correcte selon les anomalies découvertes."
     ],
     correct: 1,
-    source: "F 26.01"
+    source: "F 26.01 / F 23.02"
   },
 
   // ============================================================

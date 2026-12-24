@@ -128,18 +128,18 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q012",
     theme: 6,
-    question: "Après une détection DBC sans anomalie constatée, le conducteur ne peut pas surveiller le train en marche. Quelle mesure particulière s'applique ?",
+    question: "Après une alarme DBC, aucune anomalie n’est constatée sur le véhicule désigné ni les deux encadrants et aucun des trois ne possède d’essieu à roues bandagées. Le conducteur ne peut pas surveiller le train en marche. Quelle mesure particulière s’applique ?",
     choices: [
       "La marche est limitée à 40 km/h jusqu'au terminus.",
       "Un point d'arrêt à environ 20 km est déterminé avec le régulateur ou l'agent-circulation afin de revisiter la boîte."
     ],
     correct: 1,
-    source: "F 60.01"
+    source: "F 60.01 / F 60.02"
   },
   {
     id: "F6Q013",
     theme: 6,
-    question: "Aucune anomalie n'a été constatée après une détection DBC et la surveillance du train en marche est possible. Sur quoi porte particulièrement cette surveillance ?",
+    question: "Après alarme DBC et visite des trois véhicules, aucune anomalie n’est relevée et aucun essieu à roues bandagées n’est présent. La surveillance du train en marche est possible. Sur quels indices porte-t-elle particulièrement ?",
     choices: [
       "Tout dégagement de fumée, d'étincelles ou indice analogue.",
       "Uniquement sur une éventuelle nouvelle alarme DBC."
@@ -150,7 +150,7 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q014",
     theme: 6,
-    question: "Un chauffage de boîte est confirmé. Quelle vérification conditionne directement la possibilité d'acheminer le véhicule ?",
+    question: "Un chauffage de boîte est confirmé sur un véhicule remorqué. Quelle vérification conditionne directement la possibilité d’acheminer le véhicule ?",
     choices: [
       "La présence éventuelle de roues bandagées.",
       "L'état de la fusée de l'essieu."
@@ -161,24 +161,24 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q015",
     theme: 6,
-    question: "Un chauffage de boîte est confirmé et un doute subsiste sur l'état de la fusée. Quelle conduite s'impose ?",
+    question: "Un chauffage de boîte est confirmé sur un véhicule remorqué et un doute subsiste sur l’état de la fusée. Quelle conduite s’impose ?",
     choices: [
       "Demander le secours en précisant « wagon de secours nécessaire ».",
       "Isoler le frein et tenter l'acheminement jusqu'au premier établissement PL."
     ],
     correct: 0,
-    source: "F 60.01"
+    source: "F 60.01 / F 43.08"
   },
   {
     id: "F6Q016",
     theme: 6,
-    question: "La fusée de l'essieu chauffé n'est ni rompue ni sur le point de se rompre. Quelle mesure technique doit précéder l'acheminement du véhicule ?",
+    question: "Sur un véhicule remorqué présentant une boîte chaude, la fusée n’est ni rompue ni sur le point de se rompre et aucun doute ne subsiste sur son état. Quelle mesure concernant le frein est prescrite avant l’acheminement ?",
     choices: [
       "Maintenir le frein en service pour contrôler l'essieu pendant l'acheminement.",
       "Isoler le frein du véhicule avarié."
     ],
     correct: 1,
-    source: "F 60.01"
+    source: "F 60.01 / B 40.22 / F 25.01"
   },
   {
     id: "F6Q017",
@@ -320,7 +320,7 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q029",
     theme: 6,
-    question: "Dans le cas précédent, à quelle allure s'effectue ce déplacement jusqu'au moyen de communication ?",
+    question: "Un véhicule avec boîte chaude transporte des marchandises dangereuses. Il est impossible de joindre un agent sédentaire, mais l’acheminement sans croisement ni dépassement est assuré. À quelle allure maximale peut-on rejoindre le premier moyen de communication ?",
     choices: [
       "Sans dépasser la vitesse d'un homme au pas, compte tenu de l'état de la boîte chauffée.",
       "À 20 km/h maximum, comme après réception de la dépêche."
@@ -424,13 +424,13 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q038",
     theme: 6,
-    question: "Une anomalie constatée sur un véhicule persiste après tentative d'y remédier. Quelle question doit alors être tranchée avant la reprise éventuelle ?",
+    question: "Après signalement d’un incident sur un véhicule, le conducteur parvient à supprimer l’anomalie constatée. Le signalement sur le véhicule à l’aide du carnet d’étiquettes IN reste-t-il prescrit ?",
     choices: [
-      "Si le train peut conserver son horaire.",
-      "Si le véhicule peut continuer à circuler."
+      "Non, l’étiquette IN est réservée aux anomalies qui persistent après l’intervention.",
+      "Oui, même lorsque l’anomalie a disparu."
     ],
     correct: 1,
-    source: "F 60.03"
+    source: "F 60.03 / E 22.09"
   },
   {
     id: "F6Q039",
@@ -512,13 +512,13 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q046",
     theme: 6,
-    question: "Un wagon signalé instable ne présente aucune anomalie à la visite. La limitation à 60 km/h est-elle appliquée jusqu'au terminus du train ?",
+    question: "Un DBC équipé de la fonction d’alarme relative détecte un écart de température entre les deux boîtes d’un même essieu. Sous quelle forme l’alarme est-elle transmise à l’agent de surveillance ?",
     choices: [
-      "Oui, sauf autorisation contraire du régulateur.",
-      "Non, jusqu'au premier établissement où le wagon peut être différé."
+      "Comme une alarme danger.",
+      "Comme une alarme simple."
     ],
     correct: 1,
-    source: "F 60.03"
+    source: "F 60.01 / F 22.02"
   },
 
   // ============================================================
@@ -605,13 +605,13 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q054",
     theme: 6,
-    question: "L'anomalie DACE concerne finalement un engin moteur. Quelle différence de signalement est prévue ?",
+    question: "Après une alarme DACE, l’anomalie concerne un engin moteur. Quel support est prescrit pour y signaler l’incident ?",
     choices: [
-      "Une étiquette IN plastifiée est obligatoirement fixée sur l'essieu.",
-      "L'incident peut être signalé par annotation du carnet de bord."
+      "Le carnet d’étiquettes IN, comme pour un véhicule remorqué.",
+      "Le carnet de bord de l’engin moteur."
     ],
     correct: 1,
-    source: "F 60.04"
+    source: "F 60.04 / E 25.02"
   },
   {
     id: "F6Q055",
@@ -676,10 +676,10 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q060",
     theme: 6,
-    question: "Une boîte chaude est confirmée. Quelle constatation fait basculer la situation d'un acheminement possible vers une demande de wagon de secours ?",
+    question: "Sur un véhicule remorqué, quelle constatation relative à la fusée de l’essieu présentant une boîte chaude impose de demander un wagon de secours ?",
     choices: [
-      "La présence d'un essieu à roues bandagées.",
-      "Une fusée rompue ou un doute sur son état."
+      "La boîte reste anormalement chaude même si la fusée ne présente aucun doute ni risque de rupture imminent.",
+      "La fusée est rompue, sur le point de se rompre, ou un doute subsiste sur son état."
     ],
     correct: 1,
     source: "F 60.01"
@@ -698,13 +698,13 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q062",
     theme: 6,
-    question: "Un véhicule signalé instable ne présente finalement aucune anomalie. Pourquoi n'est-il pas traité exactement comme un autre véhicule signalé dont la visite est négative ?",
+    question: "D’après le RCL V9, les DACE détectent alors uniquement les défauts de roue. La visite après une alarme se limite-t-elle à la roue désignée ?",
     choices: [
-      "Parce qu'il doit obligatoirement être retiré sur place.",
-      "Parce qu'une limitation à 60 km/h subsiste jusqu'au premier établissement où il peut être différé."
+      "Oui, les autres contrôles ne sont prescrits que lorsque le DACE détecte une anomalie de chargement.",
+      "Non, elle comprend aussi le contrôle des suspensions et de l’absence de chargement déplacé."
     ],
     correct: 1,
-    source: "F 60.03"
+    source: "F 60.04"
   },
   {
     id: "F6Q063",
@@ -731,13 +731,13 @@ const QUESTIONS_PARTIE_F6 = [
   {
     id: "F6Q065",
     theme: 6,
-    question: "Un véhicule présente une anomalie non réparable mais reste acheminable. Le risque qu'il représente concerne également les trains croiseurs ou dépasseurs. Quelle logique du sous-chapitre 6 est alors réutilisée ?",
+    question: "Après visite négative à la suite d’une alarme DBC sur un véhicule remorqué (sans roues bandagées sur les trois véhicules visités), le repérage de la boîte désignée est-il identique à la formalité prévue après une visite négative consécutive à une alarme DACE ?",
     choices: [
-      "Les mesures prévues pour l'acheminement après chauffage de boîte, notamment vis-à-vis des circulations voisines.",
-      "Les dispositions propres au DACE, avec émission d'un nouvel avis ANOT."
+      "Non, une étiquette IN plastifiée doit repérer la boîte désignée par le DBC ; après une visite DACE négative, le compte rendu au SGC utilise l’avis ANOT.",
+      "Oui, les deux procédures imposent le repérage par étiquette IN plastifiée de l’essieu désigné."
     ],
     correct: 0,
-    source: "F 60.03"
+    source: "F 60.01 / F 60.04"
   }
 
 ];

@@ -62,13 +62,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q006",
     theme: 4,
-    question: "Après une mise hors tension en marche, aucune anomalie n'est décelée mais la tension n'est toujours pas rétablie 20 secondes après sa détection. Que doit faire le conducteur ?",
+    question: "En ligne, hors mouvement de manœuvre guidé, un train roulant à moins de 160 km/h subit une mise hors tension. Aucune anomalie n’est décelée, mais la tension n’est pas revenue 20 secondes après sa détection. Que doit faire le conducteur ?",
     choices: [
       "Poursuivre sur l'erre jusqu'à l'arrêt naturel du train.",
       "S'arrêter d'urgence."
     ],
     correct: 1,
-    source: "F 40.02"
+    source: "F 40.02 / A 35.03"
   },
   {
     id: "F4Q007",
@@ -106,7 +106,7 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q010",
     theme: 4,
-    question: "Après arrêt pour absence de tension, le régulateur sous-station affirme que la caténaire est sous tension. Quelle procédure le conducteur applique-t-il ?",
+    question: "Le train est arrêté pour absence de tension et le conducteur constate toujours cette absence alors que le régulateur sous-station affirme que la caténaire est sous tension. Quelle procédure applique-t-il ?",
     choices: [
       "Une visite complète du train.",
       "Le guide de dépannage."
@@ -128,13 +128,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q012",
     theme: 4,
-    question: "Dans cette même situation, il existe une ou plusieurs voies contiguës. De quoi le conducteur doit-il se munir pour la visite du train ?",
+    question: "Après arrêt pour absence de tension, sans possibilité de recevoir les instructions du régulateur sous-station, une visite du train est nécessaire. Il existe une ou plusieurs voies contiguës. Quels agrès supplémentaires le conducteur doit-il emporter ?",
     choices: [
       "De la barre de court-circuit uniquement.",
       "Des agrès de couverture, en plus de l'outillage et des carnets d'étiquettes."
     ],
     correct: 1,
-    source: "F 40.02"
+    source: "F 40.02 / F 43.07 / F 43.08"
   },
   {
     id: "F4Q013",
@@ -238,13 +238,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q022",
     theme: 4,
-    question: "Après une avarie de caténaire sur une ligne équipée en BA avec compteur d'essieux, quelle différence essentielle existe par rapport au BA sans compteur d'essieux ?",
+    question: "Après une avarie de caténaire sur la voie parcourue, les mesures initiales ont été prises et la reprise est possible. Quelle différence le RCL prévoit-il entre BA avec compteurs d’essieux et BA sans compteurs d’essieux pour la protection du point dangereux ?",
     choices: [
       "La barre de court-circuit ne doit jamais être posée.",
       "En plus de la barre de court-circuit, le point dangereux doit être protégé comme un obstacle."
     ],
     correct: 1,
-    source: "F 40.04"
+    source: "F 40.04 / F 43.01"
   },
   {
     id: "F4Q023",
@@ -309,21 +309,21 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q028",
     theme: 4,
-    question: "Sous 1500 V, un mauvais captage dû à une forte chaleur ou à un vent violent est constaté sur un engin ne relevant pas du cas particulier prévu par le référentiel. Quelle adaptation est effectuée ?",
+    question: "Sous 1500 V, un mauvais captage dû à une forte chaleur ou à un vent violent est constaté sur un engin moteur autre qu’une locomotive monocourant à deux pantographes reliés électriquement. Quelle adaptation est effectuée ?",
     choices: [
       "Lever systématiquement les deux pantographes.",
       "Abaisser la vitesse jusqu'à retrouver un captage satisfaisant."
     ],
     correct: 1,
-    source: "F 41.02"
+    source: "F 41.02 / F 42.02 / C 21.01"
   },
   {
     id: "F4Q029",
     theme: 4,
-    question: "Après avoir réduit sa vitesse pour mauvais captage sous 1500 V, comment le conducteur vérifie-t-il périodiquement si la situation s'est améliorée ?",
+    question: "Sous 1500 V, après réduction de vitesse pour mauvais captage dû à la chaleur ou au vent, à quelle périodicité le conducteur vérifie-t-il la qualité du captage en augmentant la vitesse ?",
     choices: [
-      "En augmentant la vitesse du train pour apprécier la qualité du captage.",
-      "En s'arrêtant pour examiner systématiquement le pantographe depuis le sol."
+      "Tous les 10 km environ.",
+      "Tous les 20 km environ."
     ],
     correct: 0,
     source: "F 41.02"
@@ -380,7 +380,7 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q034",
     theme: 4,
-    question: "Dans ce refoulement d'office hors d'un tunnel à mauvaise aération, un agent doit-il obligatoirement être placé à l'avant du mouvement ?",
+    question: "Un train avec engin produisant des gaz d’échappement est arrêté dans un tunnel à mauvaise aération précédé de la pancarte à flèche recourbée noire sur fond blanc. La marche en avant est impossible et aucune demande de secours n’a été rédigée. Le refoulement d’office jusqu’à l’air libre impose-t-il un agent à l’avant du mouvement ?",
     choices: [
       "Oui.",
       "Non, le train peut être refoulé sans agent à l'avant du mouvement."
@@ -446,13 +446,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q040",
     theme: 4,
-    question: "Un PN gardé est indûment ouvert et le conducteur estime ne pas pouvoir s'arrêter avant celui-ci. Comment doit-il opérer ?",
+    question: "Sur double voie, un PN gardé est indûment ouvert. L’arrêt ne peut pas être obtenu avant le PN et les barrières ne se ferment pas. À quelle distance l’arrêt doit-il être effectué ?",
     choices: [
-      "Comme pour un simple arrêt accidentel.",
-      "Comme s'il s'agissait d'un PN à SAL, selon le cas prévu par le référentiel."
+      "Dès que possible après le PN, comme sur une ligne à une voie banalisée.",
+      "À la DCO, comme pour un PN à SAL indûment ouvert."
     ],
     correct: 1,
-    source: "F 42.03"
+    source: "F 42.03 / F 42.02"
   },
   {
     id: "F4Q041",
@@ -501,13 +501,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q045",
     theme: 4,
-    question: "À la suite d'un gardiennage provisoire d'un PN à SAL, à quel moment le conducteur peut-il reprendre la marche normale si rien ne s'y oppose ?",
+    question: "Le conducteur a reçu un ordre lié au gardiennage provisoire d’un PN à SAL avec limitation à 30 km/h en amont. Le PN est libre de tout obstacle et rien ne s’oppose à l’accélération. À partir de quand peut-il reprendre sa marche normale ?",
     choices: [
       "Dès que la tête du train a franchi le PN.",
       "Lorsque l'ensemble du train a dégagé le PN."
     ],
     correct: 0,
-    source: "F 42.04"
+    source: "F 42.04 / A 17.01"
   },
   {
     id: "F4Q046",
@@ -539,13 +539,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q048",
     theme: 4,
-    question: "Un conducteur disposant de la liaison radio sol-train constate un obstacle ou un danger. Quelle mesure radio est prévue immédiatement ?",
+    question: "Sur voie principale, le conducteur disposant de la liaison radio sol-trains constate un obstacle non protégé sur une voie voisine. Quelle alerte radio doit-il immédiatement déclencher ?",
     choices: [
       "Donner uniquement un avis en phonie au régulateur.",
       "Déclencher le signal d'alerte radio."
     ],
     correct: 1,
-    source: "F 43.01"
+    source: "F 43.01 / F 43.06 / C 20.04"
   },
   {
     id: "F4Q049",
@@ -649,10 +649,10 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q058",
     theme: 4,
-    question: "En se portant vers un train attendu, le conducteur rencontre un panneau équipé d'un commutateur de blocage situé en amont de l'obstacle. Quelle conséquence peut avoir sa manœuvre ?",
+    question: "En couvrant un obstacle en BA, le conducteur manœuvre un commutateur de blocage situé en amont de l’obstacle du côté du train attendu. La couverture vise un train circulant dans le sens normal. À quelle distance peut-elle être limitée ?",
     choices: [
-      "Elle dispense toujours de toute couverture complémentaire.",
-      "La couverture peut être limitée à 400 m en amont du commutateur pour le sens normal, sous réserve des exceptions prévues."
+      "À 400 m en amont de l’obstacle.",
+      "À 400 m en amont du commutateur utilisé."
     ],
     correct: 1,
     source: "F 43.01"
@@ -961,13 +961,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q085",
     theme: 4,
-    question: "Une dépression CG non provoquée survient alors que le train franchit ou vient de franchir une zone signalée par TIV à 50 km/h ou moins. Quelle situation le conducteur doit-il présumer ?",
+    question: "Une dépression CG non provoquée survient alors que le train franchit ou vient de franchir une zone de limitation permanente ou temporaire de vitesse signalisée par TIV de taux inférieur ou égal à 50 km/h. Quelle présomption s’impose ?",
     choices: [
       "Un déraillement.",
       "Une simple rupture d'attelage."
     ],
     correct: 0,
-    source: "F 43.08"
+    source: "F 43.08 / F 21.02"
   },
   {
     id: "F4Q086",
@@ -983,13 +983,13 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q087",
     theme: 4,
-    question: "Après déraillement en BA ou BMCV, il reste au moins un véhicule sur les rails dans le canton. Quelle mesure est prévue à l'arrière du train ?",
+    question: "Sur la voie du train déraillé, équipée en BA ou BMCV, au moins un véhicule reste sur les rails dans le canton concerné. Sans préjudice de la protection d’une voie voisine éventuellement engagée, quelle mesure de repérage de la queue est prévue ?",
     choices: [
       "Repérer dès que possible la queue par un pétard placé à 200 m en arrière du dernier véhicule.",
       "Assurer systématiquement la couverture complète de l'arrière à la DCO."
     ],
     correct: 0,
-    source: "F 43.08"
+    source: "F 43.08 / F 43.01"
   },
   {
     id: "F4Q088",
@@ -1120,21 +1120,21 @@ const QUESTIONS_PARTIE_F4 = [
   {
     id: "F4Q099",
     theme: 4,
-    question: "Un train dont la signalisation d'avant est totalement éteinte est arrêté devant un sémaphore de BAL qui reste fermé. Quelle condition supplémentaire précède son franchissement de lui-même ?",
+    question: "Hors secours par l’arrière et réception sur voie occupée, un train dont la signalisation d’avant est totalement éteinte est arrêté devant un sémaphore de BAL qui reste fermé. Quelle condition supplémentaire précède son franchissement de lui-même ?",
     choices: [
       "Obtenir par écrit du SGC la confirmation que le canton est effectivement libre.",
       "Attendre uniquement l'écoulement du délai réglementaire applicable au BAL."
     ],
     correct: 0,
-    source: "F 43.13"
+    source: "F 43.13 / F 44.03"
   },
   {
     id: "F4Q100",
     theme: 4,
-    question: "Un train dont la signalisation d'avant est totalement éteinte rencontre un feu rouge clignotant qui reste présenté après l'arrêt. Après confirmation écrite du SGC que le canton est libre, comment peut-il franchir ?",
+    question: "Hors secours par l’arrière et réception sur voie occupée, un train dont la signalisation d’avant est totalement éteinte s’est arrêté devant un feu rouge clignotant qui reste présenté. Après confirmation écrite de la libération du canton, quelle distinction faut-il faire entre franchissement et parcours du canton ?",
     choices: [
-      "En marche à vue à 30 km/h au maximum jusqu'au signal suivant.",
-      "En marche à vue sans dépasser 15 km/h, jusqu'à la fin du canton qui suit ce signal."
+      "Franchir le feu sans dépasser 30 km/h ; observer ensuite la marche à vue jusqu’à la fin du canton.",
+      "Franchir le feu en marche à vue sans dépasser 15 km/h ; observer la marche à vue jusqu’à la fin du canton qui suit ce signal."
     ],
     correct: 1,
     source: "F 43.13"

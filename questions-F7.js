@@ -51,24 +51,24 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q005",
     theme: 7,
-    question: "Sur ligne équipée de la radio, des personnes stationnent dans la zone dangereuse d'une autre voie. Après signalement au SGC, rien ne s'oppose à la poursuite. Sous quel régime le conducteur poursuit-il ?",
+    question: "Sur une ligne équipée de la radio sol-trains en état de fonctionnement, des personnes stationnent dans la zone dangereuse d’une autre voie principale. Après signalement au SGC, rien ne s’oppose à la poursuite. Sous quel régime le conducteur poursuit-il ?",
     choices: [
       "En marche à vue.",
       "En marche normale avec vigilance renforcée."
     ],
     correct: 0,
-    source: "F 70.01"
+    source: "F 70.01 / E 11.01 / C 20.04"
   },
   {
     id: "F7Q006",
     theme: 7,
-    question: "Dans cette situation, le conducteur vient de se mettre en marche à vue après émission des signaux d'alerte. Que fait-il du signal d'alerte lumineux ?",
+    question: "Des personnes stationnent dans la zone dangereuse d’une autre voie principale. La radio sol-trains fonctionne. Le conducteur a émis les signaux d’alerte, avisé le SGC et se met en marche à vue. Que fait-il du signal d’alerte lumineux ?",
     choices: [
       "Il le maintient jusqu'à réception d'instructions du SGC.",
       "Il cesse immédiatement de l'émettre."
     ],
     correct: 1,
-    source: "F 70.01"
+    source: "F 70.01 / C 20.04"
   },
   {
     id: "F7Q007",
@@ -84,13 +84,13 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q008",
     theme: 7,
-    question: "Dans le cas précédent, le SGC ne répond pas à la sollicitation par RST. Quelle suite est prévue ?",
+    question: "Le conducteur poursuit en marche à vue en raison de personnes stationnant dans la zone dangereuse d’une autre voie. Sans instructions reçues et après indication de fin d’alerte radio, il sollicite le SGC par radio sol-trains sans obtenir de réponse. Quelle suite est prévue ?",
     choices: [
       "Poursuivre en marche à vue jusqu'au prochain arrêt commercial.",
       "S'arrêter au premier téléphone de voie ou utiliser à l'arrêt la téléphonie de pleine voie dématérialisée, à la première gare ou au premier poste rencontré, afin de solliciter des instructions."
     ],
     correct: 1,
-    source: "F 70.01"
+    source: "F 70.01 / C 20.04"
   },
   {
     id: "F7Q009",
@@ -346,13 +346,13 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q030",
     theme: 7,
-    question: "Un blessé engage la zone dangereuse mais peut être déplacé hors de cette zone. Quelle différence avec le cas où son déplacement n'est pas possible ou sa gravité est douteuse ?",
+    question: "Un blessé engage la zone dangereuse ; le conducteur peut l’en déplacer sans s’exposer et il n’existe pas de doute sur la gravité de ses blessures s’opposant à cette opération. Quelle mesure de protection de la victime est prévue ?",
     choices: [
-      "Dans les deux cas, il doit rester exactement à l'emplacement de l'accident.",
+      "Il doit rester sur place et être protégé comme un obstacle même si son déplacement hors zone dangereuse est possible.",
       "Il est déplacé hors de la zone dangereuse."
     ],
     correct: 1,
-    source: "F 71.01"
+    source: "F 71.01 / F 71.02 / E 11.01"
   },
   {
     id: "F7Q031",
@@ -527,35 +527,35 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q046",
     theme: 7,
-    question: "Dans le domaine des basses tensions défini par F71.03, le conducteur n'a pas l'assurance que le courant a été coupé. Peut-il néanmoins dégager la victime ?",
+    question: "Dans la procédure de secours électrique du RCL, après avoir ordonné la coupure d’urgence, il n’existe pas d’assurance que le courant est coupé. Pour le domaine de tension compris entre 120 et 750 V continu ou 50 et 500 V alternatif, quelle distinction est faite par rapport aux tensions supérieures ?",
     choices: [
-      "Non, toute intervention est interdite jusqu'à obtention d'une attestation de mise hors tension.",
-      "Oui, en s'isolant soigneusement et en évitant tout contact direct ou par objet métallique avec le conducteur sous tension."
+      "Le RCL impose dans ces deux domaines la même assurance préalable de création effective des SNOP ou, à défaut, une attestation de mise hors tension de la caténaire.",
+      "Le RCL prévoit le dégagement de la victime uniquement avec les précautions d’isolement soigneux, en évitant tout contact direct ou par objet métallique avec le conducteur sous tension, dans les limites des moyens et compétences et sans s’exposer."
     ],
     correct: 1,
-    source: "F 71.03"
+    source: "F 71.03 / E 12.07"
   },
   {
     id: "F7Q047",
     theme: 7,
-    question: "Pour une tension supérieure au domaine des basses tensions défini par l'article, quelle assurance permet normalement de dégager la victime ?",
+    question: "À la suite d’un accident électrique sous tension supérieure à 750 V continu ou 500 V alternatif, après ordre de coupure d’urgence, quelle assurance du régulateur sous-station permet normalement de dégager la victime dans le cadre de la procédure prévue ?",
     choices: [
       "L'assurance verbale du régulateur sous-station de la création effective de SNOP.",
       "La seule confirmation de l'ouverture du disjoncteur de l'engin moteur."
     ],
     correct: 0,
-    source: "F 71.03"
+    source: "F 71.03 / E 12.07"
   },
   {
     id: "F7Q048",
     theme: 7,
-    question: "En haute tension, le régulateur sous-station ne peut pas donner l'assurance de la création effective des SNOP. Quelle étape devient nécessaire avant de dégager la victime ?",
+    question: "À la suite d’un accident électrique sous tension supérieure à 750 V continu ou 500 V alternatif, après ordre de coupure d’urgence, le régulateur sous-station ne peut donner l’assurance de la création effective des SNOP. Quelle étape devient nécessaire avant de dégager la victime ?",
     choices: [
       "Attendre simplement la disparition visible des arcs électriques.",
       "Demander une attestation de mise hors tension de la caténaire et attendre sa réception."
     ],
     correct: 1,
-    source: "F 71.03"
+    source: "F 71.03 / E 12.07"
   },
   {
     id: "F7Q049",
@@ -587,7 +587,7 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q051",
     theme: 7,
-    question: "Le conducteur est blessé sur un site sans représentant NAVILAND CARGO. Quelle interlocution est prévue ?",
+    question: "Le conducteur est blessé sur un site, hors circulation en ligne, où aucun représentant NAVILAND CARGO n’est présent. Quel interlocuteur doit-il tenter d’aviser ?",
     choices: [
       "Aviser le PÔLE TRAIN.",
       "Aviser directement le régulateur dans tous les cas."
@@ -658,13 +658,13 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q057",
     theme: 7,
-    question: "La relève est acceptée mais le conducteur de relève n'est pas présent. Une autre possibilité consiste à repartir sans dépasser 70 km/h. Jusqu'où ?",
+    question: "Après un accident de personnes, le conducteur accepte la relève mais le remplaçant n’est pas encore présent. Sur instruction du dirigeant, le conducteur peut repartir sans dépasser 70 km/h. Jusqu’où ?",
     choices: [
       "Jusqu'au premier point de garage possible.",
       "Jusqu'au point où le conducteur de relève devait initialement prendre le train."
     ],
     correct: 0,
-    source: "F 71.05"
+    source: "F 71.05 / D 23.02"
   },
   {
     id: "F7Q058",
@@ -691,13 +691,13 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q060",
     theme: 7,
-    question: "Le conducteur décline la relève. Aucun cadre Traction ne peut l'accompagner, mais un cadre d'une autre fonction est disponible. L'accompagnement reste-t-il possible selon F71.05 ?",
+    question: "Après un accident de personnes, le conducteur décline la relève. Aucun cadre Traction ne peut l’accompagner, mais un cadre d’une autre fonction est disponible. L’accompagnement reste-t-il prévu dans ce cas ?",
     choices: [
       "Non, seul un cadre Traction est admis.",
       "Oui ; à défaut d'un cadre Traction, un cadre d'une autre fonction ou un conducteur peut l'accompagner."
     ],
     correct: 1,
-    source: "F 71.05"
+    source: "F 71.05 / D 23.02"
   },
   {
     id: "F7Q061",
@@ -773,13 +773,13 @@ const QUESTIONS_PARTIE_F7 = [
   {
     id: "F7Q067",
     theme: 7,
-    question: "À la suite d'un accident électrique, quelle différence majeure existe entre le domaine des basses tensions défini par F71.03 et les tensions supérieures ?",
+    question: "Sur une caténaire à 1500 V continu, le régulateur sous-station confirme avoir supprimé la tension, mais ne peut pas donner l’assurance de la création effective des SNOP. Dans la procédure de secours à une victime, cette seule confirmation suffit-elle ?",
     choices: [
-      "En basse tension, une intervention reste possible sans assurance de coupure sous réserve de s'isoler soigneusement ; pour les tensions supérieures, la procédure repose sur l'assurance de SNOP ou, à défaut, une attestation de mise hors tension.",
-      "Dans les deux domaines, une attestation de mise hors tension est toujours indispensable avant tout dégagement."
+      "Non, l’attestation de mise hors tension de la caténaire doit être demandée et reçue avant le dégagement.",
+      "Oui, la confirmation verbale de suppression de la tension vaut assurance de création effective des SNOP."
     ],
     correct: 0,
-    source: "F 71.03"
+    source: "F 71.03 / E 12.07 / E 12.05"
   },
   {
     id: "F7Q068",
