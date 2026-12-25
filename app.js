@@ -3000,7 +3000,7 @@ async function resolveAuthSession(authSession, generation) {
       if (generation !== authGeneration) return;
       if (requestError) throw requestError;
       if (request?.status === "pending") {
-        showPending(authSession, "Ta demande est en attente de validation par l’administrateur.");
+        showPending(authSession, "Merci pour ton inscription ! Ta demande est en attente de validation par l’administrateur. Ton compte doit être validé avant que tu puisses accéder à l’application.");
       } else if (request?.status === "rejected") {
         showPending(authSession, "Ta demande d’inscription a été refusée. Contacte l’administrateur.", true);
       } else {
@@ -3093,8 +3093,19 @@ $("registerForm").addEventListener("submit", async event => {
       return;
     }
     if (!data?.session) {
-      setAuthStatus("La demande n’a pas pu être vérifiée. Essaie de te connecter ou contacte l’administrateur.", true);
-      setRegisterEnabled(true);
+      // Supabase peut créer un utilisateur sans démarrer de session.
+      // Une réponse dépourvue d'identité ne confirme pas une nouvelle inscription.
+      if (data?.user?.id && data.user.identities?.length > 0) {
+        $("registerName").value = "";
+        $("registerEmail").value = "";
+        $("loginEmail").value = email;
+        setAuthScreen("login");
+        setLoginEnabled(true);
+        setAuthStatus("Merci pour ton inscription ! Ton compte doit être validé par un administrateur avant que tu puisses accéder à l’application.");
+      } else {
+        setAuthStatus("Impossible de confirmer une nouvelle inscription. Si tu as déjà un compte, connecte-toi. Sinon, contacte l’administrateur.", true);
+        setRegisterEnabled(true);
+      }
       return;
     }
     $("registerName").value = "";
