@@ -328,7 +328,10 @@ const views = {
     $("emptyView"),
 
   reports:
-    $("reportsView")
+    $("reportsView"),
+
+  requests:
+    $("requestsView")
 
 };
 
@@ -587,7 +590,7 @@ async function refreshProgress() {
 
 function showView(name) {
 
-  if (!activeAccount || (name === "reports" && !activeAccount.is_admin)) return;
+  if (!activeAccount || (["reports", "requests"].includes(name) && !activeAccount.is_admin)) return;
 
   Object.values(views)
     .forEach(
@@ -2757,6 +2760,135 @@ $("reportsBackBtn").addEventListener("click", () => {
 const authClient = window.rclSupabase;
 let authGeneration = 0;
 let authRequest = 0;
+let pendingAuthSession = null;
+let requestsLoading = false;
+let requestReviewBusy = false;
+let requestsGeneration = 0;
+
+function setAuthScreen(screen) {
+  $("loginPanel").classList.toggle("hidden", screen !== "login");
+  $("registerPanel").classList.toggle("hidden", screen !== "register");
+  $("pendingPanel").classList.toggle("hidden", screen !== "pending");
+  $("authTitle").textContent = screen === "register" ? "Créer un compte" :
+    screen === "pending" ? "Accès à Révision RCL" : "Connexion";
+}
+
+function setRegisterEnabled(enabled) {
+  ["registerName", "registerEmail", "registerPassword", "registerBtn", "backToLoginBtn"]
+    .forEach(id => { $(id).disabled = !enabled; });
+}
+
+function setPendingEnabled(enabled) {
+  $("pendingRefreshBtn").disabled = !enabled;
+  $("pendingLogoutBtn").disabled = !enabled;
+}
+
+function showPending(authSession, message, error = false) {
+  pendingAuthSession = authSession;
+  setAuthScreen("pending");
+  setAuthStatus(message, error);
+  setPendingEnabled(true);
+}
+
+function clearRequestsSession() {
+  ++requestsGeneration;
+  requestsLoading = false;
+  requestReviewBusy = false;
+  $("requestsBtn").classList.add("hidden");
+  $("requestCount").textContent = "0";
+  $("requestCount").classList.remove("has-pending");
+  $("requestsSubtitle").textContent = "Aucune demande en attente";
+  $("requestsList").innerHTML = "";
+  $("requestsStatus").textContent = "";
+  $("refreshRequestsBtn").disabled = false;
+}
+
+function renderAccountRequest(request) {
+  const item = reportElement("div", "report-item");
+  item.appendChild(reportElement("strong", "", request.display_name));
+  item.appendChild(reportElement("p", "report-item-meta", request.email));
+  item.appendChild(reportElement("p", "report-item-meta",
+    "Demande du " + reportDate(request)));
+  const actions = reportElement("div", "report-item-actions request-actions");
+  const approve = reportElement("button", "account-logout request-accept", "Accepter");
+  const reject = reportElement("button", "account-logout request-reject", "Refuser");
+  approve.type = reject.type = "button";
+  approve.addEventListener("click", () => reviewAccountRequest(request, true));
+  reject.addEventListener("click", () => reviewAccountRequest(request, false));
+  actions.appendChild(approve);
+  actions.appendChild(reject);
+  item.appendChild(actions);
+  return item;
+}
+
+async function loadAccountRequests() {
+  if (!activeAccount?.is_admin || requestsLoading || requestReviewBusy) return;
+  const account = activeAccount;
+  const generation = ++requestsGeneration;
+  requestsLoading = true;
+  $("refreshRequestsBtn").disabled = true;
+  try {
+    const { data, error } = await authClient.from("account_requests")
+      .select("user_id,display_name,email,created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
+    if (activeAccount !== account || generation !== requestsGeneration) return;
+    if (error) throw error;
+    const requests = data || [];
+    const count = requests.length;
+    $("requestCount").textContent = String(count);
+    $("requestCount").classList.toggle("has-pending", count > 0);
+    const subtitle = count ? count + " demande" + (count > 1 ? "s" : "") + " en attente" : "Aucune demande en attente";
+    $("requestsSubtitle").textContent = subtitle;
+    $("requestsStatus").textContent = subtitle;
+    $("requestsList").innerHTML = "";
+    requests.forEach(request => $("requestsList").appendChild(renderAccountRequest(request)));
+  } catch {
+    if (activeAccount === account && generation === requestsGeneration) {
+      $("requestsStatus").textContent = "Impossible de charger les demandes. Actualise pour réessayer.";
+      $("requestsSubtitle").textContent = "Vérification des demandes impossible";
+    }
+  } finally {
+    if (activeAccount === account && generation === requestsGeneration) {
+      requestsLoading = false;
+      $("refreshRequestsBtn").disabled = false;
+    }
+  }
+}
+
+async function reviewAccountRequest(request, accept) {
+  if (!activeAccount?.is_admin || requestReviewBusy || requestsLoading) return;
+  if (!window.confirm((accept ? "Accepter" : "Refuser") + " la demande de " + request.display_name + " ?")) return;
+  const account = activeAccount;
+  requestReviewBusy = true;
+  $("refreshRequestsBtn").disabled = true;
+  $("requestsStatus").textContent = "Enregistrement…";
+  try {
+    const { error } = await authClient.rpc("review_account_request", {
+      p_user_id: request.user_id, p_accept: accept
+    });
+    if (activeAccount !== account) return;
+    if (error) throw error;
+  } catch {
+    if (activeAccount === account) window.alert("La décision n'a pas pu être confirmée. Vérifie la liste avant de réessayer.");
+  } finally {
+    if (activeAccount === account) {
+      requestReviewBusy = false;
+      await loadAccountRequests();
+    }
+  }
+}
+
+$("requestsBtn").addEventListener("click", () => {
+  if (!activeAccount?.is_admin) return;
+  showView("requests");
+  loadAccountRequests();
+});
+$("refreshRequestsBtn").addEventListener("click", loadAccountRequests);
+$("requestsBackBtn").addEventListener("click", () => {
+  renderHome();
+  showView("home");
+});
 
 function setAuthStatus(message = "", error = false) {
   $("authMessage").textContent = message;
@@ -2767,12 +2899,18 @@ function setLoginEnabled(enabled) {
   $("loginEmail").disabled = !enabled;
   $("loginPassword").disabled = !enabled;
   $("loginBtn").disabled = !enabled;
+  $("showRegisterBtn").disabled = !enabled;
 }
 
 function lockQuiz() {
   activeAccount = null;
   activeStorageKey = null;
   clearReportSession();
+  clearRequestsSession();
+  pendingAuthSession = null;
+  setAuthScreen("login");
+  setPendingEnabled(false);
+  $("registerPassword").value = "";
   $("reportsBtn").classList.add("hidden");
   progressVersion = null;
   ++mutationEpoch;
@@ -2812,6 +2950,8 @@ function openAccount(profile, progress) {
   $("chapterSelect").value = currentChapter;
   $("accountName").textContent = profile.display_name;
   $("reportsBtn").classList.toggle("hidden", !profile.is_admin);
+  $("requestsBtn").classList.toggle("hidden", !profile.is_admin);
+  pendingAuthSession = null;
   $("loginPassword").value = "";
   $("logoutBtn").disabled = false;
   $("authView").classList.add("hidden");
@@ -2820,6 +2960,7 @@ function openAccount(profile, progress) {
   updateLegacyImport();
   renderHome();
   showView("home");
+  if (profile.is_admin) loadAccountRequests();
 }
 
 // Le profil doit être lu depuis Supabase avec les droits de l'utilisateur.
@@ -2850,15 +2991,21 @@ async function resolveAuthSession(authSession, generation) {
 
     if (generation !== authGeneration) return;
 
-    if (error) {
-      setAuthStatus("Impossible de vérifier ton compte. Vérifie ta connexion Internet et réessaie.", true);
-      setLoginEnabled(true);
-      return;
-    }
+    if (error) throw error;
 
     if (!profile || profile.id !== uid) {
-      setAuthStatus("Ton compte n’a pas encore de profil autorisé. Contacte l’administrateur.", true);
-      setLoginEnabled(true);
+      const { data: request, error: requestError } = await authClient
+        .from("account_requests").select("status")
+        .eq("user_id", uid).maybeSingle();
+      if (generation !== authGeneration) return;
+      if (requestError) throw requestError;
+      if (request?.status === "pending") {
+        showPending(authSession, "Ta demande est en attente de validation par l’administrateur.");
+      } else if (request?.status === "rejected") {
+        showPending(authSession, "Ta demande d’inscription a été refusée. Contacte l’administrateur.", true);
+      } else {
+        showPending(authSession, "Ton compte n’a pas encore de profil autorisé. Contacte l’administrateur.", true);
+      }
       return;
     }
 
@@ -2868,8 +3015,7 @@ async function resolveAuthSession(authSession, generation) {
     openAccount(profile, progress);
   } catch (error) {
     if (generation !== authGeneration) return;
-    setAuthStatus("Connexion à Supabase impossible. Réessaie dans quelques instants.", true);
-    setLoginEnabled(true);
+    showPending(authSession, "Impossible de vérifier ton accès. Vérifie ta connexion Internet et réessaie.", true);
   }
 }
 
@@ -2908,6 +3054,80 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 
+$("showRegisterBtn").addEventListener("click", () => {
+  if (!authClient || $("showRegisterBtn").disabled) return;
+  setRegisterEnabled(true);
+  setAuthStatus();
+  setAuthScreen("register");
+});
+
+$("backToLoginBtn").addEventListener("click", () => {
+  $("registerPassword").value = "";
+  setAuthStatus();
+  setAuthScreen("login");
+  setLoginEnabled(true);
+});
+
+$("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!authClient || $("registerBtn").disabled) return;
+  const name = $("registerName").value.trim();
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  if (!name || name.length > 100 || !email || password.length < 8) {
+    setAuthStatus("Renseigne ton nom, ton adresse e-mail et un mot de passe d’au moins 8 caractères.", true);
+    return;
+  }
+  const request = ++authRequest;
+  setRegisterEnabled(false);
+  setAuthStatus("Envoi de la demande…");
+  try {
+    const { data, error } = await authClient.auth.signUp({
+      email, password, options: { data: { display_name: name } }
+    });
+    if (request !== authRequest) return;
+    $("registerPassword").value = "";
+    if (error) {
+      setAuthStatus("Inscription impossible. Si tu as déjà un compte, connecte-toi. Sinon, contacte l’administrateur.", true);
+      setRegisterEnabled(true);
+      return;
+    }
+    if (!data?.session) {
+      setAuthStatus("La demande n’a pas pu être vérifiée. Essaie de te connecter ou contacte l’administrateur.", true);
+      setRegisterEnabled(true);
+      return;
+    }
+    $("registerName").value = "";
+    $("registerEmail").value = "";
+    scheduleAuthSession(data.session);
+  } catch {
+    if (request !== authRequest) return;
+    $("registerPassword").value = "";
+    setAuthStatus("Connexion impossible. Vérifie ta connexion Internet et réessaie.", true);
+    setRegisterEnabled(true);
+  }
+});
+
+$("pendingRefreshBtn").addEventListener("click", () => {
+  if (!pendingAuthSession || $("pendingRefreshBtn").disabled) return;
+  setPendingEnabled(false);
+  scheduleAuthSession(pendingAuthSession);
+});
+
+$("pendingLogoutBtn").addEventListener("click", async () => {
+  if (!pendingAuthSession || $("pendingLogoutBtn").disabled) return;
+  setPendingEnabled(false);
+  ++authRequest;
+  try {
+    const { error } = await authClient.auth.signOut({ scope: "local" });
+    if (error) throw error;
+    scheduleAuthSession(null);
+  } catch {
+    setPendingEnabled(true);
+    setAuthStatus("La déconnexion n’a pas abouti. Réessaie.", true);
+  }
+});
+
 $("logoutBtn").addEventListener("click", async () => {
   if (!activeAccount || !authClient || progressBusy) return;
   $("logoutBtn").disabled = true;
@@ -2942,15 +3162,23 @@ $("legacyImportBtn").addEventListener("click", async () => {
 });
 
 // Recharger automatiquement le compte après retour au premier plan.
-window.addEventListener("focus", refreshProgress);
+function refreshOnReturn() {
+  refreshProgress();
+  if (activeAccount?.is_admin) loadAccountRequests();
+}
+window.addEventListener("focus", refreshOnReturn);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refreshProgress();
+  if (!document.hidden) refreshOnReturn();
 });
 
 // Actualisation discrète pendant que l'accueil ou les révisions restent ouverts.
 setInterval(() => {
   if (views.home.classList.contains("active") || views.revisions.classList.contains("active")) {
     refreshProgress();
+  }
+  if (!document.hidden && activeAccount?.is_admin &&
+      (views.home.classList.contains("active") || views.requests.classList.contains("active"))) {
+    loadAccountRequests();
   }
 }, 20000);
 

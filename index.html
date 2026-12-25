@@ -14,7 +14,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.24-01">
+  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.25-01">
 </head>
 <body>
   <div class="app-shell">
@@ -36,6 +36,7 @@
           <p id="authMessage" class="auth-message" role="status" aria-live="polite">
             Vérification de la connexion…
           </p>
+          <div id="loginPanel">
           <form id="loginForm">
             <label for="loginEmail">Adresse e-mail</label>
             <input id="loginEmail" type="email" name="email" autocomplete="username"
@@ -45,7 +46,26 @@
               autocomplete="current-password" required disabled>
             <button id="loginBtn" class="primary-btn" type="submit" disabled>Se connecter</button>
           </form>
+          <button id="showRegisterBtn" class="account-logout auth-secondary-btn" type="button" disabled>Créer un compte</button>
           <p class="auth-note">En cas d'oubli du mot de passe, contacte l'administrateur.</p>
+          </div>
+          <div id="registerPanel" class="hidden">
+            <form id="registerForm">
+              <label for="registerName">Prénom et nom</label>
+              <input id="registerName" type="text" autocomplete="name" maxlength="100" required>
+              <label for="registerEmail">Adresse e-mail</label>
+              <input id="registerEmail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+              <label for="registerPassword">Mot de passe (8 caractères minimum)</label>
+              <input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required>
+              <button id="registerBtn" class="primary-btn" type="submit">Envoyer ma demande</button>
+            </form>
+            <p class="auth-note">Ton accès sera ouvert après validation par l'administrateur. Aucun e-mail de confirmation n'est nécessaire.</p>
+            <button id="backToLoginBtn" class="account-logout auth-secondary-btn" type="button">Retour à la connexion</button>
+          </div>
+          <div id="pendingPanel" class="hidden">
+            <button id="pendingRefreshBtn" class="primary-btn" type="button">Vérifier mon accès</button>
+            <button id="pendingLogoutBtn" class="account-logout auth-secondary-btn" type="button">Déconnexion</button>
+          </div>
           <button id="versionRetryBtn" class="account-logout hidden" type="button">Réessayer le chargement</button>
           <p id="loginVersion" class="app-version"></p>
         </div>
@@ -74,7 +94,7 @@
           <select id="chapterSelect">
             <option value="A">A — Signalisation / Règles d'exploitation</option>
           </select>
-          </div>
+        </div>
 
         <div class="section-heading">
           <div>
@@ -119,6 +139,15 @@
             <strong>Signalements</strong>
             <small>Consulter les remarques des conducteurs</small>
           </span>
+        </button>
+
+        <button id="requestsBtn" class="special-card reports-card hidden" type="button">
+          <span class="special-icon">+</span>
+          <span class="special-copy">
+            <strong>Demandes d'inscription</strong>
+            <small id="requestsSubtitle">Aucune demande en attente</small>
+          </span>
+          <span id="requestCount" class="request-count">0</span>
         </button>
 
         <div class="stats-card">
@@ -206,6 +235,19 @@
           <p id="reportsStatus" class="revision-description" role="status" aria-live="polite"></p>
         </div>
         <div id="reportsList" class="reports-list"></div>
+      </section>
+
+      <!-- DEMANDES D'INSCRIPTION (ADMINISTRATEUR) -->
+      <section id="requestsView" class="view">
+        <div class="quiz-header">
+          <button id="requestsBackBtn" class="back-btn" type="button">← Accueil</button>
+          <button id="refreshRequestsBtn" class="account-logout" type="button">Actualiser</button>
+        </div>
+        <div class="revision-header">
+          <h2>Demandes d'inscription</h2>
+          <p id="requestsStatus" class="revision-description" role="status" aria-live="polite"></p>
+        </div>
+        <div id="requestsList" class="reports-list"></div>
       </section>
 
       <!-- ÉCRAN VIDE -->

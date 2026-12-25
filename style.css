@@ -1006,3 +1006,36 @@ main {
   display: block;
   margin: 12px auto 0;
 }
+
+
+/* Inscription et validation des comptes */
+.auth-secondary-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 12px;
+  font-size: 15px;
+}
+.request-count {
+  min-width: 34px;
+  padding: 5px 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 10px;
+  color: var(--navy);
+  background: #e0e9f8;
+}
+.request-count.has-pending {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.request-accept {
+  color: var(--green);
+  background: var(--green-soft);
+}
+.request-reject {
+  color: var(--red);
+  background: var(--red-soft);
+}
+.request-actions button { flex: 1; }
