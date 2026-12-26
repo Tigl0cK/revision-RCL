@@ -14,7 +14,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.25-01">
+  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.26-01">
 </head>
 <body>
   <div class="app-shell">
@@ -233,6 +233,14 @@
         <div class="revision-header">
           <h2>Signalements</h2>
           <p id="reportsStatus" class="revision-description" role="status" aria-live="polite"></p>
+        </div>
+        <div class="reports-export">
+          <button id="exportReportsBtn" class="primary-btn" type="button" disabled>Exporter les signalements non traités</button>
+          <p id="exportReportsStatus" class="report-export-status" role="status" aria-live="polite"></p>
+          <div class="report-export-actions">
+            <a id="downloadReportsLink" class="account-logout hidden">Télécharger le fichier</a>
+            <button id="shareReportsBtn" class="account-logout hidden" type="button">Partager le fichier</button>
+          </div>
         </div>
         <div id="reportsList" class="reports-list"></div>
       </section>

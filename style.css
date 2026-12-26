@@ -1039,3 +1039,34 @@ main {
   background: var(--red-soft);
 }
 .request-actions button { flex: 1; }
+
+
+/* Export des signalements non traités */
+.reports-export {
+  margin-bottom: 15px;
+}
+.reports-export .primary-btn {
+  margin-top: 0;
+}
+.reports-export .primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.report-export-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+.report-export-status:empty { display: none; }
+.report-export-status.error { color: var(--red); }
+.report-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-export-actions > :not(.hidden) {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: none;
+}

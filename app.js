@@ -2465,6 +2465,10 @@ let reportDraft = null;
 let reportSending = false;
 let reportsLoading = false;
 let reportsGeneration = 0;
+let reportsExporting = false;
+let reportStatusChanging = false;
+let reportExportURL = null;
+let reportExportFile = null;
 
 function resetQuestionReport() {
   reportDraft = null;
@@ -2515,6 +2519,9 @@ function closeReportModal(force = false) {
 function clearReportSession() {
   ++reportsGeneration;
   reportsLoading = false;
+  reportsExporting = false;
+  reportStatusChanging = false;
+  clearReportExport();
   reportSending = false;
   $("reportComment").disabled = false;
   $("submitReportBtn").disabled = false;
@@ -2525,6 +2532,7 @@ function clearReportSession() {
   $("reportsList").innerHTML = "";
   $("reportsStatus").textContent = "";
   $("refreshReportsBtn").disabled = false;
+  $("exportReportsBtn").disabled = true;
 }
 
 $("reportBtn").addEventListener("click", openReportModal);
@@ -2627,8 +2635,11 @@ function reportElement(tag, className, value) {
 }
 
 async function changeReportStatus(report, button) {
-  if (!activeAccount?.is_admin) return;
+  if (!activeAccount?.is_admin || reportsLoading || reportsExporting || reportStatusChanging) return;
   const account = activeAccount;
+  reportStatusChanging = true;
+  clearReportExport();
+  updateReportAdminControls();
   button.disabled = true;
   const status = report.status === "treated" ? "new" : "treated";
 
@@ -2641,11 +2652,17 @@ async function changeReportStatus(report, button) {
 
     if (activeAccount !== account) return;
     if (error || !data) throw error || new Error("Signalement indisponible");
+    reportStatusChanging = false;
     await loadReports();
   } catch {
     if (activeAccount === account) {
       button.disabled = false;
       $("reportsStatus").textContent = "Modification non confirmée. Actualise les signalements.";
+    }
+  } finally {
+    if (activeAccount === account) {
+      reportStatusChanging = false;
+      updateReportAdminControls();
     }
   }
 }
@@ -2698,13 +2715,147 @@ function renderReportItem(report) {
   return item;
 }
 
+function updateReportAdminControls() {
+  const busy = reportsLoading || reportsExporting || reportStatusChanging;
+  $("refreshReportsBtn").disabled = busy;
+  $("exportReportsBtn").disabled = busy || !activeAccount?.is_admin;
+}
+
+function setReportExportStatus(message = "", error = false) {
+  $("exportReportsStatus").textContent = message;
+  $("exportReportsStatus").classList.toggle("error", error);
+}
+
+function clearReportExport() {
+  if (reportExportURL) URL.revokeObjectURL(reportExportURL);
+  reportExportURL = null;
+  reportExportFile = null;
+  const link = $("downloadReportsLink");
+  link.removeAttribute("href");
+  link.removeAttribute("download");
+  link.classList.add("hidden");
+  $("shareReportsBtn").classList.add("hidden");
+  setReportExportStatus();
+}
+
+// Les lignes sont relues à chaque export. La pagination par identifiant unique
+// évite de décaler les pages si des signalements sont supprimés entre deux lectures.
+async function readPendingReports(isCurrent) {
+  const reports = [];
+  let cursor = null;
+  while (true) {
+    let query = authClient.from("question_reports")
+      .select("id,reporter_name,question_id,question_text,answers,selected_answer,correct_answer,article,comment,status,created_at")
+      .eq("status", "new")
+      .order("id", { ascending: true })
+      .limit(200);
+    if (cursor !== null) query = query.gt("id", cursor);
+    const { data, error } = await query;
+    if (!isCurrent()) return null;
+    if (error || !Array.isArray(data)) throw error || new Error("Lecture incomplète");
+    if (data.length === 0) break;
+    reports.push(...data);
+    const next = data[data.length - 1].id;
+    if (!next || next === cursor) throw new Error("Pagination incomplète");
+    cursor = next;
+    // Un dernier appel vide garantit également la lecture des lots plus petits
+    // que 200 en cas de limite de lignes configurée côté Supabase.
+  }
+  return reports.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) ||
+    String(a.id).localeCompare(String(b.id)));
+}
+
+function createReportsExport(reports, date = new Date()) {
+  return JSON.stringify({
+    application: "Révision RCL",
+    type: "signalements_non_traites",
+    date_export: date.toISOString(),
+    nombre_signalements: reports.length,
+    note: "Les indices des réponses commencent à 0 (A = 0, B = 1, C = 2). Chaque signalement reprend la question et ses réponses enregistrées au moment du signalement.",
+    signalements: reports.map(report => ({
+      ...report,
+      selected_answer_text: reportAnswerText(report, report.selected_answer),
+      correct_answer_text: reportAnswerText(report, report.correct_answer)
+    }))
+  }, null, 2) + "\n";
+}
+
+async function exportPendingReports() {
+  if (!activeAccount?.is_admin || reportsLoading || reportsExporting || reportStatusChanging) return;
+  const account = activeAccount;
+  const generation = reportsGeneration;
+  const isCurrent = () => activeAccount === account && generation === reportsGeneration && activeAccount?.is_admin;
+  reportsExporting = true;
+  clearReportExport();
+  updateReportAdminControls();
+  setReportExportStatus("Récupération des signalements non traités…");
+
+  try {
+    const reports = await readPendingReports(isCurrent);
+    if (!isCurrent() || reports === null) return;
+    if (!reports.length) {
+      setReportExportStatus("Aucun signalement non traité à exporter.");
+      return;
+    }
+    const now = new Date();
+    const filename = "signalements-RCL-" + now.toISOString().slice(0, 19).replace(/:/g, "-") + ".json";
+    const content = createReportsExport(reports, now);
+    const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+    reportExportURL = URL.createObjectURL(blob);
+    const link = $("downloadReportsLink");
+    link.href = reportExportURL;
+    link.download = filename;
+    link.classList.remove("hidden");
+
+    if (typeof File === "function" && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+      try {
+        const file = new File([blob], filename, { type: "application/json" });
+        if (navigator.canShare({ files: [file] })) {
+          reportExportFile = file;
+          $("shareReportsBtn").classList.remove("hidden");
+        }
+      } catch {
+        // Le lien de téléchargement reste disponible si le partage n'est pas pris en charge.
+      }
+    }
+    setReportExportStatus(reports.length + " signalement" + (reports.length > 1 ? "s" : "") +
+      " non traité" + (reports.length > 1 ? "s" : "") + " dans le fichier. Aucun statut n’a été modifié.");
+    // Le lien reste visible au cas où le navigateur bloque le téléchargement automatique.
+    try { link.click(); } catch { /* Le lien reste utilisable manuellement. */ }
+  } catch (error) {
+    if (isCurrent()) {
+      clearReportExport();
+      setReportExportStatus("Impossible de préparer un export complet. Réessaie.", true);
+      console.error("Export des signalements non confirmé", error);
+    }
+  } finally {
+    if (isCurrent()) {
+      reportsExporting = false;
+      updateReportAdminControls();
+    }
+  }
+}
+
+$("exportReportsBtn").addEventListener("click", exportPendingReports);
+$("shareReportsBtn").addEventListener("click", async () => {
+  if (!activeAccount?.is_admin || !reportExportFile || reportsExporting) return;
+  try {
+    await navigator.share({ files: [reportExportFile] });
+  } catch (error) {
+    if (error?.name !== "AbortError" && activeAccount?.is_admin && reportExportFile) {
+      setReportExportStatus("Le partage n’a pas abouti. Utilise le lien de téléchargement.", true);
+    }
+  }
+});
+
 async function loadReports() {
-  if (!activeAccount?.is_admin || reportsLoading) return;
+  if (!activeAccount?.is_admin || reportsLoading || reportsExporting) return;
 
   const account = activeAccount;
   const generation = ++reportsGeneration;
   reportsLoading = true;
-  $("refreshReportsBtn").disabled = true;
+  clearReportExport();
+  updateReportAdminControls();
   $("reportsStatus").textContent = "Chargement…";
   $("reportsList").innerHTML = "";
 
@@ -2736,7 +2887,7 @@ async function loadReports() {
   } finally {
     if (activeAccount === account && generation === reportsGeneration) {
       reportsLoading = false;
-      $("refreshReportsBtn").disabled = false;
+      updateReportAdminControls();
     }
   }
 }
