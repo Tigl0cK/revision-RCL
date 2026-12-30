@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="theme-color" content="#173b67">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Révision RCL">
+
+  <title>Révision RCL</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <link id="appStyles" rel="stylesheet" href="./style.css?v=2026.12.26-01">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MAINTIEN DES COMPÉTENCES</p>
+        <h1>Révision RCL</h1>
+      </div>
+      <button id="homeBtn" class="icon-btn hidden" type="button" aria-label="Retour à l'accueil">⌂</button>
+    </header>
+
+    <main>
+
+      <!-- CONNEXION -->
+      <section id="authView" class="auth-view" aria-labelledby="authTitle">
+        <div class="auth-card">
+          <img class="auth-icon" src="./icon-512.png" alt="" width="68" height="68">
+          <h2 id="authTitle">Connexion</h2>
+          <p id="authMessage" class="auth-message" role="status" aria-live="polite">
+            Vérification de la connexion…
+          </p>
+          <div id="loginPanel">
+          <form id="loginForm">
+            <label for="loginEmail">Adresse e-mail</label>
+            <input id="loginEmail" type="email" name="email" autocomplete="username"
+              autocapitalize="none" spellcheck="false" required disabled>
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" type="password" name="password"
+              autocomplete="current-password" required disabled>
+            <button id="loginBtn" class="primary-btn" type="submit" disabled>Se connecter</button>
+          </form>
+          <button id="showRegisterBtn" class="account-logout auth-secondary-btn" type="button" disabled>Créer un compte</button>
+          <p class="auth-note">En cas d'oubli du mot de passe, contacte l'administrateur.</p>
+          </div>
+          <div id="registerPanel" class="hidden">
+            <form id="registerForm">
+              <label for="registerName">Prénom et nom</label>
+              <input id="registerName" type="text" autocomplete="name" maxlength="100" required>
+              <label for="registerEmail">Adresse e-mail</label>
+              <input id="registerEmail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+              <label for="registerPassword">Mot de passe (8 caractères minimum)</label>
+              <input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required>
+              <button id="registerBtn" class="primary-btn" type="submit">Envoyer ma demande</button>
+            </form>
+            <p class="auth-note">Ton accès sera ouvert après validation par l'administrateur. Aucun e-mail de confirmation n'est nécessaire.</p>
+            <button id="backToLoginBtn" class="account-logout auth-secondary-btn" type="button">Retour à la connexion</button>
+          </div>
+          <div id="pendingPanel" class="hidden">
+            <button id="pendingRefreshBtn" class="primary-btn" type="button">Vérifier mon accès</button>
+            <button id="pendingLogoutBtn" class="account-logout auth-secondary-btn" type="button">Déconnexion</button>
+          </div>
+          <button id="versionRetryBtn" class="account-logout hidden" type="button">Réessayer le chargement</button>
+          <p id="loginVersion" class="app-version"></p>
+        </div>
+      </section>
+
+      <!-- ACCUEIL -->
+      <section id="homeView" class="view">
+        <div id="updateBanner" class="update-banner hidden" role="status">
+          <span>Une nouvelle version est disponible.</span>
+          <button id="updateAppBtn" class="account-logout" type="button">Mettre à jour</button>
+        </div>
+        <div class="account-card">
+          <div class="account-identity">
+            <span class="account-label">Connecté en tant que</span>
+            <strong id="accountName"></strong>
+            <span id="syncStatus" class="sync-status" role="status" aria-live="polite"></span>
+          </div>
+          <button id="logoutBtn" class="account-logout" type="button">Déconnexion</button>
+        </div>
+        <div id="legacyImportCard" class="legacy-import-card hidden">
+          <p>Des résultats de l'ancienne version sont disponibles sur cet appareil.</p>
+          <button id="legacyImportBtn" class="account-logout" type="button">Récupérer mes anciens résultats</button>
+        </div>
+        <div class="chapter-card">
+          <label for="chapterSelect">Chapitre du référentiel</label>
+          <select id="chapterSelect">
+            <option value="A">A — Signalisation / Règles d'exploitation</option>
+          </select>
+        </div>
+
+        <div class="stats-card" role="group" aria-label="Statistiques du chapitre sélectionné">
+          <div>
+            <strong id="chapterTotalQuestionsStat">0</strong>
+            <span>questions du chapitre</span>
+          </div>
+          <div>
+            <strong id="chapterAnsweredStat">0</strong>
+            <span>questions répondues</span>
+          </div>
+          <div>
+            <strong id="chapterSuccessStat">—</strong>
+            <span>de bonnes réponses</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Choisir un thème</h2>
+          </div>
+          <div id="globalProgress" class="global-progress">0 % parcouru</div>
+        </div>
+
+        <div id="themeList" class="theme-list"></div>
+
+        <button class="special-card random-card" data-mode="all" type="button">
+          <span class="special-icon">↻</span>
+          <span class="special-copy">
+            <strong>Tous les thèmes</strong>
+            <small>Questions mélangées</small>
+          </span>
+          <span id="allPercent" class="special-value">0 %</span>
+        </button>
+
+        <button class="special-card error-card" data-mode="errors" type="button">
+          <span class="special-icon">!</span>
+          <span class="special-copy">
+            <strong>Mes erreurs</strong>
+            <small id="errorSubtitle">Aucune question à retravailler</small>
+          </span>
+          <span id="errorCount" class="error-count">0</span>
+        </button>
+
+        <button id="revisionsBtn" class="special-card revision-card" type="button">
+          <span class="special-icon">★</span>
+          <span class="special-copy">
+            <strong>Mes révisions</strong>
+            <small id="revisionSubtitle">Aucune question enregistrée</small>
+          </span>
+          <span id="revisionCount" class="revision-count">0</span>
+        </button>
+
+        <button id="reportsBtn" class="special-card reports-card hidden" type="button">
+          <span class="special-icon">⚑</span>
+          <span class="special-copy">
+            <strong>Signalements</strong>
+            <small>Consulter les remarques des conducteurs</small>
+          </span>
+        </button>
+
+        <button id="requestsBtn" class="special-card reports-card hidden" type="button">
+          <span class="special-icon">+</span>
+          <span class="special-copy">
+            <strong>Demandes d'inscription</strong>
+            <small id="requestsSubtitle">Aucune demande en attente</small>
+          </span>
+          <span id="requestCount" class="request-count">0</span>
+        </button>
+
+        <div class="stats-card" role="group" aria-label="Statistiques de toute l’application">
+                           
+  <div>
+    <strong id="totalQuestionsStat">0</strong>
+    <span>questions au total</span>
+  </div>
+  <div>
+    <strong id="answeredStat">0</strong>
+    <span>questions répondues</span>
+  </div>
+  <div>
+    <strong id="successStat">—</strong>
+    <span>de bonnes réponses</span>
+  </div>
+</div>
+
+<button id="resetAppBtn" class="reset-app-btn" type="button">
+  Réinitialiser les résultats
+</button>
+<p id="homeVersion" class="app-version"></p>
+        
+      </section>
+
+
+      <!-- QUIZ -->
+      <section id="quizView" class="view">
+        <div class="quiz-header">
+          <button id="backBtn" class="back-btn" type="button">← Accueil</button>
+          <span id="quizTheme" class="quiz-theme"></span>
+        </div>
+
+        <div class="question-card">
+          <div class="question-meta">
+            <span id="questionProgress">Question</span>
+            <span id="errorMastery" class="mastery hidden"></span>
+          </div>
+
+          <h2 id="questionText"></h2>
+
+          <div id="answers" class="answers"></div>
+
+          <div id="feedback" class="feedback hidden"></div>
+
+          <button id="nextBtn" class="primary-btn hidden" type="button">
+            Question suivante
+          </button>
+
+          <button id="addRevisionBtn" class="revision-add-btn hidden" type="button">
+            ★ Ajouter à mes révisions
+          </button>
+
+          <button id="reportBtn" class="report-question-btn hidden" type="button">
+            Signaler cette question
+          </button>
+        </div>
+      </section>
+
+
+      <!-- MES RÉVISIONS -->
+      <section id="revisionsView" class="view">
+        <div class="quiz-header">
+          <button id="revisionsBackBtn" class="back-btn" type="button">← Accueil</button>
+        </div>
+
+        <div class="revision-header">
+          <p class="eyebrow">À RETRAVAILLER</p>
+          <h2>Mes révisions</h2>
+          <p id="revisionsDescription" class="revision-description"></p>
+        </div>
+
+        <div id="revisionsList" class="revisions-list"></div>
+      </section>
+
+
+      <!-- SIGNALEMENTS (ADMINISTRATEUR) -->
+      <section id="reportsView" class="view">
+        <div class="quiz-header">
+          <button id="reportsBackBtn" class="back-btn" type="button">← Accueil</button>
+          <button id="refreshReportsBtn" class="account-logout" type="button">Actualiser</button>
+        </div>
+        <div class="revision-header">
+          <h2>Signalements</h2>
+          <p id="reportsStatus" class="revision-description" role="status" aria-live="polite"></p>
+        </div>
+        <div class="reports-export">
+          <button id="exportReportsBtn" class="primary-btn" type="button" disabled>Exporter les signalements non traités</button>
+          <p id="exportReportsStatus" class="report-export-status" role="status" aria-live="polite"></p>
+          <div class="report-export-actions">
+            <a id="downloadReportsLink" class="account-logout hidden">Télécharger le fichier</a>
+            <button id="shareReportsBtn" class="account-logout hidden" type="button">Partager le fichier</button>
+          </div>
+        </div>
+        <div id="reportsList" class="reports-list"></div>
+      </section>
+
+      <!-- DEMANDES D'INSCRIPTION (ADMINISTRATEUR) -->
+      <section id="requestsView" class="view">
+        <div class="quiz-header">
+          <button id="requestsBackBtn" class="back-btn" type="button">← Accueil</button>
+          <button id="refreshRequestsBtn" class="account-logout" type="button">Actualiser</button>
+        </div>
+        <div class="revision-header">
+          <h2>Demandes d'inscription</h2>
+          <p id="requestsStatus" class="revision-description" role="status" aria-live="polite"></p>
+        </div>
+        <div id="requestsList" class="reports-list"></div>
+      </section>
+
+      <!-- ÉCRAN VIDE -->
+      <section id="emptyView" class="view">
+        <div class="empty-card">
+          <div class="empty-icon">✓</div>
+          <h2 id="emptyTitle">Rien à réviser ici</h2>
+          <p id="emptyText"></p>
+          <button id="emptyHomeBtn" class="primary-btn" type="button">
+            Retour à l'accueil
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Enregistrement distant en cours -->
+  <div id="syncOverlay" class="sync-overlay hidden" role="status" aria-live="polite">
+    <div class="sync-box">Enregistrement…</div>
+  </div>
+
+  <!-- SIGNALEMENT D'UNE QUESTION -->
+  <div id="reportModal" class="modal-overlay hidden">
+    <div class="delete-modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <h2 id="reportModalTitle">Signaler une question</h2>
+      <p class="report-context">
+        <strong id="reportQuestionId"></strong>
+        <span id="reportAuthor"></span>
+      </p>
+      <form id="reportForm">
+        <label for="reportComment">Commentaire obligatoire</label>
+        <textarea id="reportComment" maxlength="2000" rows="5"
+          required placeholder="Explique ce qui ne va pas dans cette question…"></textarea>
+        <p id="reportMessage" class="report-message" role="status" aria-live="polite"></p>
+        <div class="delete-actions">
+          <button id="cancelReportBtn" class="delete-no" type="button">Annuler</button>
+          <button id="submitReportBtn" class="report-send" type="submit">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POP-UP RÉINITIALISATION -->
+  <div id="resetModal" class="modal-overlay hidden">
+    <div class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+
+      <h2 id="resetModalTitle">
+        Réinitialiser l'application ?
+      </h2>
+
+      <p class="reset-warning">
+        Êtes-vous sûr de vouloir réinitialiser l'appli ?
+        Toutes les réponses, erreurs et révisions de ton compte seront supprimées sur tous tes appareils.
+      </p>
+
+      <div class="delete-actions">
+        <button id="confirmResetBtn" class="delete-yes" type="button" disabled>
+          Oui (10 s)
+        </button>
+
+        <button id="cancelResetBtn" class="delete-no" type="button">
+          Non
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POP-UP SUPPRESSION -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <h2 id="deleteModalTitle">Supprimer ?</h2>
+
+      <div class="delete-actions">
+        <button id="confirmDeleteBtn" class="delete-yes" type="button">
+          Oui
+        </button>
+
+        <button id="cancelDeleteBtn" class="delete-no" type="button">
+          Non
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  
+  <script type="application/rcl-script" data-rcl-src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="application/rcl-script" data-rcl-src="./supabase-config.js"></script>
+  <script type="application/rcl-script" data-rcl-src="./app.js"></script>
+  <script>
+    // Démarrage : détecte la version publiée avant de charger le quiz.
+    // Les versions suivantes nécessitent simplement de modifier version.json
+    // en même temps que les fichiers modifiés.
+    (() => {
+      const byId = id => document.getElementById(id);
+      let loadedVersion = null;
+      let pendingVersion = null;
+      let checking = false;
+
+      const validVersion = value =>
+        typeof value === "string" && /^[A-Za-z0-9._-]{1,48}$/.test(value);
+
+      function versionedURL(path, version) {
+        const url = new URL(path, location.href);
+        if (url.origin === location.origin) {
+          url.searchParams.set("v", version);
+        }
+        return url.href;
+      }
+
+      async function latestVersion() {
+        const url = new URL("./version.json", location.href);
+        // Une URL unique et une requête sans cache, même sur iPhone.
+        url.searchParams.set("_", String(Date.now()));
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12000);
+
+        try {
+          const response = await fetch(url.href, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error("Version indisponible");
+
+          const data = await response.json();
+          if (!validVersion(data.version)) throw new Error("Version invalide");
+          return data;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      function navigateToVersion(version) {
+        if (!validVersion(version)) return;
+
+        const url = new URL(location.href);
+        url.searchParams.set("v", version);
+        location.replace(url.href);
+      }
+
+      function loadScript(path, version) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.async = false;
+          script.src = versionedURL(path, version);
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("Chargement impossible : " + path));
+          document.head.appendChild(script);
+        });
+      }
+
+      async function checkForUpdate() {
+        if (!loadedVersion || checking || document.hidden) return;
+        checking = true;
+
+        try {
+          const remote = (await latestVersion()).version;
+
+          pendingVersion = remote !== loadedVersion ? remote : null;
+          byId("updateBanner").classList.toggle("hidden", !pendingVersion);
+        } catch {
+          // Un contrôle de version raté ne coupe jamais la session en cours.
+        } finally {
+          checking = false;
+        }
+      }
+
+      async function boot() {
+        try {
+          const manifest = await latestVersion();
+          const version = manifest.version;
+          const currentURL = new URL(location.href);
+
+          if (currentURL.searchParams.get("v") !== version) {
+            // Le nouveau paramètre force aussi le rechargement du HTML.
+            navigateToVersion(version);
+            return;
+          }
+
+          byId("appStyles").href = versionedURL("./style.css", version);
+          byId("loginVersion").textContent = "Version " + version;
+          byId("homeVersion").textContent = "Version " + version;
+
+          // Les seules données publiques sur les banques sont leurs empreintes.
+          // L'application télécharge les fichiers privés après authentification.
+          window.rclCatalogManifest = manifest;
+
+          const sources = [...document.querySelectorAll("script[data-rcl-src]")]
+            .map(element => element.dataset.rclSrc);
+
+          const app = sources.pop();
+          const config = sources.pop();
+
+          // Charger la bibliothèque Supabase, puis la configuration et le quiz.
+          // Les banques privées ne sont plus chargées par cette page.
+          await Promise.all(sources.map(source => loadScript(source, version)));
+          await loadScript(config, version);
+          await loadScript(app, version);
+
+          loadedVersion = version;
+
+          byId("updateAppBtn").addEventListener("click", () => {
+            if (pendingVersion) navigateToVersion(pendingVersion);
+          });
+
+          window.addEventListener("focus", checkForUpdate);
+          window.addEventListener("pageshow", checkForUpdate);
+          document.addEventListener("visibilitychange", checkForUpdate);
+          setInterval(checkForUpdate, 60000);
+
+          // Contrôle supplémentaire si la publication a bougé pendant le chargement.
+          checkForUpdate();
+        } catch (error) {
+          console.error(error);
+          const message = byId("authMessage");
+          message.textContent = "Impossible de charger la dernière version. Vérifie ta connexion Internet et réessaie.";
+          message.classList.add("error");
+          byId("versionRetryBtn").classList.remove("hidden");
+          byId("versionRetryBtn").addEventListener("click", () => {
+            // Même URL, avec un paramètre unique pour contourner le cache HTML.
+            const url = new URL(location.href);
+            url.searchParams.set("reload", String(Date.now()));
+            location.replace(url.href);
+          });
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
